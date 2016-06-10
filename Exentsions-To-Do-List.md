@@ -1,0 +1,31 @@
+- Parser options to be implemented:
+    - GitHub Extensions
+        - [x] Auto links
+        - [x] Fenced code blocks
+        - [ ] Anchor links for headers with auto id generation
+        - [ ] Table Spans option to be implemented for gfm-tables extension
+        - [ ] Wiki Links with GitHub and Creole syntax
+        - [x] Emoji Shortcuts with use GitHub emoji URL option
+    - GitHub Syntax
+        - [x] Strikethrough
+        - [ ] Task Lists
+        - [ ] No Atx Header Space
+        - [ ] Hard Wraps
+        - [ ] Relaxed HR Rules
+        - [ ] Wiki links
+    - Publishing
+        - [x] Abbreviations
+        - [x] Footnotes
+        - [ ] Definitions
+        - [ ] Table of Contents
+    - Typographic
+        - [ ] Quotes
+        - [ ] Smarts
+    - Suppress
+        - [ ] inline HTML
+        - [ ] HTML blocks
+    - Processor Extensions
+        - [ ] Jekyll front matter
+        - [ ] GitBook link URL encoding
+        - [ ] HTML comment nodes
+
