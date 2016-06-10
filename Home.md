@@ -69,9 +69,9 @@ JetBrains OpenAPI compatible parse tree and syntax highlighter.
 
 [[Usage]]   
 [[Extensions]]   
+[[Testing]]   
 [[Exentsions To Do List]]   
 [[Benchmarks]]   
-[[]]   
 
 [idea-markdown]: https://github.com/nicoulaj/idea-markdown
 [commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
