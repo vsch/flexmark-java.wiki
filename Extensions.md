@@ -130,23 +130,96 @@ And here is the after:
     }
 ```
 
-For greater stack use the added benefit is indenting child tags of the block quote, if
+For increased stack use the added benefit is indenting child tags of the block quote, if
 indentSize is set for the Renderer. Attributes are easier to handle since they only require a
 `.withAttr()` call before the `tag()` method and automatically closing tag. The previous
 behavior of using explicit attribute parameter is still preserved.
 
-Some methods changed to be more descriptive instead of passing parameters and new methods were
-added:
+I find it is more convenient to validate:
+
+```html
+<p>This paragraph has a footnote<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
+<div class="footnotes">
+  <hr />
+  <ol>
+    <li id="fn-1">
+      <p>This is the body of the footnote.
+      with continuation text. Inline <em>italic</em> and
+      <strong>bold</strong>.</p>
+      <p>Multiple paragraphs are supported as other
+      markdown elements such as lists.</p>
+      <ul>
+        <li>item 1</li>
+        <li>item 2</li>
+      </ul>
+      <a href="#fnref-1" class="footnote-backref">&#8617;</a>
+    </li>
+  </ol>
+</div>
+```
+
+Rather than:
+
+```html
+<p>This paragraph has a footnote<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
+<div class="footnotes">
+<hr />
+<ol>
+<li id="fn-1">
+<p>This is the body of the footnote.
+with continuation text. Inline <em>italic</em> and
+<strong>bold</strong>.</p>
+<p>Multiple paragraphs are supported as other
+markdown elements such as lists.</p>
+<ul>
+<li>item 1</li>
+<li>item 2</li>
+</ul>
+<a href="#fnref-1" class="footnote-backref">&#8617;</a>
+</li>
+</ol>
+</div>
+```
+
+Or to correlate 
+
+```markdown
+> - item 1
+> - item 2
+>     1. item 1
+>     2. item 2
+```
+
+```html
+<blockquote>
+  <ul>
+    <li>item 1</li>
+    <li>item 2
+      <ol>
+        <li>item 1</li>
+        <li>item 2</li>
+      </ol>
+    </li>
+  </ul>
+</blockquote>
+```
+
+Some methods of HtmlWriter were changed to be more descriptive instead of passing boolean
+arguments. New methods were added to allow accumulation of attributes without having to create a
+hash map and then invoke `extendRenderingNodeAttributes()`:
 
 - `tagVoid()` a void tag
 - `tagVoidLine()` a void tag that should be by itself on a line, equivalent to
   `.line().tag().line()`
 - `tagLine()` a non-void tag that should start on a new line and should have its closing tag the
   last one on the line.
-- `tagIndent()` a tag that indents contained lines.
-- `attr(String name, String value)` set an attribute for the next `.withAttr()` tag.
+- `tagIndent()` a tag that indents contained lines, takes a `Runnable` argument.
+- `attr(String name, String value)` set an attribute for the next `.withAttr()` tag generation.
 - `withAttr()` the next tag should take accumulated attributes as default and allow overrides by
   extensions.
+- `withCondIndent()` will do an indent before an indenting child tag. Used by a tight list item,
+  which does not normally do an indent, but if it contains other indenting tags then these
+  should be indented. 
 
 ## Available Extensions
 
@@ -176,6 +249,10 @@ Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 Allows to create footnote references in the document with footnotes at the bottom of the
 document with links from footnote references to footnotes and reverse.   
 
+Converts:
+
+
+
 Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
 
 ### Strikethrough
@@ -198,6 +275,12 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 Adds support for metadata through a YAML front matter block. This extension only supports a
 subset of YAML syntax. Here's an example of what's supported:
 
+```
+
+
+```
+
+```markdown
     ---
     
     key: value list: - value 1 - value 2 literal: | this is literal value.
@@ -206,6 +289,8 @@ subset of YAML syntax. Here's an example of what's supported:
     ---
     
     document starts here 
+```
+
 
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
