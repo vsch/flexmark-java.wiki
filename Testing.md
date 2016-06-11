@@ -1,8 +1,8 @@
 All extension test were changed to use a modified spec.txt format which combines documentation,
-markdown source and expected HTML result. 
+markdown source and expected HTML result.
 
 The format was modified to add AST output to allow testing of the generated AST which is crucial
-for using this parser for syntax highlighting. 
+for using this parser for syntax highlighting.
 
 The markdown headers in the spec are used to mark sections. Each test case has the following
 format:

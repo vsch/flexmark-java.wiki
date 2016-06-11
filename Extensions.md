@@ -27,6 +27,126 @@ HtmlRenderer renderer = HtmlRenderer.builder().extensions(extensions).build();
 
 To configure another extension in the above example, just add it to the list.
 
+## Changes to Extension API
+
+`PhasedNodeRenderer` and `BlockPreProcessor` interfaces were added with associated `Builder`
+methods for extending the parser.
+
+`PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
+document. These phases are listed in the order of their occurrence during document rendering:
+
+- `HEAD_TOP`
+- `HEAD`
+- `HEAD_CSS`
+- `HEAD_SCRIPTS`
+- `HEAD_BOTTOM`
+- `BODY_TOP`
+- `BODY`
+- `BODY_BOTTOM`
+- `BODY_LOAD_SCRIPTS`
+- `BODY_SCRIPTS`
+
+`BODY` phase is the standard HTML generated using the `NodeRenderer::render(Node node)` method.
+It is called for every node in the document.
+
+The other phases are only called on the `Document` root node and only for custom renderers that
+implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node node,
+RenderingPhase phase)`.
+
+The extension can call `context.render(node)` and `context.renderChildren(node)` for during any
+rendering phase. The functions will process the node as they do during the `BODY` rendering
+phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes referenced
+within the page. Similarly, Table of Contents extension can use the `BODY_TOP` phase to insert
+the table of contents at the top of the document.
+
+The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
+document, with style sheets and scripts.
+
+`BlockPreProcessor` interface allows customization of pre-processing of block elements at the
+time they are closed by the parser. This is done by the `ParagaraphParser` to extract leading
+reference definition from the paragraph. Special handling of `ParagraphParser` block was removed
+from the parser and instead a generic mechanism was added that not only allows any `BlockParser`
+to perform similar functionality but to also allow adding custom pre-processors to handle
+elements other than the built in reference parsing.
+
+Document level, extensible properties were added to allow extensions to have document level
+properties and make them available during rendering. While parsing these are available from the
+`ParserState`, `state` parameter and during post processing and rendering from the `Document`
+node reachable via `getDocument()` method of `Node`.
+
+`PropertyKey` defines the property, its type and default value instantiation. `PropertyHolder`
+interface is used to access the stored properties. `NodeRepository` is an abstract class used to
+repositories for things like: references, footnotes and abbreviations.
+
+Since the AST now represents the source document not the HTML to be rendered this also means
+that the text stored in the AST is exactly as it is in the source. This means that all
+un-escaping and resolving of references has to be done during the rendering phase. For example a
+footnote reference to an undefined footnote will be rendered as if it was a Text node, including
+any emphasis embedded in the footnote id.
+
+This extra processing is not much of an issue since the necessary member methods were added to
+the `BasedSequence` `CharSequence` used to represent all text in the AST.  
+
+### Parser
+
+TBD
+
+### Renderer
+
+Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
+hierarchical tags.
+
+All the `HtmlWriter` methods now return `this` so method chaining can be used. Additionally,
+`tag()` and `indentedTag()` methods that take a `Runnable` will automatically close the tag, and
+un-indent after the `run()` method is executed. This makes seeing the HTML hierarchy easier in
+the rendered output and in the source:
+
+Here is the before node renderer example:
+
+```java
+    @Override
+    public void visit(BlockQuote node) {
+        html.line();
+        html.tag("blockquote", getAttrs(node));
+        html.line();
+        visitChildren(node);
+        html.line();
+        html.tag("/blockquote");
+        html.line();
+    }
+```
+
+And here is the after:
+
+```java
+    @Override
+    public void visit(BlockQuote node) {
+        html.withAttr().tagIndent("blockquote", () -> {
+            visitChildren(node);
+        });
+    }
+```
+
+For greater stack use the added benefit is indenting child tags of the block quote, if
+indentSize is set for the Renderer. Attributes are easier to handle since they only require a
+`.withAttr()` call before the `tag()` method and automatically closing tag. The previous
+behavior of using explicit attribute parameter is still preserved.
+
+Some methods changed to be more descriptive instead of passing parameters and new methods were
+added:
+
+- `tagVoid()` a void tag
+- `tagVoidLine()` a void tag that should be by itself on a line, equivalent to
+  `.line().tag().line()`
+- `tagLine()` a non-void tag that should start on a new line and should have its closing tag the
+  last one on the line.
+- `tagIndent()` a tag that indents contained lines.
+- `attr(String name, String value)` set an attribute for the next `.withAttr()` tag.
+- `withAttr()` the next tag should take accumulated attributes as default and allow overrides by
+  extensions.
+
+## Available Extensions
+
 The following extensions are developed with this library, each in their own artifact.
 
 ### Autolink
@@ -74,7 +194,6 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
 Adds support for metadata through a YAML front matter block. This extension only supports a
 subset of YAML syntax. Here's an example of what's supported:
-
 
     ---
     
