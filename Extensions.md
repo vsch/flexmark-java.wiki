@@ -53,7 +53,7 @@ The other phases are only called on the `Document` root node and only for custom
 implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node node,
 RenderingPhase phase)`.
 
-The extension can call `context.render(node)` and `context.renderChildren(node)` for during any
+The extension can call `context.render(node)` and `context.renderChildren(node)` during any
 rendering phase. The functions will process the node as they do during the `BODY` rendering
 phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes referenced
 within the page. Similarly, Table of Contents extension can use the `BODY_TOP` phase to insert
@@ -67,25 +67,28 @@ time they are closed by the parser. This is done by the `ParagaraphParser` to ex
 reference definition from the paragraph. Special handling of `ParagraphParser` block was removed
 from the parser and instead a generic mechanism was added that not only allows any `BlockParser`
 to perform similar functionality but to also allow adding custom pre-processors to handle
-elements other than the built in reference parsing.
+elements other than the built in references.
 
 Document level, extensible properties were added to allow extensions to have document level
-properties and make them available during rendering. While parsing these are available from the
-`ParserState`, `state` parameter and during post processing and rendering from the `Document`
-node reachable via `getDocument()` method of `Node`.
+properties which are available during rendering. While parsing these are available from the
+`ParserState`, `state` parameter and during post-processing and rendering from the `Document`
+node reachable via `getDocument()` method of any `Node`.
 
 `PropertyKey` defines the property, its type and default value instantiation. `PropertyHolder`
 interface is used to access the stored properties. `NodeRepository` is an abstract class used to
-repositories for things like: references, footnotes and abbreviations.
+create repositories like: references, footnotes and abbreviations.
 
-Since the AST now represents the source document not the HTML to be rendered this also means
-that the text stored in the AST is exactly as it is in the source. This means that all
-un-escaping and resolving of references has to be done during the rendering phase. For example a
-footnote reference to an undefined footnote will be rendered as if it was a Text node, including
-any emphasis embedded in the footnote id.
+Since the AST now represents the source of the document not the HTML to be rendered, the text
+stored in the AST must be as it is in the source. This means that all un-escaping and resolving
+of references has to be done during the rendering phase. For example a footnote reference to an
+undefined footnote will be rendered as if it was a Text node, including any emphasis embedded in
+the footnote id. If the footnote reference is defined it will render both as expected.
+
+Another issue is disparate end of lines used in the source. This means that text which contains
+end of lines must be normalized before it is rendered.
 
 This extra processing is not much of an issue since the necessary member methods were added to
-the `BasedSequence` `CharSequence` used to represent all text in the AST.  
+the `BasedSequence` class used to represent all text in the AST.  
 
 ### Parser
 
