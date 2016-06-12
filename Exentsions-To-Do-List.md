@@ -6,6 +6,7 @@
         - [ ] Table Spans option to be implemented for gfm-tables extension
         - [ ] Wiki Links with GitHub and Creole syntax
         - [x] Emoji Shortcuts with use GitHub emoji URL option
+        - [ ] Multi line image URLs
     - GitHub Syntax
         - [x] Strikethrough
         - [ ] Task Lists

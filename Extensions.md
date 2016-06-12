@@ -27,199 +27,91 @@ HtmlRenderer renderer = HtmlRenderer.builder().extensions(extensions).build();
 
 To configure another extension in the above example, just add it to the list.
 
-## Changes to Extension API
+### Configuring Options
 
-`PhasedNodeRenderer` and `BlockPreProcessor` interfaces were added with associated `Builder`
-methods for extending the parser.
+A generic options API was added to allow easy configuration of the parser, renderer and
+extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
+defines the type of its value and a default value.
 
-`PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
-document. These phases are listed in the order of their occurrence during document rendering:
+The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
+being a read only container. Since the data key provides a unique identifier for the data there
+is no collision for options.
 
-- `HEAD_TOP`
-- `HEAD`
-- `HEAD_CSS`
-- `HEAD_SCRIPTS`
-- `HEAD_BOTTOM`
-- `BODY_TOP`
-- `BODY`
-- `BODY_BOTTOM`
-- `BODY_LOAD_SCRIPTS`
-- `BODY_SCRIPTS`
+To configure the parser or renderer, pass a data holder to the `builder()` method.
 
-`BODY` phase is the standard HTML generated using the `NodeRenderer::render(Node node)` method.
-It is called for every node in the document.
+```java
+public class SomeClass {
+    static final MutableDataHolder OPTIONS = new MutableDataSet()
+            .set(Parser.REFERENCES_KEEP, KeepType.LAST)
+            .set(HtmlRenderer.INDENT_SIZE, 2)
+            .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
+            ;
+    
+    static final Parser PARSER = Parser.builder(OPTIONS).build();
+    static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
+}
+```
 
-The other phases are only called on the `Document` root node and only for custom renderers that
-implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node node,
-RenderingPhase phase)`.
+In the code sample above, `ReferenceRepository.KEEP` defines the behavior of references when
+duplicate references are defined in the source. In this case it is configured to keep the last
+value, whereas the default behavior is to keep the first value.
 
-The extension can call `context.render(node)` and `context.renderChildren(node)` during any
-rendering phase. The functions will process the node as they do during the `BODY` rendering
-phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes referenced
-within the page. Similarly, Table of Contents extension can use the `BODY_TOP` phase to insert
-the table of contents at the top of the document.
+The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for
+rendering. Similarly, extension options can be added at the same time. Any options not set will
+default to their respective defaults as defined by their data keys.
 
-The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
-document, with style sheets and scripts.
+All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as
+is the case for references, abbreviations and footnotes. This provides a consistent mechanism
+for overriding the default behavior of these references for duplicates from keep first to keep
+last.
 
-`BlockPreProcessor` interface allows customization of pre-processing of block elements at the
-time they are closed by the parser. This is done by the `ParagaraphParser` to extract leading
-reference definition from the paragraph. Special handling of `ParagraphParser` block was removed
-from the parser and instead a generic mechanism was added that not only allows any `BlockParser`
-to perform similar functionality but to also allow adding custom pre-processors to handle
-elements other than the built in references.
+By convention, data keys are defined in the extension class and in the case of the core in the
+`Parser` or `HtmlRenderer`.
 
-Document level, extensible properties were added to allow extensions to have document level
-properties which are available during rendering. While parsing these are available from the
-`ParserState`, `state` parameter and during post-processing and rendering from the `Document`
-node reachable via `getDocument()` method of any `Node`.
+Data keys are defined in the following classes:
 
-`PropertyKey` defines the property, its type and default value instantiation. `PropertyHolder`
-interface is used to access the stored properties. `NodeRepository` is an abstract class used to
-create repositories like: references, footnotes and abbreviations.
-
-Since the AST now represents the source of the document not the HTML to be rendered, the text
-stored in the AST must be as it is in the source. This means that all un-escaping and resolving
-of references has to be done during the rendering phase. For example a footnote reference to an
-undefined footnote will be rendered as if it was a Text node, including any emphasis embedded in
-the footnote id. If the footnote reference is defined it will render both as expected.
-
-Another issue is disparate end of lines used in the source. This means that text which contains
-end of lines must be normalized before it is rendered.
-
-This extra processing is not much of an issue since the necessary member methods were added to
-the `BasedSequence` class used to represent all text in the AST.  
+| Class                 | Static Field                   | Default Value         | Description                                                                   |
+|-----------------------|--------------------------------|-----------------------|-------------------------------------------------------------------------------|
+| Parser                | BLOCK_QUOTE_PARSER             | true                  | enable parsing of block quotes                                                |
+| Parser                | HEADING_PARSER                 | true                  | enable parsing of headings                                                    |
+| Parser                | FENCED_CODE_BLOCK_PARSER       | true                  | enable parsing of fenced code blocks                                          |
+| Parser                | HTML_BLOCK_PARSER              | true                  | enable parsing of html blocks                                                 |
+| Parser                | THEMATIC_BREAK_PARSER          | true                  | enable parsing of thematic breaks                                             |
+| Parser                | LIST_BLOCK_PARSER              | true                  | enable parsing of lists                                                       |
+| Parser                | INDENTED_CODE_BLOCK_PARSER     | true                  | enable parsing of indented code block                                         |
+| Parser                | REFERENCE_BLOCK_PRE_PROCESSOR  | true                  | enable parsing of reference definitions                                       |
+| Parser                | ASTERISK_DELIMITER_PROCESSOR   | true                  | enable asterisk delimiter inline processing.                                  |
+| Parser                | UNDERSCORE_DELIMITER_PROCESSOR | true                  | enable underscore delimiter inline processing.                                |
+| Parser                | REFERENCES                     | new repository        | repository for documents reference definitions                                |
+| Parser                | REFERENCES_KEEP                | `KeepType.FIRST`      | which duplicates to keep.                                                     |
+| HtmlRenderer          | SOFT_BREAK                     | `"\n"`                | string to use for rendering soft breaks                                       |
+| HtmlRenderer          | ESCAPE_HTML                    | false                 | escape html found in the document                                             |
+| HtmlRenderer          | PERCENT_ENCODE_URLS            | false                 | percent encode urls                                                           |
+| HtmlRenderer          | INDENT_SIZE                    | 0                     | how many spaces to use for each indent level of nested tags                   |
+| AbbreviationExtension | ABBREVIATIONS                  | new repository        | repository for documents abbreviation definitions                             |
+| AbbreviationExtension | ABBREVIATIONS_KEEP             | `KeepType.FIRST`      | which duplicates to keep.                                                     |
+| FootnoteExtension     | FOOTNOTES                      | new repository        | repository for documents footnote definitions                                 |
+| FootnoteExtension     | FOOTNOTES_KEEP                 | `KeepType.FIRST`      | which duplicates to keep.                                                     |
+| TablesExtension       | MAX_HEADER_ROWS                | `Integer.MAX_INTEGER` | maximum number of header rows                                                 |
+| TablesExtension       | APPEND_MISSING_COLUMNS         | false                 | whether table body columns should be at least the number or header columns    |
+| TablesExtension       | DISCARD_EXTRA_COLUMNS          | false                 | whether to discard body columns that are beyond what is defined in the header |
+| TablesExtension       | COLUMN_SPANS                   | true                  | treat consecutive pipes at the end of a column as defining spanning column.   |
 
 ### Parser
 
-TBD
+Unified options handling added which are also used to selectively disable loading of core
+parsers and processors.
+
+`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
+properties.
 
 ### Renderer
 
+Unified options handling added, existing configuration options were kept but now they modify the
+corresponding unified option.
+
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
-hierarchical tags.
-
-All the `HtmlWriter` methods now return `this` so method chaining can be used. Additionally,
-`tag()` and `indentedTag()` methods that take a `Runnable` will automatically close the tag, and
-un-indent after the `run()` method is executed. This makes seeing the HTML hierarchy easier in
-the rendered output and in the source:
-
-Here is the before node renderer example:
-
-```java
-    @Override
-    public void visit(BlockQuote node) {
-        html.line();
-        html.tag("blockquote", getAttrs(node));
-        html.line();
-        visitChildren(node);
-        html.line();
-        html.tag("/blockquote");
-        html.line();
-    }
-```
-
-And here is the after:
-
-```java
-    @Override
-    public void visit(BlockQuote node) {
-        html.withAttr().tagIndent("blockquote", () -> {
-            visitChildren(node);
-        });
-    }
-```
-
-For increased stack use the added benefit is indenting child tags of the block quote, if
-indentSize is set for the Renderer. Attributes are easier to handle since they only require a
-`.withAttr()` call before the `tag()` method and automatically closing tag. The previous
-behavior of using explicit attribute parameter is still preserved.
-
-I find it is more convenient to validate:
-
-```html
-<p>This paragraph has a footnote<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
-<div class="footnotes">
-  <hr />
-  <ol>
-    <li id="fn-1">
-      <p>This is the body of the footnote.
-      with continuation text. Inline <em>italic</em> and
-      <strong>bold</strong>.</p>
-      <p>Multiple paragraphs are supported as other
-      markdown elements such as lists.</p>
-      <ul>
-        <li>item 1</li>
-        <li>item 2</li>
-      </ul>
-      <a href="#fnref-1" class="footnote-backref">&#8617;</a>
-    </li>
-  </ol>
-</div>
-```
-
-Rather than:
-
-```html
-<p>This paragraph has a footnote<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
-<div class="footnotes">
-<hr />
-<ol>
-<li id="fn-1">
-<p>This is the body of the footnote.
-with continuation text. Inline <em>italic</em> and
-<strong>bold</strong>.</p>
-<p>Multiple paragraphs are supported as other
-markdown elements such as lists.</p>
-<ul>
-<li>item 1</li>
-<li>item 2</li>
-</ul>
-<a href="#fnref-1" class="footnote-backref">&#8617;</a>
-</li>
-</ol>
-</div>
-```
-
-Or to correlate 
-
-```markdown
-> - item 1
-> - item 2
->     1. item 1
->     2. item 2
-```
-
-```html
-<blockquote>
-  <ul>
-    <li>item 1</li>
-    <li>item 2
-      <ol>
-        <li>item 1</li>
-        <li>item 2</li>
-      </ol>
-    </li>
-  </ul>
-</blockquote>
-```
-
-Some methods of HtmlWriter were changed to be more descriptive instead of passing boolean
-arguments. New methods were added to allow accumulation of attributes without having to create a
-hash map and then invoke `extendRenderingNodeAttributes()`:
-
-- `tagVoid()` a void tag
-- `tagVoidLine()` a void tag that should be by itself on a line, equivalent to
-  `.line().tag().line()`
-- `tagLine()` a non-void tag that should start on a new line and should have its closing tag the
-  last one on the line.
-- `tagIndent()` a tag that indents contained lines, takes a `Runnable` argument.
-- `attr(String name, String value)` set an attribute for the next `.withAttr()` tag generation.
-- `withAttr()` the next tag should take accumulated attributes as default and allow overrides by
-  extensions.
-- `withCondIndent()` will do an indent before an indenting child tag. Used by a tight list item,
-  which does not normally do an indent, but if it contains other indenting tags then these
-  should be indented. 
+hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
 
 ## Available Extensions
 
@@ -251,8 +143,6 @@ document with links from footnote references to footnotes and reverse.
 
 Converts:
 
-
-
 Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
 
 ### Strikethrough
@@ -275,11 +165,6 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 Adds support for metadata through a YAML front matter block. This extension only supports a
 subset of YAML syntax. Here's an example of what's supported:
 
-```
-
-
-```
-
 ```markdown
     ---
     
@@ -290,7 +175,6 @@ subset of YAML syntax. Here's an example of what's supported:
     
     document starts here 
 ```
-
 
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
