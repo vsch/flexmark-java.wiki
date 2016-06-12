@@ -72,7 +72,7 @@ No attempt is made to keep backward compatibility to the original project.
 [[Extensions]]   
 [[Writing Extensions]]   
 [[Testing]]   
-[[Exentsions To Do List]]   
+[[Extensions To Do List]]   
 [[Benchmarks]]   
 
 [idea-markdown]: https://github.com/nicoulaj/idea-markdown
