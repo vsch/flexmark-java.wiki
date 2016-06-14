@@ -182,12 +182,14 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
 The following options are available:
 
-| Class           | Static Field           | Default Value         | Description                                                                   |
-|-----------------|------------------------|-----------------------|-------------------------------------------------------------------------------|
-| TablesExtension | MAX_HEADER_ROWS        | `Integer.MAX_INTEGER` | maximum number of header rows                                                 |
-| TablesExtension | APPEND_MISSING_COLUMNS | `false`               | whether table body columns should be at least the number or header columns    |
-| TablesExtension | DISCARD_EXTRA_COLUMNS  | `false`               | whether to discard body columns that are beyond what is defined in the header |
-| TablesExtension | COLUMN_SPANS           | `true`                | treat consecutive pipes at the end of a column as defining spanning column.   |
+| Class           | Static Field             | Default Value         | Description                                                                                                 |
+|-----------------|--------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------|
+| TablesExtension | MIN_HEADER_ROWS          | `0`                   | minimum number of header rows                                                                               |
+| TablesExtension | MAX_HEADER_ROWS          | `Integer.MAX_INTEGER` | maximum number of header rows                                                                               |
+| TablesExtension | HEADER_SEPARATOR_COLUMNS | `false`               | when true only tables whose header lines contain no more columns than the separator line will be recognized |
+| TablesExtension | APPEND_MISSING_COLUMNS   | `false`               | whether table body columns should be at least the number or header columns                                  |
+| TablesExtension | DISCARD_EXTRA_COLUMNS    | `false`               | whether to discard body columns that are beyond what is defined in the header                               |
+| TablesExtension | COLUMN_SPANS             | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                 |
 
 ### WikiLinks
 
