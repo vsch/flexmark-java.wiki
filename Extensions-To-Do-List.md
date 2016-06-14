@@ -1,4 +1,6 @@
 - Parser options to be implemented:
+    - Header Id/Auto Anchors Attribute provider
+    
     - GitHub Extensions
         - [x] Auto links
         - [x] Fenced code blocks

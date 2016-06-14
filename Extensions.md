@@ -70,34 +70,26 @@ By convention, data keys are defined in the extension class and in the case of t
 
 Data keys are defined in the following classes:
 
-| Class                 | Static Field                   | Default Value         | Description                                                                           |
-|-----------------------|--------------------------------|-----------------------|---------------------------------------------------------------------------------------|
-| Parser                | BLOCK_QUOTE_PARSER             | true                  | enable parsing of block quotes                                                        |
-| Parser                | HEADING_PARSER                 | true                  | enable parsing of headings                                                            |
-| Parser                | FENCED_CODE_BLOCK_PARSER       | true                  | enable parsing of fenced code blocks                                                  |
-| Parser                | HTML_BLOCK_PARSER              | true                  | enable parsing of html blocks                                                         |
-| Parser                | THEMATIC_BREAK_PARSER          | true                  | enable parsing of thematic breaks                                                     |
-| Parser                | LIST_BLOCK_PARSER              | true                  | enable parsing of lists                                                               |
-| Parser                | INDENTED_CODE_BLOCK_PARSER     | true                  | enable parsing of indented code block                                                 |
-| Parser                | REFERENCE_BLOCK_PRE_PROCESSOR  | true                  | enable parsing of reference definitions                                               |
-| Parser                | ASTERISK_DELIMITER_PROCESSOR   | true                  | enable asterisk delimiter inline processing.                                          |
-| Parser                | UNDERSCORE_DELIMITER_PROCESSOR | true                  | enable underscore delimiter inline processing.                                        |
-| Parser                | WIKI_LINKS                     | false                 | enable wiki link parsing and rendering                                                |
-| Parser                | WIKI_LINKS_LINK_FIRST          | false                 | wiki link with optional text syntax has link first (Creole), default text first (GFM) |
-| Parser                | REFERENCES                     | new repository        | repository for documents reference definitions                                        |
-| Parser                | REFERENCES_KEEP                | `KeepType.FIRST`      | which duplicates to keep.                                                             |
-| HtmlRenderer          | SOFT_BREAK                     | `"\n"`                | string to use for rendering soft breaks                                               |
-| HtmlRenderer          | ESCAPE_HTML                    | false                 | escape html found in the document                                                     |
-| HtmlRenderer          | PERCENT_ENCODE_URLS            | false                 | percent encode urls                                                                   |
-| HtmlRenderer          | INDENT_SIZE                    | 0                     | how many spaces to use for each indent level of nested tags                           |
-| AbbreviationExtension | ABBREVIATIONS                  | new repository        | repository for documents abbreviation definitions                                     |
-| AbbreviationExtension | ABBREVIATIONS_KEEP             | `KeepType.FIRST`      | which duplicates to keep.                                                             |
-| FootnoteExtension     | FOOTNOTES                      | new repository        | repository for documents footnote definitions                                         |
-| FootnoteExtension     | FOOTNOTES_KEEP                 | `KeepType.FIRST`      | which duplicates to keep.                                                             |
-| TablesExtension       | MAX_HEADER_ROWS                | `Integer.MAX_INTEGER` | maximum number of header rows                                                         |
-| TablesExtension       | APPEND_MISSING_COLUMNS         | false                 | whether table body columns should be at least the number or header columns            |
-| TablesExtension       | DISCARD_EXTRA_COLUMNS          | false                 | whether to discard body columns that are beyond what is defined in the header         |
-| TablesExtension       | COLUMN_SPANS                   | true                  | treat consecutive pipes at the end of a column as defining spanning column.           |
+| Class        | Static Field                   | Default Value    | Description                                                                           |
+|--------------|--------------------------------|------------------|---------------------------------------------------------------------------------------|
+| Parser       | BLOCK_QUOTE_PARSER             | `true`           | enable parsing of block quotes                                                        |
+| Parser       | HEADING_PARSER                 | `true`           | enable parsing of headings                                                            |
+| Parser       | FENCED_CODE_BLOCK_PARSER       | `true`           | enable parsing of fenced code blocks                                                  |
+| Parser       | HTML_BLOCK_PARSER              | `true`           | enable parsing of html blocks                                                         |
+| Parser       | THEMATIC_BREAK_PARSER          | `true`           | enable parsing of thematic breaks                                                     |
+| Parser       | LIST_BLOCK_PARSER              | `true`           | enable parsing of lists                                                               |
+| Parser       | INDENTED_CODE_BLOCK_PARSER     | `true`           | enable parsing of indented code block                                                 |
+| Parser       | REFERENCE_BLOCK_PRE_PROCESSOR  | `true`           | enable parsing of reference definitions                                               |
+| Parser       | ASTERISK_DELIMITER_PROCESSOR   | `true`           | enable asterisk delimiter inline processing.                                          |
+| Parser       | UNDERSCORE_DELIMITER_PROCESSOR | `true`           | enable underscore delimiter inline processing.                                        |
+| Parser       | WIKI_LINKS                     | `false`          | enable wiki link parsing and rendering                                                |
+| Parser       | WIKI_LINKS_LINK_FIRST          | `false`          | wiki link with optional text syntax has link first (Creole), default text first (GFM) |
+| Parser       | REFERENCES                     | new repository   | repository for document's reference definitions                                        |
+| Parser       | REFERENCES_KEEP                | `KeepType.FIRST` | which duplicates to keep.                                                             |
+| HtmlRenderer | SOFT_BREAK                     | `"\n"`           | string to use for rendering soft breaks                                               |
+| HtmlRenderer | ESCAPE_HTML                    | `false`          | escape html found in the document                                                     |
+| HtmlRenderer | PERCENT_ENCODE_URLS            | `false`          | percent encode urls                                                                   |
+| HtmlRenderer | INDENT_SIZE                    | `0`              | how many spaces to use for each indent level of nested tags                           |
 
 ### Parser
 
@@ -132,11 +124,24 @@ optionally into `<a></a>` with titles for the abbreviation expansion.
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
+The following options are available:
+
+| Class                 | Static Field       | Default Value    | Description                                       |
+|-----------------------|--------------------|------------------|---------------------------------------------------|
+| AbbreviationExtension | ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions |
+| AbbreviationExtension | ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                         |
+
 ### Emoji
 
 Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]  
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
+
+The following options are available:
+
+| Class          | Static Field    | Default Value | Description                                                                            |
+|----------------|-----------------|---------------|----------------------------------------------------------------------------------------|
+| EmojiExtension | ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
 
 ### Footnotes
 
@@ -146,6 +151,16 @@ document with links from footnote references to footnotes and reverse.
 Converts:
 
 Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
+
+The following options are available:
+
+| Class             | Static Field             | Default Value    | Description                                                                         |
+|-------------------|--------------------------|------------------|-------------------------------------------------------------------------------------|
+| FootnoteExtension | FOOTNOTES                | new repository   | repository for document's footnote definitions                                       |
+| FootnoteExtension | FOOTNOTES_KEEP           | `KeepType.FIRST` | which duplicates to keep.                                                           |
+| FootnoteExtension | FOOTNOTE_REF_PREFIX      | `""`             | Prefix to use when rendering footnote reference.                                    |
+| FootnoteExtension | FOOTNOTE_REF_SUFFIX      | `""`             | Suffix to use when rendering footnote reference.                                    |
+| FootnoteExtension | FOOTNOTE_BACK_REF_STRING | `"&#8617;"`      | String to use for the link text on the footnote back link to text, default: &#8617; |
 
 ### Strikethrough
 
@@ -161,6 +176,30 @@ handle column span syntax, ability to have more than one header row, disparate c
 between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
+
+The following options are available:
+
+| Class           | Static Field           | Default Value         | Description                                                                   |
+|-----------------|------------------------|-----------------------|-------------------------------------------------------------------------------|
+| TablesExtension | MAX_HEADER_ROWS        | `Integer.MAX_INTEGER` | maximum number of header rows                                                 |
+| TablesExtension | APPEND_MISSING_COLUMNS | `false`               | whether table body columns should be at least the number or header columns    |
+| TablesExtension | DISCARD_EXTRA_COLUMNS  | `false`               | whether to discard body columns that are beyond what is defined in the header |
+| TablesExtension | COLUMN_SPANS           | `true`                | treat consecutive pipes at the end of a column as defining spanning column.   |
+
+### WikiLinks
+
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
+handle column span syntax, ability to have more than one header row, disparate column numbers
+between rows, etc.
+
+Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
+
+The following options are available:
+
+| Class             | Static Field        | Default Value | Description                                                                                                                                    |
+|-------------------|---------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| WikiLinkExtension | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is uses `[[first|second]]`, true if \the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
+| WikiLinkExtension | LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                      |
 
 ### YAML front matter
 
