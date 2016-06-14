@@ -84,12 +84,15 @@ Data keys are defined in the following classes:
 | Parser       | UNDERSCORE_DELIMITER_PROCESSOR | `true`           | enable underscore delimiter inline processing.                                        |
 | Parser       | WIKI_LINKS                     | `false`          | enable wiki link parsing and rendering                                                |
 | Parser       | WIKI_LINKS_LINK_FIRST          | `false`          | wiki link with optional text syntax has link first (Creole), default text first (GFM) |
-| Parser       | REFERENCES                     | new repository   | repository for document's reference definitions                                        |
+| Parser       | REFERENCES                     | new repository   | repository for document's reference definitions                                       |
 | Parser       | REFERENCES_KEEP                | `KeepType.FIRST` | which duplicates to keep.                                                             |
+|              |                                |                  |                                                                                       |
 | HtmlRenderer | SOFT_BREAK                     | `"\n"`           | string to use for rendering soft breaks                                               |
 | HtmlRenderer | ESCAPE_HTML                    | `false`          | escape html found in the document                                                     |
 | HtmlRenderer | PERCENT_ENCODE_URLS            | `false`          | percent encode urls                                                                   |
 | HtmlRenderer | INDENT_SIZE                    | `0`              | how many spaces to use for each indent level of nested tags                           |
+| HtmlRenderer | SUPPRESS_HTML_BLOCKS           | `false`          | suppress html output for html blocks                                                  |
+| HtmlRenderer | SUPPRESS_INLINE_HTML           | `false`          | suppress html output for inline html                                                  |
 
 ### Parser
 
@@ -126,10 +129,10 @@ Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
 The following options are available:
 
-| Class                 | Static Field       | Default Value    | Description                                       |
-|-----------------------|--------------------|------------------|---------------------------------------------------|
+| Class                 | Static Field       | Default Value    | Description                                        |
+|-----------------------|--------------------|------------------|----------------------------------------------------|
 | AbbreviationExtension | ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions |
-| AbbreviationExtension | ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                         |
+| AbbreviationExtension | ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                          |
 
 ### Emoji
 
@@ -156,7 +159,7 @@ The following options are available:
 
 | Class             | Static Field             | Default Value    | Description                                                                         |
 |-------------------|--------------------------|------------------|-------------------------------------------------------------------------------------|
-| FootnoteExtension | FOOTNOTES                | new repository   | repository for document's footnote definitions                                       |
+| FootnoteExtension | FOOTNOTES                | new repository   | repository for document's footnote definitions                                      |
 | FootnoteExtension | FOOTNOTES_KEEP           | `KeepType.FIRST` | which duplicates to keep.                                                           |
 | FootnoteExtension | FOOTNOTE_REF_PREFIX      | `""`             | Prefix to use when rendering footnote reference.                                    |
 | FootnoteExtension | FOOTNOTE_REF_SUFFIX      | `""`             | Suffix to use when rendering footnote reference.                                    |
