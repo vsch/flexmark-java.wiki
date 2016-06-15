@@ -295,7 +295,7 @@ the the rendered html:
 </blockquote>
 ```
 
-than this: 
+than this:
 
 ```html
 <blockquote>
