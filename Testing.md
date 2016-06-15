@@ -13,14 +13,18 @@ test more than one parser configuration.
 In all cases the original format is supported and the original spec.txt file is used to validate
 parser compliance.
 
-`FullSpecTestCase` class was added which regenerates the spec text with the expected HTML and
-AST replaced by the parser generated results then asserting that this is equal to the original.
-This allows comparing compliance to full spec in one place and in the case of running the tests
-in JetBrains IDEA, makes it easy to copy generated results to the expected text. This makes
-creating new tests much easier.  
+`ComboSpecTestCase` class which combines the functionality of `SpecTestCase` and
+`FullSpecTestCase`. Only one test class per extension is needed if all the tests can be done via
+a spec.txt file.   
+
+`FullSpecTestCase` regenerates the spec text with the expected HTML and AST replaced by the
+parser generated results then asserting that this is equal to the original, in addition to
+running the individual tests. This allows comparing compliance to full spec in one place and in
+the case of running the tests in JetBrains IDEA, makes it easy to copy generated results to the
+expected inputs to make creating and updating expected results easier.....
 
 If the spec file does not have an AST section then the expected AST will not be generated or
-validated, nor will it be present in the generated full file result. 
+validated, nor will it be present in the generated full file result.
 
 The markdown headers in the spec are used to mark sections. Each test case has the following
 format:
@@ -33,7 +37,8 @@ format:
   option set identifier, leading and trailing blanks of the identifier are ignored. If the
   resulting identifier is empty then default parser configuration will be used.
 
-- `FullSpecTestCase` will add `Section`, example number and any options.  
+- `FullSpecTestCase` will add `Section`, example number and any options provided in the original
+  spec file.  
 
 Sample spec examples with and without the `options()` clause
 
@@ -90,4 +95,23 @@ modify the markdown source for the extension, deleting the expected HTML and AST
 leaving the `.` separator lines. Running the `FullSpecTestCase` derived test will create a full
 spec file with all section filled in with actual results. These should be validated then copied
 to the spec file.
+
+The options are passed to the test class `options(String optionSet)` method with a `DataHolder`
+return value which will be used to run the example for which this option was provided.
+
+```java
+public class ComboCustomSpecTest extends ComboSpecTestCase {
+    private static final Map<String, DataHolder> optionsMap = new HashMap<>();
+    static {
+        optionsMap.put("option", new MutableDataSet()
+                .set(CustomExtension.USE_CUSTOM_OPTION, true)
+        );
+    }
+
+    @Override
+    protected DataHolder options(String optionSet) {
+        return optionsSet(optionSet);
+    }
+}
+```
 

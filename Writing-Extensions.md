@@ -88,6 +88,56 @@ last.
 By convention, data keys are defined in the extension class and in the case of the core in the
 `Parser` or `HtmlRenderer`.
 
+:warning: `BlockParserFactory` instances are assumed to be stateless and will be re-used by
+other builders with a different set of options. If you need to store state for a document then
+the extension should define a data key for the class holding the extension state and use the
+`get()` or `getOrCompute()` method of the `ParserState::getOptions()` data holder to retrieve
+the value. The `getOrCompute()` is there for convenience if you need to use more than just
+options to create the initial value.
+
+:warning: The `DataHolder` argument passed to the `DataValueFactory::create()` method will be
+`null` when creating a read-only default value instance for use by the key. The class
+constructor should be able to handle this case seamlessly. To make it convenient to implement
+such classes, use the `DataKey::getFrom(DataHolder)` method instead of the
+`DataHolder::get(DataKey)` method to access the values of interest. The former will provide the
+key's default value if the data holder argument is `null`, the latter will generate a run time
+`java.lang.ExceptionInInitializerError` error.
+
+For example `flexmark-ext-tables` extension uses this method to store its options eliminating
+the need to extract multiple values from the data holder on every line of every block that it
+tires to match to a table separator line:
+
+```java
+class TableParserOptions {
+    final public int maxHeaderRows;
+    final public int minHeaderRows;
+    final public boolean appendMissingColumns;
+    final public boolean discardExtraColumns;
+    final public boolean columnSpans;
+    final public boolean headerSeparatorColumns;
+
+    TableParserOptions(DataHolder options) {
+        this.maxHeaderRows = TablesExtension.MAX_HEADER_ROWS.getFrom(options);
+        this.minHeaderRows = TablesExtension.MIN_HEADER_ROWS.getFrom(options);
+        this.appendMissingColumns = TablesExtension.APPEND_MISSING_COLUMNS.getFrom(options);
+        this.discardExtraColumns = TablesExtension.DISCARD_EXTRA_COLUMNS.getFrom(options);
+        this.columnSpans = TablesExtension.COLUMN_SPANS.getFrom(options);
+        this.headerSeparatorColumns = TablesExtension.HEADER_SEPARATOR_COLUMNS.getFrom(options);
+    }
+}
+
+public class TableBlockParser extends AbstractBlockParser {
+    private static DataKey<TableParserOptions> CACHED_TABLE_OPTIONS = new DataKey<>("CACHED_TABLE_OPTIONS", TableParserOptions::new);
+
+    public static class Factory extends AbstractBlockParserFactory {
+        @Override
+        public BlockStart tryStart(ParserState state, MatchedBlockParser matchedBlockParser) {
+            TableParserOptions options = state.getProperties().get(CACHED_TABLE_OPTIONS);
+        }
+    }
+}
+```
+
 Option data keys for the `Parser`:
 
 | Class  | Static Field                   | Default Value    | Description                                                                                                                      |
@@ -239,6 +289,7 @@ the rendered output.
 Here is the before node renderer source:
 
 ```java
+class CustomNodeRenderer implements NodeRenderer {
     @Override
     public void visit(BlockQuote node) {
         html.line();
@@ -249,17 +300,20 @@ Here is the before node renderer source:
         html.tag("/blockquote");
         html.line();
     }
+}
 ```
 
 And here is the after:
 
 ```java
+class CustomNodeRenderer implements NodeRenderer {
     @Override
     public void visit(BlockQuote node) {
         html.withAttr().tagIndent("blockquote", () -> {
             context.visitChildren(node);
         });
     }
+}
 ```
 
 For increased stack use the added benefits are:
