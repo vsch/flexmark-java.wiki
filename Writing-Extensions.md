@@ -136,8 +136,8 @@ document. These phases are listed in the order of their occurrence during docume
 - `BODY_LOAD_SCRIPTS`
 - `BODY_SCRIPTS`
 
-`BODY` phase is the standard HTML generated using the `NodeRenderer::render(Node node)` method.
-It is called for every node in the document.
+`BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node node)`
+method. It is called for every node in the document.
 
 The other phases are only called on the `Document` root node and only for custom renderers that
 implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node node,
@@ -199,14 +199,15 @@ added to the `BasedSequence` class, which used to represent all text in the AST.
 
 ### Parser
 
-## Parser Unified options handling added which are also used to selectively disable loading of
+Parser Unified options handling was added which are also can be used to selectively disable
+loading of core processors for greater customization.
 
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
 properties.
 
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize p
 
-There are also new extension points for the parser:
+New extension points for the parser:
 
 - `BlockPreProcessor` is used by the `ParagraphBlock` to extract reference definitions from the
   beginning of the paragraph, but can be used by any other block for the same purpose. Any
@@ -233,7 +234,7 @@ hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in option
 All the `HtmlWriter` methods now return `this` so method chaining can be used. Additionally,
 `tag()` and `indentedTag()` methods that take a `Runnable` will automatically close the tag, and
 un-indent after the `run()` method is executed. This makes seeing the HTML hierarchy easier in
-the rendered output and in the options.
+the rendered output.
 
 Here is the before node renderer source:
 
@@ -250,7 +251,7 @@ Here is the before node renderer source:
     }
 ```
 
-} ``` And here is
+And here is the after:
 
 ```java
     @Override
@@ -261,16 +262,15 @@ Here is the before node renderer source:
     }
 ```
 
-} ``` For increased stack use the added ben
+For increased stack use the added benefits are:
 
-- indenting child tags of the block quote, if indentSize is set for the Renderer 
+- indenting child tags
 - attributes are easier to handle since they only require setting the attributes with `.attr()`
-  and using `.withAttr()` call before the `tag ()` method 
+  and using `.withAttr()` call before the `tag ()` method
 - tag is automatically close The previous behavior of using explicit attribute parameter is
-  still preserved. 
+  still preserved.
 
-
-I find the indentation useful for testing because it is easier to
+The indentation useful for testing because it is easier to visually validate and correlate:
 
 ```markdown
 > - item 1
@@ -279,7 +279,7 @@ I find the indentation useful for testing because it is easier to
 >     2. item 2
 ```
 
-tem
+the the rendered html:
 
 ```html
 <blockquote>
@@ -292,6 +292,22 @@ tem
       </ol>
     </li>
   </ul>
+</blockquote>
+```
+
+than this: 
+
+```html
+<blockquote>
+<ul>
+<li>item 1</li>
+<li>item 2
+<ol>
+<li>item 1</li>
+<li>item 2</li>
+</ol>
+</li>
+</ul>
 </blockquote>
 ```
 
