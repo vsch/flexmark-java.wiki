@@ -140,21 +140,21 @@ public class TableBlockParser extends AbstractBlockParser {
 
 Option data keys for the `Parser`:
 
-| Class  | Static Field                   | Default Value    | Description                                                                                                                      |
-|--------|--------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Parser | BLOCK_QUOTE_PARSER             | `true`           | enable parsing of block quotes                                                                                                   |
-| Parser | HEADING_PARSER                 | `true`           | enable parsing of headings                                                                                                       |
-| Parser | FENCED_CODE_BLOCK_PARSER       | `true`           | enable parsing of fenced code blocks                                                                                             |
-| Parser | HTML_BLOCK_PARSER              | `true`           | enable parsing of html blocks                                                                                                    |
-| Parser | THEMATIC_BREAK_PARSER          | `true`           | enable parsing of thematic breaks                                                                                                |
-| Parser | LIST_BLOCK_PARSER              | `true`           | enable parsing of lists                                                                                                          |
-| Parser | INDENTED_CODE_BLOCK_PARSER     | `true`           | enable parsing of indented code block                                                                                            |
-| Parser | REFERENCE_BLOCK_PRE_PROCESSOR  | `true`           | enable parsing of reference definitions                                                                                          |
-| Parser | ASTERISK_DELIMITER_PROCESSOR   | `true`           | enable asterisk delimiter inline processing.                                                                                     |
-| Parser | UNDERSCORE_DELIMITER_PROCESSOR | `true`           | enable underscore delimiter inline processing.                                                                                   |
-| Parser | REFERENCES                     | new repository   | repository for document's reference definitions                                                                                  |
-| Parser | REFERENCES_KEEP                | `KeepType.FIRST` | which duplicates to keep.                                                                                                        |
-| Parser | EXTENSIONS                     | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. |
+| Class  | Static Field                      | Default Value    | Description                                                                                                                      |
+|--------|-----------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| Parser | BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                   |
+| Parser | HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                       |
+| Parser | FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                             |
+| Parser | HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                    |
+| Parser | THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                |
+| Parser | LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                          |
+| Parser | INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                            |
+| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                          |
+| Parser | ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                     |
+| Parser | UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                   |
+| Parser | REFERENCES                        | new repository   | repository for document's reference definitions                                                                                  |
+| Parser | REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                        |
+| Parser | EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. |
 
 Option data keys for the `HtmlRenderer`:
 
@@ -169,7 +169,7 @@ Option data keys for the `HtmlRenderer`:
 
 ## Changes to Extension API
 
-`PhasedNodeRenderer` and `BlockPreProcessor` interfaces were added with associated `Builder`
+`PhasedNodeRenderer` and `ParagraphPreProcessor` interfaces were added with associated `Builder`
 methods for extending the parser.
 
 `PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
@@ -202,8 +202,8 @@ the table of contents at the top of the document.
 The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
 document, with style sheets and scripts.
 
-`BlockPreProcessor` interface allows customization of pre-processing of block elements at the
-time they are closed by the parser. This is done by the `ParagraphParser` to extract leading
+`ParagraphPreProcessor` interface allows customization of pre-processing of block elements at
+the time they are closed by the parser. This is done by the `ParagraphParser` to extract leading
 reference definition from the paragraph. Special handling of `ParagraphParser` block was removed
 from the parser and instead a generic mechanism was added to allow any `BlockParser` to perform
 similar functionality and to allow adding custom pre-processors to handle elements other than
@@ -259,8 +259,8 @@ properties.
 
 New extension points for the parser:
 
-- `BlockPreProcessor` is used by the `ParagraphBlock` to extract reference definitions from the
-  beginning of the paragraph, but can be used by any other block for the same purpose. Any
+- `ParagraphPreProcessor` is used by the `ParagraphBlock` to extract reference definitions from
+  the beginning of the paragraph, but can be used by any other block for the same purpose. Any
   custom block pre-processors will be called first, in order of their registration. Multiple
   calls may result since removal of some text can expose text for another pre-processor. Block
   pre-processors are called until no changes to the block are made.

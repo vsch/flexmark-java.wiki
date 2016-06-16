@@ -89,7 +89,7 @@ properties directly on it or pass it a DataHolder with predefined options.
 | Parser | THEMATIC_BREAK_PARSER          | `true`           | enable parsing of thematic breaks                                                                                                |
 | Parser | LIST_BLOCK_PARSER              | `true`           | enable parsing of lists                                                                                                          |
 | Parser | INDENTED_CODE_BLOCK_PARSER     | `true`           | enable parsing of indented code block                                                                                            |
-| Parser | REFERENCE_BLOCK_PRE_PROCESSOR  | `true`           | enable parsing of reference definitions                                                                                          |
+| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR  | `true`           | enable parsing of reference definitions                                                                                          |
 | Parser | ASTERISK_DELIMITER_PROCESSOR   | `true`           | enable asterisk delimiter inline processing.                                                                                     |
 | Parser | UNDERSCORE_DELIMITER_PROCESSOR | `true`           | enable underscore delimiter inline processing.                                                                                   |
 | Parser | REFERENCES                     | new repository   | repository for document's reference definitions                                                                                  |
