@@ -1,6 +1,5 @@
 - Parser options to be implemented:
     - GitHub Extensions
-        - [x] Auto links
         - [x] Fenced code blocks
         - [ ] Anchor links for headers with auto id generation
         - [x] Table Spans option to be implemented for gfm-tables extension
