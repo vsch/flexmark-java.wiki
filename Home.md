@@ -13,7 +13,7 @@ with the following features:
 
 * Small (minimal dependencies)
 * Fast, about 17 times faster than pegdown and 7 times faster than [intellij-markdown] only
-  about 35% slower than [commonmark-java] after adding easy source tracking  
+  about 35%-40% slower than [commonmark-java] after adding easy source tracking  
 * Flexible (manipulate the AST after parsing, customize HTML rendering)
 * Extensible (tables, strikethrough, autolinks and more, see below)
 * Complete source position tracking in the AST with all source elements represented in the AST
