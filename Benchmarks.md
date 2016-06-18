@@ -50,4 +50,14 @@ Here are some basic benchmarking results:
   the file. In the plugin the parsing may happen more than once: syntax highlighter pass, psi
   tree building pass, external annotator.
 * markdown_example.md a file with 10,000+ lines containing 500kB+ of text.
+* [table.md] is a file with a fairly large table to test table parsing performance
 
+[commonmark-java]: https://github.com/atlassian/commonmark-java
+[commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
+[hang-pegdown.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown.md
+[hang-pegdown2.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown2.md
+[spec.txt]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/spec.md
+[table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
+[VERSION.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/VERSION.md
+[wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
+[intellij-markdown]: https://github.com/valich/intellij-markdown 

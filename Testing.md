@@ -36,6 +36,16 @@ format:
 - if the start example line end in: `options(....)` then the text between `()` is used as the
   option set identifier, leading and trailing blanks of the identifier are ignored. If the
   resulting identifier is empty then default parser configuration will be used.
+    
+    The string in options is taken as a comma separated list, spaces are trimmed off. If
+    more than one option is present then the combination of the DataHolder contents will be
+    used to run the test case.
+    
+    If the same key is set in two options, the value assigned to the one coming later in the
+    list will be used.
+    
+    :warning: Option `ignore` is processed by the base class and if present will result in
+    an AssumptionViolatedException being thrown causing the test case to be ignored.
 
 - `FullSpecTestCase` will add `Section`, example number and any options provided in the original
   spec file.  

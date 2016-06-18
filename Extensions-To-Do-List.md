@@ -2,13 +2,14 @@
     - GitHub Extensions
         - [x] Fenced code blocks
         - [ ] Anchor links for headers with auto id generation
-        - [x] Table Spans option to be implemented for gfm-tables extension
+        - [x] Table Spans option to be implemented for tables extension
         - [x] Wiki Links with GitHub and Creole syntax
         - [x] Emoji Shortcuts with use GitHub emoji URL option
     - GitHub Syntax
         - [x] Strikethrough
         - [ ] Task Lists
-        - [ ] No Atx Header Space
+        - [x] No Atx Header Space
+        - [x] No Header indents 
         - [x] Hard Wraps (achieved with SOFT_BREAK option changed to `"<br />"`)
         - [ ] Relaxed HR Rules
         - [x] Wiki links

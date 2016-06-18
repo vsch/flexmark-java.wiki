@@ -80,21 +80,24 @@ parsers and processors.
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
 properties directly on it or pass it a DataHolder with predefined options.
 
-| Class  | Static Field                   | Default Value    | Description                                                                                                                      |
-|--------|--------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Parser | BLOCK_QUOTE_PARSER             | `true`           | enable parsing of block quotes                                                                                                   |
-| Parser | HEADING_PARSER                 | `true`           | enable parsing of headings                                                                                                       |
-| Parser | FENCED_CODE_BLOCK_PARSER       | `true`           | enable parsing of fenced code blocks                                                                                             |
-| Parser | HTML_BLOCK_PARSER              | `true`           | enable parsing of html blocks                                                                                                    |
-| Parser | THEMATIC_BREAK_PARSER          | `true`           | enable parsing of thematic breaks                                                                                                |
-| Parser | LIST_BLOCK_PARSER              | `true`           | enable parsing of lists                                                                                                          |
-| Parser | INDENTED_CODE_BLOCK_PARSER     | `true`           | enable parsing of indented code block                                                                                            |
-| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR  | `true`           | enable parsing of reference definitions                                                                                          |
-| Parser | ASTERISK_DELIMITER_PROCESSOR   | `true`           | enable asterisk delimiter inline processing.                                                                                     |
-| Parser | UNDERSCORE_DELIMITER_PROCESSOR | `true`           | enable underscore delimiter inline processing.                                                                                   |
-| Parser | REFERENCES                     | new repository   | repository for document's reference definitions                                                                                  |
-| Parser | REFERENCES_KEEP                | `KeepType.FIRST` | which duplicates to keep.                                                                                                        |
-| Parser | EXTENSIONS                     | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. |
+| Class  | Static Field                      | Default Value    | Description                                                                                                                                          |
+|--------|-----------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Parser | ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                                         |
+| Parser | BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                                       |
+| Parser | EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                     |
+| Parser | FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                                                 |
+| Parser | HEADERS_NO_ATX_SPACE              | `false`          | allow headers without a space between `#` and the header text if true                                                                                |
+| Parser | HEADERS_NO_LEAD_SPACE             | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `---` marker for setext, if true (pegdown and GFM), if false commonmark rules. |
+| Parser | HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                                           |
+| Parser | HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                                        |
+| Parser | INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                                                |
+| Parser | INLINE_RELAXED_EMPHASIS           | `false`          | Use less stringent emphasis delimiter matching rules if true (like pegdown and GFM), if false use commonmark rules                                   |
+| Parser | LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                                              |
+| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                                              |
+| Parser | REFERENCES                        | new repository   | repository for document's reference definitions                                                                                                      |
+| Parser | REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                                            |
+| Parser | THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                                    |
+| Parser | UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                                       |
 
 ### Renderer
 
@@ -163,13 +166,15 @@ Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
 
 The following options are available:
 
-| Class             | Static Field             | Default Value    | Description                                                                         |
-|-------------------|--------------------------|------------------|-------------------------------------------------------------------------------------|
-| FootnoteExtension | FOOTNOTES                | new repository   | repository for document's footnote definitions                                      |
-| FootnoteExtension | FOOTNOTES_KEEP           | `KeepType.FIRST` | which duplicates to keep.                                                           |
-| FootnoteExtension | FOOTNOTE_REF_PREFIX      | `""`             | Prefix to use when rendering footnote reference.                                    |
-| FootnoteExtension | FOOTNOTE_REF_SUFFIX      | `""`             | Suffix to use when rendering footnote reference.                                    |
-| FootnoteExtension | FOOTNOTE_BACK_REF_STRING | `"&#8617;"`      | String to use for the link text on the footnote back link to text, default: &#8617; |
+| Class             | Static Field                 | Default Value        | Description                                                                                    |
+|-------------------|------------------------------|----------------------|------------------------------------------------------------------------------------------------|
+| FootnoteExtension | FOOTNOTES                    | new repository       | repository for document's footnote definitions                                                 |
+| FootnoteExtension | FOOTNOTES_KEEP               | `KeepType.FIRST`     | which duplicates to keep.                                                                      |
+| FootnoteExtension | FOOTNOTE_REF_PREFIX          | `""`                 | Prefix to use when rendering footnote reference.                                               |
+| FootnoteExtension | FOOTNOTE_REF_SUFFIX          | `""`                 | Suffix to use when rendering footnote reference.                                               |
+| FootnoteExtension | FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`          | String to use for the link text on the footnote back link to text, default: &#8617;            |
+| FootnoteExtension | FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
+| FootnoteExtension | FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
 
 ### Strikethrough
 
