@@ -251,7 +251,7 @@ Defined in `WikiLinkExtension` class:
 
 | Static Field        | Default Value | Description                                                                                                                                    |
 |---------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| LINK_FIRST_SYNTAX   | `false`       | When two part syntax is uses `[[first|second]]`, true if \the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
+| LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
 | LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                      |
 
 ### YAML front matter
