@@ -21,9 +21,11 @@ Configure the extension on the builders:
 ```java
 import com.vladsch.flexmark.ext.gfm.tables.TablesExtension;
 
-List<Extension> extensions = Arrays.asList(TablesExtension.create());
-Parser parser = Parser.builder().extensions(extensions).build();
-HtmlRenderer renderer = HtmlRenderer.builder().extensions(extensions).build();
+class SomeClass {
+    List<Extension> extensions = Arrays.asList(TablesExtension.create());
+    Parser parser = Parser.builder().extensions(extensions).build();
+    HtmlRenderer renderer = HtmlRenderer.builder().extensions(extensions).build();
+}
 ```
 
 To configure another extension in the above example, just add it to the list.
@@ -55,7 +57,7 @@ import javax.swing.text.html.parser.Parser;public class SomeClass {
 }
 ```
 
-In the code sample above, `ReferenceRepository.KEEP` defines the behavior of references when
+In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when
 duplicate references are defined in the source. In this case it is configured to keep the
 last value, whereas the default behavior is to keep the first value.
 
