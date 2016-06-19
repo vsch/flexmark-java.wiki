@@ -82,24 +82,26 @@ parsers and processors.
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to
 customize properties directly on it or pass it a DataHolder with predefined options.
 
-| Class  | Static Field                      | Default Value    | Description                                                                                                                                          |
-|--------|-----------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Parser | ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                                         |
-| Parser | BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                                       |
-| Parser | EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                     |
-| Parser | FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                                                 |
-| Parser | HEADERS_NO_ATX_SPACE              | `false`          | allow headers without a space between `#` and the header text if true                                                                                |
-| Parser | HEADERS_NO_LEAD_SPACE             | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `---` marker for setext, if true (pegdown and GFM), if false commonmark rules. |
-| Parser | HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                                           |
-| Parser | HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                                        |
-| Parser | INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                                                |
-| Parser | INLINE_RELAXED_EMPHASIS           | `false`          | Use less stringent emphasis delimiter matching rules if true (like pegdown and GFM), if false use commonmark rules                                   |
-| Parser | LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                                              |
-| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                                              |
-| Parser | REFERENCES                        | new repository   | repository for document's reference definitions                                                                                                      |
-| Parser | REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                                            |
-| Parser | THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                                    |
-| Parser | UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                                       |
+Defined in `Parser` class:
+
+| Static Field                      | Default Value    | Description                                                                                                                                          |
+|-----------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                                         |
+| BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                                       |
+| EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                     |
+| FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                                                 |
+| HEADERS_NO_ATX_SPACE              | `false`          | allow headers without a space between `#` and the header text if true                                                                                |
+| HEADERS_NO_LEAD_SPACE             | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `---` marker for setext, if true (pegdown and GFM), if false commonmark rules. |
+| HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                                           |
+| HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                                        |
+| INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                                                |
+| INLINE_RELAXED_EMPHASIS           | `false`          | Use less stringent emphasis delimiter matching rules if true (like pegdown and GFM), if false use commonmark rules                                   |
+| LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                                              |
+| REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                                              |
+| REFERENCES                        | new repository   | repository for document's reference definitions                                                                                                      |
+| REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                                            |
+| THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                                    |
+| UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                                       |
 
 ### Renderer
 
@@ -109,14 +111,16 @@ the corresponding unified option.
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
 hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
 
-| Class        | Static Field         | Default Value | Description                                                 |
-|--------------|----------------------|---------------|-------------------------------------------------------------|
-| HtmlRenderer | SOFT_BREAK           | `"\n"`        | string to use for rendering soft breaks                     |
-| HtmlRenderer | ESCAPE_HTML          | `false`       | escape html found in the document                           |
-| HtmlRenderer | PERCENT_ENCODE_URLS  | `false`       | percent encode urls                                         |
-| HtmlRenderer | INDENT_SIZE          | `0`           | how many spaces to use for each indent level of nested tags |
-| HtmlRenderer | SUPPRESS_HTML_BLOCKS | `false`       | suppress html output for html blocks                        |
-| HtmlRenderer | SUPPRESS_INLINE_HTML | `false`       | suppress html output for inline html                        |
+Defined in `HtmlRenderer` class:
+
+| Static Field         | Default Value | Description                                                 |
+|----------------------|---------------|-------------------------------------------------------------|
+| SOFT_BREAK           | `"\n"`        | string to use for rendering soft breaks                     |
+| ESCAPE_HTML          | `false`       | escape html found in the document                           |
+| PERCENT_ENCODE_URLS  | `false`       | percent encode urls                                         |
+| INDENT_SIZE          | `0`           | how many spaces to use for each indent level of nested tags |
+| SUPPRESS_HTML_BLOCKS | `false`       | suppress html output for html blocks                        |
+| SUPPRESS_INLINE_HTML | `false`       | suppress html output for inline html                        |
 
 ## Available Extensions
 
@@ -141,11 +145,13 @@ Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
 The following options are available:
 
-| Class                 | Static Field       | Default Value    | Description                                          |
-|-----------------------|--------------------|------------------|------------------------------------------------------|
-| AbbreviationExtension | ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions   |
-| AbbreviationExtension | ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                            |
-| AbbreviationExtension | USE_LINKS          | `false`          | use `<a>` instead of `<abb>` tags for rendering html |
+Defined in `AbbreviationExtension` class:
+
+| Static Field       | Default Value    | Description                                          |
+|--------------------|------------------|------------------------------------------------------|
+| ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions   |
+| ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                            |
+| USE_LINKS          | `false`          | use `<a>` instead of `<abb>` tags for rendering html |
 
 ### Emoji
 
@@ -156,9 +162,11 @@ Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
 The following options are available:
 
-| Class          | Static Field    | Default Value | Description                                                                            |
-|----------------|-----------------|---------------|----------------------------------------------------------------------------------------|
-| EmojiExtension | ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
+Defined in `EmojiExtension` class:
+
+| Static Field    | Default Value | Description                                                                            |
+|-----------------|---------------|----------------------------------------------------------------------------------------|
+| ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
 
 ### Footnotes
 
@@ -171,15 +179,17 @@ Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
 
 The following options are available:
 
-| Class             | Static Field                 | Default Value        | Description                                                                                    |
-|-------------------|------------------------------|----------------------|------------------------------------------------------------------------------------------------|
-| FootnoteExtension | FOOTNOTES                    | new repository       | repository for document's footnote definitions                                                 |
-| FootnoteExtension | FOOTNOTES_KEEP               | `KeepType.FIRST`     | which duplicates to keep.                                                                      |
-| FootnoteExtension | FOOTNOTE_REF_PREFIX          | `""`                 | Prefix to use when rendering footnote reference.                                               |
-| FootnoteExtension | FOOTNOTE_REF_SUFFIX          | `""`                 | Suffix to use when rendering footnote reference.                                               |
-| FootnoteExtension | FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`          | String to use for the link text on the footnote back link to text, default: &#8617;            |
-| FootnoteExtension | FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
-| FootnoteExtension | FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
+Defined in `FootnoteExtension` class:
+
+| Static Field                 | Default Value        | Description                                                                                    |
+|------------------------------|----------------------|------------------------------------------------------------------------------------------------|
+| FOOTNOTES                    | new repository       | repository for document's footnote definitions                                                 |
+| FOOTNOTES_KEEP               | `KeepType.FIRST`     | which duplicates to keep.                                                                      |
+| FOOTNOTE_REF_PREFIX          | `""`                 | Prefix to use when rendering footnote reference.                                               |
+| FOOTNOTE_REF_SUFFIX          | `""`                 | Suffix to use when rendering footnote reference.                                               |
+| FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`          | String to use for the link text on the footnote back link to text, default: &#8617;            |
+| FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
+| FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
 
 ### Gfm-Strikethrough
 
@@ -196,13 +206,15 @@ Use class `TaskListExtension` in artifact `flexmark-ext-gfm-tasklist`.
 
 The following options are available:
 
-| Class             | Static Field         | Default Value                                                                                                                                                                                             | Description                                                                         |
-|-------------------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| TaskListExtension | ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>` | string to use for the item done marker html.                                        |
-| TaskListExtension | ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>`                                          | string to use for the item not done marker html.                                    |
-| TaskListExtension | ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                                        | tight list item class attribute                                                     |
-| TaskListExtension | LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                                     | loose list item class attribute, if not set then will use value of tight item class |
-| TaskListExtension | PARAGRAPH_CLASS      | `""`                                                                                                                                                                                                      | p tag class attribute, only applies to loose list items                             |
+Defined in `TaskListExtension` class:
+
+| Static Field         | Default Value                                                                                                                                                                                             | Description                                                                         |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>` | string to use for the item done marker html.                                        |
+| ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>`                                          | string to use for the item not done marker html.                                    |
+| ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                                        | tight list item class attribute                                                     |
+| LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                                     | loose list item class attribute, if not set then will use value of tight item class |
+| PARAGRAPH_CLASS      | `""`                                                                                                                                                                                                      | p tag class attribute, only applies to loose list items                             |
 
 ### Tables
 
@@ -214,14 +226,16 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
 The following options are available:
 
-| Class           | Static Field             | Default Value         | Description                                                                                                 |
-|-----------------|--------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------|
-| TablesExtension | MIN_HEADER_ROWS          | `0`                   | minimum number of header rows                                                                               |
-| TablesExtension | MAX_HEADER_ROWS          | `Integer.MAX_INTEGER` | maximum number of header rows                                                                               |
-| TablesExtension | HEADER_SEPARATOR_COLUMNS | `false`               | when true only tables whose header lines contain no more columns than the separator line will be recognized |
-| TablesExtension | APPEND_MISSING_COLUMNS   | `false`               | whether table body columns should be at least the number or header columns                                  |
-| TablesExtension | DISCARD_EXTRA_COLUMNS    | `false`               | whether to discard body columns that are beyond what is defined in the header                               |
-| TablesExtension | COLUMN_SPANS             | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                 |
+Defined in `TablesExtension` class:
+
+| Static Field             | Default Value         | Description                                                                                                 |
+|--------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------|
+| MIN_HEADER_ROWS          | `0`                   | minimum number of header rows                                                                               |
+| MAX_HEADER_ROWS          | `Integer.MAX_INTEGER` | maximum number of header rows                                                                               |
+| HEADER_SEPARATOR_COLUMNS | `false`               | when true only tables whose header lines contain no more columns than the separator line will be recognized |
+| APPEND_MISSING_COLUMNS   | `false`               | whether table body columns should be at least the number or header columns                                  |
+| DISCARD_EXTRA_COLUMNS    | `false`               | whether to discard body columns that are beyond what is defined in the header                               |
+| COLUMN_SPANS             | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                 |
 
 ### WikiLinks
 
@@ -233,10 +247,12 @@ Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
 The following options are available:
 
-| Class             | Static Field        | Default Value | Description                                                                                                                                    |
-|-------------------|---------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| WikiLinkExtension | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is uses `[[first|second]]`, true if \the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
-| WikiLinkExtension | LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                      |
+Defined in `WikiLinkExtension` class:
+
+| Static Field        | Default Value | Description                                                                                                                                    |
+|---------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| LINK_FIRST_SYNTAX   | `false`       | When two part syntax is uses `[[first|second]]`, true if \the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
+| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                      |
 
 ### YAML front matter
 
