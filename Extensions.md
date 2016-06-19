@@ -1,6 +1,7 @@
-Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
-builder objects can be configured with a list of extensions. Because extensions are optional,
-they live in separate artifacts, so additional dependencies need to be added as well.
+Extensions need to extend the parser, or the HTML renderer, or both. To use an extension,
+the builder objects can be configured with a list of extensions. Because extensions are
+optional, they live in separate artifacts, so additional dependencies need to be added as
+well.
 
 <!--
 Let's look at how to enable tables from GitHub Flavored Markdown. First, add an additional
@@ -30,12 +31,12 @@ To configure another extension in the above example, just add it to the list.
 ### Configuring Options
 
 A generic options API was added to allow easy configuration of the parser, renderer and
-extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
-defines the type of its value and a default value.
+extensions. It consists of `DataKey<T>` instances defined by various components. Each data
+key defines the type of its value and a default value.
 
-The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
-being a read only container. Since the data key provides a unique identifier for the data there
-is no collision for options.
+The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the
+former being a read only container. Since the data key provides a unique identifier for the
+data there is no collision for options.
 
 To configure the parser or renderer, pass a data holder to the `builder()` method with the
 desired options configured, including extensions.
@@ -55,30 +56,31 @@ import javax.swing.text.html.parser.Parser;public class SomeClass {
 ```
 
 In the code sample above, `ReferenceRepository.KEEP` defines the behavior of references when
-duplicate references are defined in the source. In this case it is configured to keep the last
-value, whereas the default behavior is to keep the first value.
+duplicate references are defined in the source. In this case it is configured to keep the
+last value, whereas the default behavior is to keep the first value.
 
-The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for
-rendering. Similarly, extension options can be added at the same time. Any options not set will
-default to their respective defaults as defined by their data keys.
+The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use
+for rendering. Similarly, extension options can be added at the same time. Any options not
+set will default to their respective defaults as defined by their data keys.
 
-All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as
-is the case for references, abbreviations and footnotes. This provides a consistent mechanism
-for overriding the default behavior of these references for duplicates from keep first to keep
-last.
+All markdown element reference types should be stored using a subclass of
+`NodeRepository<T>` as is the case for references, abbreviations and footnotes. This
+provides a consistent mechanism for overriding the default behavior of these references for
+duplicates from keep first to keep last.
 
-By convention, data keys are defined in the extension class and in the case of the core in the
-`Parser` or `HtmlRenderer`.
+By convention, data keys are defined in the extension class and in the case of the core in
+the `Parser` or `HtmlRenderer`.
 
-Data keys are described in their respective extension classes and in `Parser` and `HtmlRenderer`.
+Data keys are described in their respective extension classes and in `Parser` and
+`HtmlRenderer`.
 
 ### Parser
 
 Unified options handling added which are also used to selectively disable loading of core
 parsers and processors.
 
-`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
-properties directly on it or pass it a DataHolder with predefined options.
+`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to
+customize properties directly on it or pass it a DataHolder with predefined options.
 
 | Class  | Static Field                      | Default Value    | Description                                                                                                                                          |
 |--------|-----------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -101,8 +103,8 @@ properties directly on it or pass it a DataHolder with predefined options.
 
 ### Renderer
 
-Unified options handling added, existing configuration options were kept but now they modify the
-corresponding unified option.
+Unified options handling added, existing configuration options were kept but now they modify
+the corresponding unified option.
 
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
 hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
@@ -120,18 +122,20 @@ hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in option
 
 The following extensions are developed with this library, each in their own artifact.
 
-Extension options are defined in their extension class. 
+Extension options are defined in their extension class.
 
 ### Autolink
 
 Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
 
+:warning: current implementation has significant performance impact on large files.
+
 Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
 ### Abbreviations
 
-Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
-optionally into `<a></a>` with titles for the abbreviation expansion.  
+Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>`
+tags or optionally into `<a></a>` with titles for the abbreviation expansion.  
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
@@ -145,7 +149,8 @@ The following options are available:
 
 ### Emoji
 
-Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]  
+Allows to create image link to emoji images from emoji shortcuts using
+[Emoji-Cheat-Sheet.com]  
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
@@ -176,18 +181,34 @@ The following options are available:
 | FootnoteExtension | FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
 | FootnoteExtension | FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
 
-### Strikethrough
+### Gfm-Strikethrough
 
-Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
-be rendered as strikethrough text.
+Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you`
+will be rendered as strikethrough text.
 
 Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
+### Gfm-TaskList
+
+Enables bullet list items based task lists using: `[ ]`, `[x]` or `[X]`
+
+Use class `TaskListExtension` in artifact `flexmark-ext-gfm-tasklist`.
+
+The following options are available:
+
+| Class             | Static Field         | Default Value                                                                                                                                                                                             | Description                                                                         |
+|-------------------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| TaskListExtension | ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>` | string to use for the item done marker html.                                        |
+| TaskListExtension | ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>`                                          | string to use for the item not done marker html.                                    |
+| TaskListExtension | ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                                        | tight list item class attribute                                                     |
+| TaskListExtension | LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                                     | loose list item class attribute, if not set then will use value of tight item class |
+| TaskListExtension | PARAGRAPH_CLASS      | `""`                                                                                                                                                                                                      | p tag class attribute, only applies to loose list items                             |
+
 ### Tables
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
-handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options
+to handle column span syntax, ability to have more than one header row, disparate column
+numbers between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
@@ -204,9 +225,9 @@ The following options are available:
 
 ### WikiLinks
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
-handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options
+to handle column span syntax, ability to have more than one header row, disparate column
+numbers between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 

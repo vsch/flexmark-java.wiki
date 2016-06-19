@@ -7,7 +7,7 @@
         - [x] Emoji Shortcuts with use GitHub emoji URL option
     - GitHub Syntax
         - [x] Strikethrough
-        - [ ] Task Lists
+        - [x] Task Lists
         - [x] No Atx Header Space
         - [x] No Header indents 
         - [x] Hard Wraps (achieved with SOFT_BREAK option changed to `"<br />"`)
@@ -28,4 +28,10 @@
         - [ ] Jekyll front matter
         - [ ] GitBook link URL encoding
         - [ ] HTML comment nodes
-
+    - Commonmark Syntax suppression
+        - [ ] Manual loose lists
+        - [ ] Numbered lists always start with 1.
+        - [ ] Fixed list item indent, items must be indented by at least 4 spaces
+        - [ ] Relaxed list item start, allow lists to start when not preceded by a blank
+              line.
+        - [ ] Multi-line Image URLs

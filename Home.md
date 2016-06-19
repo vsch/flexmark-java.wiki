@@ -73,7 +73,7 @@ No attempt is made to keep backward compatibility to the original project.
 [[Writing Extensions]]   
 [[Testing]]   
 [[Extensions To Do List]]   
-[[Benchmarks]]   
+[[Basic Benchmarks]]   
 
 [idea-markdown]: https://github.com/nicoulaj/idea-markdown
 [commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
