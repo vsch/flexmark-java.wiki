@@ -1,4 +1,5 @@
-## flexmark-java
+
+## ![](raw/master/assets/images/flexmark-icon-logo.png) flexmark-java
 
 Java library for parsing and rendering [Markdown] text according to the [CommonMark]
 specification (and some extensions).
