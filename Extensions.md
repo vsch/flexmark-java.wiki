@@ -158,7 +158,7 @@ Turns plain links such as URLs and email addresses into links (based on [autolin
 
 Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
-### Abbreviations
+### Abbreviation
 
 Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>`
 tags or optionally into `<a></a>` with titles for the abbreviation expansion.  
@@ -174,6 +174,25 @@ Defined in `AbbreviationExtension` class:
 | ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions   |
 | ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                            |
 | USE_LINKS          | `false`          | use `<a>` instead of `<abb>` tags for rendering html |
+
+### AnchorLink
+
+Automatically adds anchor links to heading, using GitHub id generation algorithm  
+
+Use class `AnchorLinkExtension` from artifact `flexmark-ext-anchorlink`.
+
+The following options are available:
+
+Defined in `AnchorLinkExtension` class:
+
+| Static Field             | Default Value | Description                                                      |
+|--------------------------|---------------|------------------------------------------------------------------|
+| ANCHORLINKS_SET_ID       | `true`        | whether to set the id attribute to the header id, if true        |
+| ANCHORLINKS_SET_NAME     | `false`       | whether to set the name attribute to the header id, if true      |
+| ANCHORLINKS_NO_WRAP_TEXT | `false`       | whether to wrap the heading text in the anchor, if true          |
+| ANCHORLINKS_TEXT_PREFIX  | `""`          | raw html prefix. Added before heading text, wrapped or unwrapped |
+| ANCHORLINKS_TEXT_SUFFIX  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
+| ANCHORLINKS_ANCHOR_CLASS | `""`          | class for the `a` tag                                            |
 
 ### Emoji
 
