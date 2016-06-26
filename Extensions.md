@@ -124,9 +124,9 @@ Defined in `HtmlRenderer` class:
 | Static Field                  | Default Value                   | Description                                                 |
 |-------------------------------|---------------------------------|-------------------------------------------------------------|
 | SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                     |
-| ESCAPE_HTML                   | `false`                         | escape all html found in the document                           |
+| ESCAPE_HTML                   | `false`                         | escape all html found in the document                       |
 | ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                    |
-| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.            |
+| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.           |
 | ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                    |
 | ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                    |
 | PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                         |
@@ -142,7 +142,7 @@ you to set the `ESCAPE_HTML` and have all html escaped. If you set a value of a 
 then the set value will be used for that key. Similarly, comment affecting keys take their
 values from the non-comment counterpart. If you want to exclude comments from being affected
 by suppression or escaping then you need to set the corresponding comment key to `false` and
-set the non-comment key to `true`. 
+set the non-comment key to `true`.
 
 ## Available Extensions
 
@@ -271,10 +271,10 @@ The following options are available:
 
 Defined in `WikiLinkExtension` class:
 
-| Static Field        | Default Value | Description                                                                                                                                    |
-|---------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| Static Field        | Default Value | Description                                                                                                                                   |
+|---------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
-| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                      |
+| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                     |
 
 ### YAML front matter
 

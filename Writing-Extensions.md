@@ -93,13 +93,6 @@ duplicates from keep first to keep last.
 By convention, data keys are defined in the extension class and in the case of the core in
 the `Parser` or `HtmlRenderer`.
 
-:warning: `BlockParserFactory` instances are assumed to be stateless and will be re-used by
-other builders with a different set of options. If you need to store state for a document
-then the extension should define a data key for the class holding the extension state and
-use the `get()` or `getOrCompute()` method of the `ParserState::getOptions()` data holder to
-retrieve the value. The `getOrCompute()` is there for convenience if you need to use more
-than just options to create the initial value.
-
 :warning: The `DataHolder` argument passed to the `DataValueFactory::create()` method will
 be `null` when creating a read-only default value instance for use by the key. The class
 constructor should be able to handle this case seamlessly. To make it convenient to
@@ -208,6 +201,10 @@ phase to insert the table of contents at the top of the document.
 The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
 document, with style sheets and scripts.
 
+`CustomBlockParserFactory`, `BlockParserFactory` and `BlockParser` are used to extend the
+parsing of blocks that handle partitioning of the document into blocks, which are then
+parsed for inlines and post processed.
+
 `ParagraphPreProcessor` and `ParagraphPreProcessorFactory` interfaces allow customization of
 pre-processing of block elements at the time they are closed by the parser. This is done by
 the `ParagraphParser` to extract leading reference definition from the paragraph. Special
@@ -216,11 +213,11 @@ mechanism was added to allow any `BlockParser` to perform similar functionality 
 adding custom pre-processors to handle elements other than the built in reference
 definitions.
 
-`BlockPreProcessor` and `BlockPreProcessorFactory` interfaces allow pre-processing of blocks
-after `ParagraphPreProcessor` instances have run but before inline parsing is performed.
-Useful if you want to replace a standard node with a custom one based on its context or
-children but not inline element information. Currently this mechanism is not used. May be
-removed in the future if it does not prove to be useful.
+`BlockPreProcessor` and `BlockPreProcessorFactory` interfaces allow
+pre-processing of blocks after `ParagraphPreProcessor` instances have run but before inline
+parsing is performed. Useful if you want to replace a standard node with a custom one based
+on its context or children but not inline element information. Currently this mechanism is
+not used. May be removed in the future if it does not prove to be useful.
 
 Document level, extensible properties were added to allow extensions to have document level
 properties which are available during rendering. While parsing these are available from the
