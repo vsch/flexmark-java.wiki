@@ -11,9 +11,9 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 
 ![Flexmark Parsing](../raw/master/assets/images/flexmark-parsing.png)
 
-1. Text in the source is broken up into Block nodes. Block parsers decide whether the current line
-   begins a block they recognize as one they create. Any lines not claimed by some block parser
-   are claimed by the core `ParagraphParser`.
+1. Text in the source is broken up into Block nodes. Block parsers decide whether the current
+   line begins a block they recognize as one they create. Any lines not claimed by some block
+   parser are claimed by the core `ParagraphParser`.
 
     A block parser can claim lines currently accumulated by the paragraph parser with the
     ability to replace it as the currently active parser.
@@ -30,36 +30,36 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     `ReferencePreProcessorFactory.class` in its `getAfterDependents()` return value. Similarly,
     if a paragraph processor needs to run before another pre-processor then it should return its
     factory class in its `getBeforeDependents()` return value.
-    
+
     Any circular dependencies will cause an `IllegalStateException()` to be thrown during
-    builder preparation stage. 
-    
+    builder preparation stage.
+
     The paragraph pre-processing is divided into stages of paragraph pre-processors to allow for
     dependencies to be respected.
-    
+
     Paragraph pre-processors can also report that they `affectsGlobalStat()`, which means that
     some document properties are affected by the result of their processing. For example,
     `ReferencePreProcessorFactory` does so because reference link definitions affect the
-    `REFERENCES` node repository. 
-    
+    `REFERENCES` node repository.
+
     Since a global processor will be run on all the paragraphs in the document before one of its
     dependents is allowed to process any paragraphs, global processors will be the only
-    processor in their respective pre-processing stage. 
-    
+    processor in their respective pre-processing stage.
+
     Non global processors within the same stage will be run sequentially on each paragraph block
     until no more changes to the paragraph are made. This means that non-global processors of
     the same stage are allowed to have intermixed content, while global ones will only be run
     once for each paragraph. Non-global processors dependent on one or more global processors
     will be run at the first available stage after all their global dependencies have completed
     processing.
-    
+
     The order of pre-processors within a stage will be based on dependencies between processors
-    and where not so constrained on the registration order of their corresponding extensions. 
-    
+    and where not so constrained on the registration order of their corresponding extensions.
+
     :warning: It is best to implement the desired customization by using block parsers rather
     than paragraph pre-processors. Use the latter only if proper interpretation is not possible
     without using the inline parser API. Using the inline parser API during block parsing is a
-    serious performance issue. 
+    serious performance issue.
 
 3. Block pre processing is strictly for custom processors. At this point block nodes can be
    added, replaced or removed. Any other nodes can also be added to the AST, however no inline
@@ -69,7 +69,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
     to allow the internal parser optimization structures to be updated so that further block
     pre-processing will proceed correctly.
-    
+
 4. During inline processing each block is given the chance to process inline elements containted
    in its text node or nodes. There are two types of customizations available at this step: link
    ref processing and delimiter processing. Delimiters are runs of text that have a start and
@@ -81,59 +81,59 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     processors determine whether brackets can be nested, whether the `!` should be processed as
     text or part of their node and determine whether they accept the potential link ref text as
     their node. Full text, `![]` or `[]` is given for approval to give maximum flexibility on
-    handling contained white space. 
-    
-    Footnote `[^footnote]` and Wiki link `[[wiki link]]` extensions make use of ths
-    extension mechanism.  
-    
+    handling contained white space.
+
+    Footnote `[^footnote]` and Wiki link `[[wiki link]]` extensions make use of ths extension
+    mechanism.  
+
 5. Post processing step is for final AST modifications. Post processors come in two varieties:
    node and document post processors. Although the `PostProcessor` interface is used for both
    types, a post processor can only be one or the other.        
 
     #### Node Post Processors
-
+    
     Node post processors specify the classes of nodes they want to post process, with ancestor
     exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be
     called for every AST node that matches the given criteria.    
 
     Any modifications to the AST must be communicated to the `NodeTracker` instance, which is
     responsible for updating the internal structures used to optimize node selection for
-    processors. 
-    
-    Specifically, each new node added or moved in the AST hierarchy will need to
-    have its ancestor list updated for further node post processing. These notification
-    functions should be called after the particular changed hierarchy change is complete to
-    eliminate unnecessary updates for intermediate AST changes.    
-    
+    processors.
+
+    Specifically, each new node added or moved in the AST hierarchy will need to have its
+    ancestor list updated for further node post processing. These notification functions should
+    be called after the particular changed hierarchy change is complete to eliminate unnecessary
+    updates for intermediate AST changes.    
+
     Nodes that contain child nodes which are new or have been moved from their previous parents
-    need to be notified via the `nodeAddedWithChildren(Node)`, rather than using `nodeAdded(Node)`
-    callback for each individual node. Similarly, greater depth changes should be communicated
-    via `nodeAddedWithDescendants(Node)` notification.
-    
+    need to be notified via the `nodeAddedWithChildren(Node)`, rather than using
+    `nodeAdded(Node)` callback for each individual node. Similarly, greater depth changes should
+    be communicated via `nodeAddedWithDescendants(Node)` notification.
+
     Complete node removals should be communicated via `nodeRemoved()` function after all its
-    child nodes that need to be moved elsewhere have been removed. 
-    
+    child nodes that need to be moved elsewhere have been removed.
+
     :warning: All node removal functions will perform node removal of the node and _**all its
     descendants**_ since any child nodes of an unlinked node are removed from the AST.   
 
     #### Document Post Processors
-
+    
     Document post processors are invoked using the `processDocument(Document)` member function
     and the returned document will be used as the document for further processing.
-    
+
     Document processors are responsible for finding nodes of interest by recursively traversing
     the AST. For this reason, using a document post processor should only be done when
     processing cannot be done on individual nodes.
-    
+
     Although, traversing the AST for one extension is faster than creating, maintaining and
     accessing the optimization structures in the parser, doing this with just two extensions on
     a large document is a much slower process.
-    
+
     This performance gain is especially true for extensions that exclude nodes based on their
     ancestor types in the AST. For node post processors this hierarchy is determined during a
     single traversal of the AST to build all the node tracking structures. If the extension
     determines inheritance by looking back at the `getParent()` function of a node this becomes
-    very inefficient on large documents. 
+    very inefficient on large documents.
 
 ### Source Tracking
 
@@ -228,41 +228,6 @@ such classes, use the `DataKey::getFrom(DataHolder)` method instead of the
 `DataHolder::get(DataKey)` method to access the values of interest. The former will provide the
 key's default value if the data holder argument is `null`, the latter will generate a run time
 `java.lang.ExceptionInInitializerError` error.
-
-For example `flexmark-ext-tables` extension uses this method to store its options eliminating
-the need to extract multiple values from the data holder on every line of every block that it
-tires to match to a table separator line:
-
-```java
-class TableParserOptions {
-    final public int maxHeaderRows;
-    final public int minHeaderRows;
-    final public boolean appendMissingColumns;
-    final public boolean discardExtraColumns;
-    final public boolean columnSpans;
-    final public boolean headerSeparatorColumns;
-
-    TableParserOptions(DataHolder options) {
-        this.maxHeaderRows = TablesExtension.MAX_HEADER_ROWS.getFrom(options);
-        this.minHeaderRows = TablesExtension.MIN_HEADER_ROWS.getFrom(options);
-        this.appendMissingColumns = TablesExtension.APPEND_MISSING_COLUMNS.getFrom(options);
-        this.discardExtraColumns = TablesExtension.DISCARD_EXTRA_COLUMNS.getFrom(options);
-        this.columnSpans = TablesExtension.COLUMN_SPANS.getFrom(options);
-        this.headerSeparatorColumns = TablesExtension.HEADER_SEPARATOR_COLUMNS.getFrom(options);
-    }
-}
-
-public class TableBlockParser extends AbstractBlockParser {
-    private static DataKey<TableParserOptions> CACHED_TABLE_OPTIONS = new DataKey<>("CACHED_TABLE_OPTIONS", TableParserOptions::new);
-
-    public static class Factory extends AbstractBlockParserFactory {
-        @Override
-        public BlockStart tryStart(ParserState state, MatchedBlockParser matchedBlockParser) {
-            TableParserOptions options = state.getProperties().get(CACHED_TABLE_OPTIONS);
-        }
-    }
-}
-```
 
 Option data keys for the `Parser`:
 
