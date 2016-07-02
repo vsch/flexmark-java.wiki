@@ -121,21 +121,24 @@ hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in option
 
 Defined in `HtmlRenderer` class:
 
-| Static Field                  | Default Value                   | Description                                                 |
-|-------------------------------|---------------------------------|-------------------------------------------------------------|
-| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                     |
-| ESCAPE_HTML                   | `false`                         | escape all html found in the document                       |
-| ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                    |
-| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.           |
-| ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                    |
-| ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                    |
-| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                         |
-| INDENT_SIZE                   | `0`                             | how many spaces to use for each indent level of nested tags |
-| SUPPRESS_HTML                 | `false`                         | suppress html output for all html                           |
-| SUPPRESS_HTML_BLOCKS          | value of `SUPPRESS_HTML`        | suppress html output for html blocks                        |
-| SUPPRESS_HTML_COMMENT_BLOCKS  | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                |
-| SUPPRESS_INLINE_HTML          | value of `SUPPRESS_HTML`        | suppress html output for inline html                        |
-| SUPPRESS_INLINE_HTML_COMMENTS | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments               |
+| Static Field                  | Default Value                   | Description                                                                                                                  |
+|-------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                                                                                      |
+| ESCAPE_HTML                   | `false`                         | escape all html found in the document                                                                                        |
+| ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                                     |
+| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                                            |
+| ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                                     |
+| ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                                     |
+| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                                                                                          |
+| INDENT_SIZE                   | `0`                             | how many spaces to use for each indent level of nested tags                                                                  |
+| SUPPRESS_HTML                 | `false`                         | suppress html output for all html                                                                                            |
+| SUPPRESS_HTML_BLOCKS          | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                                         |
+| SUPPRESS_HTML_COMMENT_BLOCKS  | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                                                 |
+| SUPPRESS_INLINE_HTML          | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                                         |
+| SUPPRESS_INLINE_HTML_COMMENTS | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                |
+| RENDER_HEADER_ID              | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
+| GENERATE_HEADER_ID            | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
+| DO_NOT_RENDER_LINKS           | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows
 you to set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key
@@ -277,6 +280,23 @@ Defined in `TablesExtension` class:
 | APPEND_MISSING_COLUMNS   | `false`               | whether table body columns should be at least the number or header columns                                  |
 | DISCARD_EXTRA_COLUMNS    | `false`               | whether to discard body columns that are beyond what is defined in the header                               |
 | COLUMN_SPANS             | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                 |
+
+### Table of Contents
+
+Converts `[TOC level=#]` text to TocBlock nodes. Where level= followed by a digit is optional
+and specifies the maximum heading level to render in the table of contents. If omitted defaults
+to 3.
+
+Use class `TocExtension` in artifact `flexmark-ext-toc`.
+
+The following options are available:
+
+Defined in `TocExtension` class:
+
+| Static Field        | Default Value | Description                                                                                                       |
+|---------------------|---------------|-------------------------------------------------------------------------------------------------------------------|
+| PARSE_INVALID_LEVEL | `false`       | enables parsing of `[TOC level=``**#**``]` as TocBlock for invalid levels: 0, 7, 8, 9                             |
+| HEADER_TEXT_ONLY    | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored. |
 
 ### WikiLinks
 

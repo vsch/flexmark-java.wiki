@@ -387,12 +387,12 @@ All the `HtmlWriter` methods now return `this` so method chaining can be used. A
 un-indent after the `run()` method is executed. This makes seeing the HTML hierarchy easier in
 the rendered output.
 
-Here is the before node renderer source:
+Instead of writing out all the opening, closing tags and attributes individually:
 
 ```java
 class CustomNodeRenderer implements NodeRenderer {
     @Override
-    public void visit(BlockQuote node) {
+    public void render(NodeRendererContext context, HtmlWriter html, BlockQuote node) {
         html.line();
         html.tag("blockquote", getAttrs(node));
         html.line();
@@ -404,12 +404,13 @@ class CustomNodeRenderer implements NodeRenderer {
 }
 ```
 
-And here is the after:
+You can combine them and use a lambda to render the children, that way indentation and closing
+tag is handled automatically:
 
 ```java
 class CustomNodeRenderer implements NodeRenderer {
     @Override
-    public void visit(BlockQuote node) {
+    public void render(NodeRendererContext context, HtmlWriter html, BlockQuote node) {
         html.withAttr().tagIndent("blockquote", () -> {
             context.visitChildren(node);
         });
@@ -485,6 +486,11 @@ hash map and then invoke `extendRenderingNodeAttributes()`:
 - `withCondLine()` will output an EOL after the opening tag, but only if a child node produces
   output. Used to conditionally put parent open/close tags on separate lines and on the same
   line if there is no text between the tags.
+
+You can also get a renderer sub-context from the current rendering context and set a different
+html writer and do not renter links settings. There is also a `TextCollectingAppendable` which
+you can pass to the `NodeRendererContext.getSubContext()` method when you need to capture html
+from nodes. TocExtension uses this to get the header text html, but without any possible links. 
 
 :exclamation: `withCondLine()` and `withCondIndent()` only work on `tag..()` functions that take
 a `Runnable` argument for handling child node output.
