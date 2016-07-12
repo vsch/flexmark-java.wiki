@@ -1,7 +1,6 @@
-Extensions need to extend the parser, or the HTML renderer, or both. To use an extension,
-the builder objects can be configured with a list of extensions. Because extensions are
-optional, they live in separate artifacts, so additional dependencies need to be added as
-well.
+Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
+builder objects can be configured with a list of extensions. Because extensions are optional,
+they live in separate artifacts, so additional dependencies need to be added as well.
 
 <!--
 Let's look at how to enable tables from GitHub Flavored Markdown. First, add an additional
@@ -33,12 +32,12 @@ To configure another extension in the above example, just add it to the list.
 ### Configuring Options
 
 A generic options API was added to allow easy configuration of the parser, renderer and
-extensions. It consists of `DataKey<T>` instances defined by various components. Each data
-key defines the type of its value and a default value.
+extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
+defines the type of its value and a default value.
 
-The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the
-former being a read only container. Since the data key provides a unique identifier for the
-data there is no collision for options.
+The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
+being a read only container. Since the data key provides a unique identifier for the data there
+is no collision for options.
 
 To configure the parser or renderer, pass a data holder to the `builder()` method with the
 desired options configured, including extensions.
@@ -58,20 +57,20 @@ import javax.swing.text.html.parser.Parser;public class SomeClass {
 ```
 
 In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when
-duplicate references are defined in the source. In this case it is configured to keep the
-last value, whereas the default behavior is to keep the first value.
+duplicate references are defined in the source. In this case it is configured to keep the last
+value, whereas the default behavior is to keep the first value.
 
-The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use
-for rendering. Similarly, extension options can be added at the same time. Any options not
-set will default to their respective defaults as defined by their data keys.
+The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for
+rendering. Similarly, extension options can be added at the same time. Any options not set will
+default to their respective defaults as defined by their data keys.
 
-All markdown element reference types should be stored using a subclass of
-`NodeRepository<T>` as is the case for references, abbreviations and footnotes. This
-provides a consistent mechanism for overriding the default behavior of these references for
-duplicates from keep first to keep last.
+All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as
+is the case for references, abbreviations and footnotes. This provides a consistent mechanism
+for overriding the default behavior of these references for duplicates from keep first to keep
+last.
 
-By convention, data keys are defined in the extension class and in the case of the core in
-the `Parser` or `HtmlRenderer`.
+By convention, data keys are defined in the extension class and in the case of the core in the
+`Parser` or `HtmlRenderer`.
 
 Data keys are described in their respective extension classes and in `Parser` and
 `HtmlRenderer`.
@@ -81,8 +80,8 @@ Data keys are described in their respective extension classes and in `Parser` an
 Unified options handling added which are also used to selectively disable loading of core
 parsers and processors.
 
-`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to
-customize properties directly on it or pass it a DataHolder with predefined options.
+`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
+properties directly on it or pass it a DataHolder with predefined options.
 
 Defined in `Parser` class:
 
@@ -113,39 +112,39 @@ Defined in `Parser` class:
 
 ### Renderer
 
-Unified options handling added, existing configuration options were kept but now they modify
-the corresponding unified option.
+Unified options handling added, existing configuration options were kept but now they modify the
+corresponding unified option.
 
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
 hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
 
 Defined in `HtmlRenderer` class:
 
-| Static Field                  | Default Value                   | Description                                                                                                                  |
-|-------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------------------------|
-| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                                                                                      |
-| ESCAPE_HTML                   | `false`                         | escape all html found in the document                                                                                        |
-| ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                                     |
-| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                                            |
-| ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                                     |
-| ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                                     |
-| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                                                                                          |
-| INDENT_SIZE                   | `0`                             | how many spaces to use for each indent level of nested tags                                                                  |
-| SUPPRESS_HTML                 | `false`                         | suppress html output for all html                                                                                            |
-| SUPPRESS_HTML_BLOCKS          | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                                         |
-| SUPPRESS_HTML_COMMENT_BLOCKS  | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                                                 |
-| SUPPRESS_INLINE_HTML          | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                                         |
-| SUPPRESS_INLINE_HTML_COMMENTS | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                |
+| Static Field                  | Default Value                   | Description                                                                                                |
+|-------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------|
+| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                                                                    |
+| ESCAPE_HTML                   | `false`                         | escape all html found in the document                                                                      |
+| ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                   |
+| ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                          |
+| ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                   |
+| ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                   |
+| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                                                                        |
+| INDENT_SIZE                   | `0`                             | how many spaces to use for each indent level of nested tags                                                |
+| SUPPRESS_HTML                 | `false`                         | suppress html output for all html                                                                          |
+| SUPPRESS_HTML_BLOCKS          | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
+| SUPPRESS_HTML_COMMENT_BLOCKS  | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
+| SUPPRESS_INLINE_HTML          | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
+| SUPPRESS_INLINE_HTML_COMMENTS | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
 | RENDER_HEADER_ID              | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
 | GENERATE_HEADER_ID            | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
 | DO_NOT_RENDER_LINKS           | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
 
-:exclamation: All the escape and suppress options have dynamic default value. This allows
-you to set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key
-then the set value will be used for that key. Similarly, comment affecting keys take their
-values from the non-comment counterpart. If you want to exclude comments from being affected
-by suppression or escaping then you need to set the corresponding comment key to `false` and
-set the non-comment key to `true`.
+:exclamation: All the escape and suppress options have dynamic default value. This allows you to
+set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
+set value will be used for that key. Similarly, comment affecting keys take their values from
+the non-comment counterpart. If you want to exclude comments from being affected by suppression
+or escaping then you need to set the corresponding comment key to `false` and set the
+non-comment key to `true`.
 
 ## Available Extensions
 
@@ -163,8 +162,8 @@ Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
 ### Abbreviation
 
-Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>`
-tags or optionally into `<a></a>` with titles for the abbreviation expansion.  
+Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
+optionally into `<a></a>` with titles for the abbreviation expansion.  
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
@@ -199,8 +198,7 @@ Defined in `AnchorLinkExtension` class:
 
 ### Emoji
 
-Allows to create image link to emoji images from emoji shortcuts using
-[Emoji-Cheat-Sheet.com]  
+Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]  
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
@@ -237,8 +235,8 @@ Defined in `FootnoteExtension` class:
 
 ### Gfm-Strikethrough
 
-Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you`
-will be rendered as strikethrough text.
+Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
+be rendered as strikethrough text.
 
 Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
@@ -262,9 +260,9 @@ Defined in `TaskListExtension` class:
 
 ### Tables
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options
-to handle column span syntax, ability to have more than one header row, disparate column
-numbers between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
+handle column span syntax, ability to have more than one header row, disparate column numbers
+between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
@@ -283,26 +281,80 @@ Defined in `TablesExtension` class:
 
 ### Table of Contents
 
-Converts `[TOC level=#]` text to TocBlock nodes. Where level= followed by a digit is optional
-and specifies the maximum heading level to render in the table of contents. If omitted defaults
-to 3.
+Table of contents extension is really two extensions in one: `[TOC]` element which renders a
+table of contents and a simulated `[TOC]:#` element which also renders a table of contents but
+is also intended for post processors that will append a table of contents after the element.
+Resulting in a source file with a table of contents element which will render on any markdown
+processor.
 
-Use class `TocExtension` in artifact `flexmark-ext-toc`.
+The extension has a class for generating the updated text to go under the simulated TOC element.
+
+The TOC tag has the following format: `[TOC style]`
+
+The simulated TOC tag has the following format: `[TOC style]: # "Title"`
+
+1. `style` consists of space separated list of options:
+
+    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
+      is to include heading levels 2 and 3. Examples:
+        - `levels=4` include levels 2,3 and 4
+        - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
+        - `levels=2-4,5` include levels 2,3,4 and 5
+        - `levels=1,3` include levels 1 and 3
+
+    - `html` simulated TOC only, generate HTML version of the TOC content
+
+    - `markdown` simulated TOC only, generate Markdown version of the TOC content
+
+    - `text` to only include the text of the heading
+
+    - `formatted` to include text and inline formatting
+
+    - `bullet` to use a bullet list for the TOC items
+
+    - `numbered` to use a numbered list for TOC items
+
+2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
+   heading will be generated for the table of contents. `#` prefix in the title will specify the
+   header level to use for the heading above the table of contents listing. If no `#` prefix is
+   used then the heading level will be taken from project settings.
+
+The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the
+document. The child node `SimTocContent` represents the text which is to be replaced with an
+updated table of contents.
+
+Use class `TocExtension` or `SimTocExtension` in artifact `flexmark-ext-toc`.
 
 The following options are available:
 
 Defined in `TocExtension` class:
 
-| Static Field        | Default Value | Description                                                                                                       |
-|---------------------|---------------|-------------------------------------------------------------------------------------------------------------------|
-| PARSE_INVALID_LEVEL | `false`       | enables parsing of `[TOC level=``**#**``]` as TocBlock for invalid levels: 0, 7, 8, 9                             |
-| HEADER_TEXT_ONLY    | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored. |
+| Static Field | Default Value | Description                                                                                                                               |
+|--------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| LEVELS       | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
+| IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                         |
+| IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                        |
+
+Defined in `SimTocExtension` class:
+
+| Static Field        | Default Value | Description                                                                                                                                              |
+|---------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| * LEVELS            | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels                |
+| * IS_TEXT_ONLY      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
+| * IS_NUMBERED       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
+| IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
+| TITLE_LEVEL         | 1             | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                            |
+| TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
+| AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
+
+**\*** :warning: These keys are references to the same in the TocExtension. The two sets refer
+to the same data points in the data set.
 
 ### WikiLinks
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options
-to handle column span syntax, ability to have more than one header row, disparate column
-numbers between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
+handle column span syntax, ability to have more than one header row, disparate column numbers
+between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
