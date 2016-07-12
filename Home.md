@@ -57,7 +57,7 @@ with the following features:
 -->
 
 ###### (1) 
-pathological input of 10,000 `[` parses in 11ms
+pathological input of 10,000 `[` parses in 11ms, 10,000 nested `[` `]` parse in 450ms
 ###### (2) 
 pathological input of 17 `[` parses in 650ms, 18 `[` in 1300ms
 
