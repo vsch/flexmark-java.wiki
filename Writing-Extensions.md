@@ -1,3 +1,12 @@
+[TOC]: # 
+### Table of Contents
+- [Parsing Process](#parsing-process)
+- [Source Tracking](#source-tracking)
+- [Configuring Options](#configuring-options)
+- [Changes to Extension API from commonmark-java](#changes-to-extension-api-from-commonmark-java)
+    - [Parser](#parser)
+    - [Renderer](#renderer)
+
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
 builder objects can be configured with a list of extensions. Because extensions are optional,
 they live in separate artifacts, so additional dependencies need to be added as well.
@@ -27,9 +36,9 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     to help process the text. Processors that require inline processing of their contents should
     be run after the core reference link paragraph processor, otherwise some link refs will not
     be recognized because they are not defined yet. A custom processor factory should return
-    `ReferencePreProcessorFactory.class` in its `getAfterDependents()` return value. Similarly,
-    if a paragraph processor needs to run before another pre-processor then it should return its
-    factory class in its `getBeforeDependents()` return value.
+    `ReferencePreProcessorFactory.class` from `getAfterDependents()`. Similarly,
+    if a paragraph processor needs to run before another pre-processor then it should return the
+    processor's factory class from `getBeforeDependents()`.
 
     Any circular dependencies will cause an `IllegalStateException()` to be thrown during
     builder preparation stage.
@@ -63,14 +72,14 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 
 3. Block pre processing is strictly for custom processors. At this point block nodes can be
    added, replaced or removed. Any other nodes can also be added to the AST, however no inline
-   blocks have been created yet.   
+   blocks have been created at this point.   
 
     Node creation and removal should be communicated the the `ParserState` instance via its
     implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
     to allow the internal parser optimization structures to be updated so that further block
     pre-processing will proceed correctly.
 
-4. During inline processing each block is given the chance to process inline elements containted
+4. During inline processing each block is given the chance to process inline elements contained
    in its text node or nodes. There are two types of customizations available at this step: link
    ref processing and delimiter processing. Delimiters are runs of text that have a start and
    end character to determine their span. Delimiters may be nested and have a minimum and
@@ -89,6 +98,11 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 5. Post processing step is for final AST modifications. Post processors come in two varieties:
    node and document post processors. Although the `PostProcessor` interface is used for both
    types, a post processor can only be one or the other.        
+
+6. HTML rendering step. Renders the final AST. Extension provide default renderers for their
+   custom nodes. Rendering for any node can be customized by replacing the default renderer or
+   through an attribute provider that will override HTML element attributes for default
+   renderers.
 
     #### Node Post Processors
     
@@ -138,13 +152,14 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 ### Source Tracking
 
 To track source location in the AST all parsing is performed using a special `CharSequence`
-implementing `BasedSequence` class which wraps the original source character sequence with start
-and end offsets into the original sequence to represent its content. All `subSequence()` results
-return another `BasedSequence` instance with the original base sequence.
+implementing `BasedSequence` class which wraps the original source character sequence of the
+document with start and end offsets to represent the `CharSequence` of its own contents. All
+`subSequence()` results return another `BasedSequence` instance with the original base sequence.
 
 In this way the source location representing any string being parsed can be obtained using the
-`getStartOffset()` and `getEndOffset()`. Any string stored in the AST has to be a
-`subSequence()` of the original source.
+`BasedSequence.getStartOffset()` and `BasedSequence.getEndOffset()`. Any string stored in the
+AST has to be a `subSequence()` of the original source. This constraint makes sense since the
+AST represents the source.
 
 The fly in the ointment is that parsing unescaped text from the source is a bit more involved
 since it is the escaped original which must be added to the AST. For this all methods in the
@@ -156,8 +171,10 @@ the `flexmark-ext-autolink` `AutolinkPostProcessor` for an example of how this i
 working extension.
 
 Similarly, when using regex matching you cannot simply take the string returned by `group()` but
-must extract a `subSequence` from the input using the start/end offsets for the group. Examples
-of this are abundant in the core parser implementation.
+must extract a `subSequence` from the input using the start/end offsets for the group. The best
+way to do this is to take a `subSequence()` from the original sequence that was used to create
+the `matcher()`, this eliminates . Examples of this are abundant in the core parser
+implementation.
 
 A small price to pay for having complete source reference in the AST and ease of parsing without
 having to carry dedicated separate state to represent source position or use dedicated grammar
@@ -231,34 +248,55 @@ key's default value if the data holder argument is `null`, the latter will gener
 
 Option data keys for the `Parser`:
 
-| Class  | Static Field                      | Default Value    | Description                                                                                                                      |
-|--------|-----------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Parser | BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                   |
-| Parser | HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                       |
-| Parser | FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                             |
-| Parser | HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                    |
-| Parser | THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                |
-| Parser | LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                          |
-| Parser | INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                            |
-| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                          |
-| Parser | ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                     |
-| Parser | UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                   |
-| Parser | REFERENCES                        | new repository   | repository for document's reference definitions                                                                                  |
-| Parser | REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                        |
-| Parser | EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. |
+| Class  | Static Field                      | Default Value    | Description                                                                                                                          |
+|--------|-----------------------------------|------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| Parser | ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                         |
+| Parser | BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                       |
+| Parser | EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.     |
+| Parser | FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                                 |
+| Parser | HEADERS_NO_ATX_SPACE              | `false`          | headers do not require space between `#` and header text                                                                             |
+| Parser | HEADERS_NO_LEAD_SPACE             | `false`          | headers are not allowed to have non-indenting spaces before `#` for atx headers and header text or `---` or `===` for setext headers |
+| Parser | HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                           |
+| Parser | HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                        |
+| Parser | INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                                |
+| Parser | INLINE_RELAXED_EMPHASIS           | `false`          | :x: not implemented. Inline emphasis processing like GitHub, pegdown, Kramdown.                                                      |
+| Parser | LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                              |
+| Parser | LISTS_AUTO_LOOSE                  | `true`           | lists will render as loose if they contain a loose list item                                                                         |
+| Parser | LISTS_BULLET_MATCH                | `true`           | a new list is started if the bullet characters for items do not match                                                                |
+| Parser | LISTS_END_ON_DOUBLE_BLANK         | `true`           | lists do not break on double blank line                                                                                              |
+| Parser | LISTS_FIXED_INDENT                | `0`              | amount of fixed indent used for sub-lists, 0 means dynamic, determined by list item prefix                                           |
+| Parser | LISTS_RELAXED_START               | `true`           | lists are allowed to start without having a blank line above the first item                                                          |
+| Parser | MATCH_NESTED_LINK_REFS_FIRST      | `true`           |                                                                                                                                      |
+| Parser | REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                              |
+| Parser | REFERENCES                        | new repository   | repository for document's reference definitions                                                                                      |
+| Parser | REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                            |
+| Parser | THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                    |
+| Parser | THEMATIC_BREAK_RELAXED_START      | `true`           | thematic breaks do not require a blank line above them.                                                                              |
+| Parser | UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                       |
 
 Option data keys for the `HtmlRenderer`:
 
-| Class        | Static Field         | Default Value | Description                                                 |
-|--------------|----------------------|---------------|-------------------------------------------------------------|
-| HtmlRenderer | SOFT_BREAK           | `"\n"`        | string to use for rendering soft breaks                     |
-| HtmlRenderer | ESCAPE_HTML          | `false`       | escape html found in the document                           |
-| HtmlRenderer | PERCENT_ENCODE_URLS  | `false`       | percent encode urls                                         |
-| HtmlRenderer | INDENT_SIZE          | `0`           | how many spaces to use for each indent level of nested tags |
-| HtmlRenderer | SUPPRESS_HTML_BLOCKS | `false`       | suppress html output for html blocks                        |
-| HtmlRenderer | SUPPRESS_INLINE_HTML | `false`       | suppress html output for inline html                        |
+| Class        | Static Field                 | Default Value                   | Description                                                                                      |
+|--------------|------------------------------|---------------------------------|--------------------------------------------------------------------------------------------------|
+| HtmlRenderer | DO_NOT_RENDER_LINKS          | `false`                         | whether links should be rendered. Used by renderers to render child nodes without links. ie. TOC |
+| HtmlRenderer | ESCAPE_HTML                  | `false`                         | escape html found in the document                                                                |
+| HtmlRenderer | ESCAPE_HTML_BLOCKS           | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                         |
+| HtmlRenderer | ESCAPE_HTML_COMMENT_BLOCKS   | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document                                                 |
+| HtmlRenderer | ESCAPE_INLINE_HTML           | value of `ESCAPE_HTML`          | escape html inline html found in the document                                                    |
+| HtmlRenderer | ESCAPE_INLINE_HTML_COMMENTS  | value of `ESCAPE_INLINE_HTML`   | escape html inline html comments found in the document                                           |
+| HtmlRenderer | GENERATE_HEADER_ID           | `false`                         | whether to generate the header id attribute, even if not rendered                                |
+| HtmlRenderer | INDENT_SIZE                  | `0`                             | how many spaces to use for each indent level of nested tags                                      |
+| HtmlRenderer | LANGUAGE_CLASS_PREFIX        | `language-`                     | prefix to use for language class of fenced code blocks `<code>` tag                              |
+| HtmlRenderer | LISTS_ORDERED_START          | `true`                          | whether ordered list item prefix value is used as the start for ordered list numbering           |
+| HtmlRenderer | PERCENT_ENCODE_URLS          | `false`                         | percent encode urls                                                                              |
+| HtmlRenderer | RENDER_HEADER_ID             | `false`                         | whether to render header id attributes                                                           |
+| HtmlRenderer | SOFT_BREAK                   | `"\n"`                          | string to use for rendering soft breaks                                                          |
+| HtmlRenderer | SUPPRESS_HTML                | `false`                         | suppress output of html in the document                                                          |
+| HtmlRenderer | SUPPRESS_HTML_BLOCKS         | `false`                         | suppress html output for html blocks                                                             |
+| HtmlRenderer | SUPPRESS_HTML_COMMENT_BLOCKS | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                     |
+| HtmlRenderer | SUPPRESS_INLINE_HTML_COMMENT | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                    |
 
-## Changes to Extension API
+## Changes to Extension API from commonmark-java
 
 `PhasedNodeRenderer` and `ParagraphPreProcessor` interfaces were added with associated `Builder`
 methods for extending the parser.
@@ -486,20 +524,25 @@ hash map and then invoke `extendRenderingNodeAttributes()`:
 - `withCondLine()` will output an EOL after the opening tag, but only if a child node produces
   output. Used to conditionally put parent open/close tags on separate lines and on the same
   line if there is no text between the tags.
+- `HtmlWriter.openPre()` open a pre-formatted context to prevent `\n` from inserting an indent
+  prefix. 
+- `HtmlWriter.closePre()` close a pre-formatted context to allow `\n` from inserting an indent
+  prefix. Indentation will resume when the last pre-formatted context is closed.
 
 You can also get a renderer sub-context from the current rendering context and set a different
 html writer and do not renter links settings. There is also a `TextCollectingAppendable` which
 you can pass to the `NodeRendererContext.getSubContext()` method when you need to capture html
-from nodes. TocExtension uses this to get the header text html, but without any possible links. 
+from nodes. TocExtension uses this to get the header text html, but without any possible links.
 
 :exclamation: `withCondLine()` and `withCondIndent()` only work on `tag..()` functions that take
 a `Runnable` argument for handling child node output.
 
-[Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [CommonMark]: http://commonmark.org/
+[Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [Markdown]: https://daringfireball.net/projects/markdown/
-[commonmark.js]: https://github.com/jgm/commonmark.js
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
 [Semantic Versioning]: http://semver.org/
 [autolink-java]: https://github.com/robinst/autolink-java
+[commonmark.js]: https://github.com/jgm/commonmark.js
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
+

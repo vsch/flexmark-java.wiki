@@ -1,3 +1,22 @@
+[TOC]: # 
+### Table of Contents
+- [Configuring Options](#configuring-options)
+- [Parser](#parser)
+- [Renderer](#renderer)
+- [Available Extensions](#available-extensions)
+    - [Autolink](#autolink)
+    - [Abbreviation](#abbreviation)
+    - [AnchorLink](#anchorlink)
+    - [Emoji](#emoji)
+    - [Footnotes](#footnotes)
+    - [Gfm-Strikethrough](#gfm-strikethrough)
+    - [Gfm-TaskList](#gfm-tasklist)
+    - [Spec Example](#spec-example)
+    - [Tables](#tables)
+    - [Table of Contents](#table-of-contents)
+    - [WikiLinks](#wikilinks)
+    - [YAML front matter](#yaml-front-matter)
+
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
 builder objects can be configured with a list of extensions. Because extensions are optional,
 they live in separate artifacts, so additional dependencies need to be added as well.
@@ -215,7 +234,7 @@ Defined in `EmojiExtension` class:
 Allows to create footnote references in the document with footnotes at the bottom of the
 document with links from footnote references to footnotes and reverse.   
 
-Converts:
+Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
 
 Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
 
@@ -257,6 +276,27 @@ Defined in `TaskListExtension` class:
 | ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                                        | tight list item class attribute                                                     |
 | LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                                     | loose list item class attribute, if not set then will use value of tight item class |
 | PARAGRAPH_CLASS      | `""`                                                                                                                                                                                                      | p tag class attribute, only applies to loose list items                             |
+
+### Spec Example
+
+Parses the flexmark extended spec examples into example nodes with particulars broken and many
+rendering options. Otherwise these parse as fenced code.
+
+Use class `SpecExampleExtension` from artifact `flexmark-ext-spec-example`.
+
+The following options are available:
+
+Defined in `SpecExampleExtension` class:
+
+| Static Field                      | Default Value                                                      | Description                                                                                                                         |
+|-----------------------------------|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| SPEC_EXAMPLE_RENDER_HTML          | `true`                                                             | whether to render the HTML section as raw HTML in addition to fenced code HTML                                                      |
+| SPEC_EXAMPLE_RENDERED_HTML_PREFIX | `<div style="border:solid #cccccc 1px;padding:0 20px 10px 20px;">` | prefix for the rendered HTML section, default grey 1 pixel box around html                                                          |
+| SPEC_EXAMPLE_RENDERED_HTML_SUFFIX | `</div>`                                                           | suffix for the rendered HTML section                                                                                                |
+| SPEC_EXAMPLE_RENDER_AS            | `RenderAs.FENCED_CODE`                                             | how to render the example: **fenced code**, simple or definition list                                                               |
+| SPEC_EXAMPLE_BREAK                | spec example break back ticks                                      | changes the prefix recognized. Used for testing. Used for testing to change default since the tests are specified in spec examples. |
+| SPEC_TYPE_BREAK                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
+| SPEC_OPTION_NODES                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
 
 ### Tables
 
