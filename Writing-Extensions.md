@@ -102,7 +102,8 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 6. HTML rendering step. Renders the final AST. Extension provide default renderers for their
    custom nodes. Rendering for any node can be customized by replacing the default renderer or
    through an attribute provider that will override HTML element attributes for default
-   renderers.
+   renderers. LinkResolvers are responsible for converting the link url text from the text in
+   the markdown element to the rendered URL. 
 
     #### Node Post Processors
     
