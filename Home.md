@@ -49,7 +49,7 @@ with the following features:
 | Core parser implemented via the extension API                                    | :heavy_check_mark:                                               | :x: `instanceOf` tests for specific block parser and node classes | :x: core exposes few extension points                                |
 | Easy to understand and modify parser implementation                              | :heavy_check_mark:                                               | :heavy_check_mark:                                                | :x: one massive PEG parser with complex interactions [(2)](#2)       |
 | Parsing of block elements is independent from each other                         | :heavy_check_mark: [(1)](#1)                                     | :heavy_check_mark: [(1)](#1)                                      | :x: everything in one PEG grammar                                    |
-| Uniform configuration across: parser, renderer and all extensions                | :heavy_check_mark:                                               | :x: none beyond extension list                                    | :x: bit mask for core, none for extensions                           |
+| Uniform configuration across: parser, renderer and all extensions                | :heavy_check_mark:                                               | :x: none beyond extension list                                    | :x: `int` bit flags for core, none for extensions                    |
 | Parsing performance optimized for use with extensions                            | :heavy_check_mark:                                               | :x: parsing performance for core, extensions do what they can     | :x: performance is not a feature                                     |
 | Feature rich with many configuration options and extensions out of the box       | :heavy_check_mark:                                               | :x: limited extensions, no options                                | :heavy_check_mark:                                                   |
 | Dependency definitions for processors to guarantee the right order of processing | :heavy_check_mark:                                               | :x: order specified by extension list ordering, error prone       | :x: not applicable, core defines where extension processing is added |
@@ -74,11 +74,11 @@ pathological input of 17 `[` parses in 650ms, 18 `[` in 1300ms
 
 ### Wiki Topics
 
-[[Usage]]   
-[[Extensions]]   
-[[Writing Extensions]]   
-[[Testing]]   
-[[Basic Benchmarks]]   
+- [[Usage]]
+- [[Extensions]]
+- [[Writing Extensions]]
+- [[Testing]]
+- [[Basic Benchmarks]]
 
 ### History
 
@@ -99,12 +99,12 @@ construct and every extension.
 
 The end goal is to have a parser that can be easily extended to be compatible with:
 
-- [pegdown][]
-- [CommonMark][]  
-- [GitHub Flavoured Markdown][]  
-- [Kramdown][]  
-- [MultiMarkdown][]  
-- [PhpExtra][]  
+- [pegdown]
+- [CommonMark]
+- [GitHub Flavoured Markdown]
+- [Kramdown]
+- [MultiMarkdown]
+- [PhpExtra]
 
 [CommonMark]: http://commonmark.org/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
