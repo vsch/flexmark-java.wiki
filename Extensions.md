@@ -396,7 +396,7 @@ Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With ad
 handle column span syntax, ability to have more than one header row, disparate column numbers
 between rows, etc.
 
-Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
+Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
 The following options are available:
 
@@ -405,7 +405,8 @@ Defined in `WikiLinkExtension` class:
 | Static Field        | Default Value | Description                                                                                                                                   |
 |---------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
-| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated URL link                                                                                                     |
+| LINK_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                                    |
+| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated link URL                                                                                                    |
 
 ### YAML front matter
 
