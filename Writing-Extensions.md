@@ -36,9 +36,9 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     to help process the text. Processors that require inline processing of their contents should
     be run after the core reference link paragraph processor, otherwise some link refs will not
     be recognized because they are not defined yet. A custom processor factory should return
-    `ReferencePreProcessorFactory.class` from `getAfterDependents()`. Similarly,
-    if a paragraph processor needs to run before another pre-processor then it should return the
-    processor's factory class from `getBeforeDependents()`.
+    `ReferencePreProcessorFactory.class` from `getAfterDependents()`. Similarly, if a paragraph
+    processor needs to run before another pre-processor then it should return the processor's
+    factory class from `getBeforeDependents()`.
 
     Any circular dependencies will cause an `IllegalStateException()` to be thrown during
     builder preparation stage.
@@ -72,7 +72,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 
 3. Block pre processing is strictly for custom processors. At this point block nodes can be
    added, replaced or removed. Any other nodes can also be added to the AST, however no inline
-   blocks have been created at this point.   
+   blocks have been created at this point.
 
     Node creation and removal should be communicated the the `ParserState` instance via its
     implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
@@ -83,7 +83,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    in its text node or nodes. There are two types of customizations available at this step: link
    ref processing and delimiter processing. Delimiters are runs of text that have a start and
    end character to determine their span. Delimiters may be nested and have a minimum and
-   maximum level of nesting.  
+   maximum level of nesting.
 
     Link ref processors are responsible for processing custom elements that are recognized as
     possible link refs, ie. they are delimited by `![` or `[` and terminated by `]`. Link ref
@@ -93,23 +93,23 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     handling contained white space.
 
     Footnote `[^footnote]` and Wiki link `[[wiki link]]` extensions make use of ths extension
-    mechanism.  
+    mechanism.
 
 5. Post processing step is for final AST modifications. Post processors come in two varieties:
    node and document post processors. Although the `PostProcessor` interface is used for both
-   types, a post processor can only be one or the other.        
+   types, a post processor can only be one or the other.
 
 6. HTML rendering step. Renders the final AST. Extension provide default renderers for their
    custom nodes. Rendering for any node can be customized by replacing the default renderer or
    through an attribute provider that will override HTML element attributes for default
    renderers. LinkResolvers are responsible for converting the link url text from the text in
-   the markdown element to the rendered URL. 
+   the markdown element to the rendered URL.
 
     #### Node Post Processors
     
     Node post processors specify the classes of nodes they want to post process, with ancestor
     exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be
-    called for every AST node that matches the given criteria.    
+    called for every AST node that matches the given criteria.
 
     Any modifications to the AST must be communicated to the `NodeTracker` instance, which is
     responsible for updating the internal structures used to optimize node selection for
@@ -118,7 +118,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     Specifically, each new node added or moved in the AST hierarchy will need to have its
     ancestor list updated for further node post processing. These notification functions should
     be called after the particular changed hierarchy change is complete to eliminate unnecessary
-    updates for intermediate AST changes.    
+    updates for intermediate AST changes.
 
     Nodes that contain child nodes which are new or have been moved from their previous parents
     need to be notified via the `nodeAddedWithChildren(Node)`, rather than using
@@ -129,7 +129,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     child nodes that need to be moved elsewhere have been removed.
 
     :warning: All node removal functions will perform node removal of the node and _**all its
-    descendants**_ since any child nodes of an unlinked node are removed from the AST.   
+    descendants**_ since any child nodes of an unlinked node are removed from the AST.
 
     #### Document Post Processors
     
@@ -152,24 +152,25 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
 
 ### Source Tracking
 
-To track source location in the AST all parsing is performed using a special `CharSequence`
-implementing `BasedSequence` class which wraps the original source character sequence of the
-document with start and end offsets to represent the `CharSequence` of its own contents. All
-`subSequence()` results return another `BasedSequence` instance with the original base sequence.
+To track source location in the AST, all parsing is performed using `BasedSequence` class which
+extends `CharSequence` and wraps the original source character sequence of the document with
+start and end offsets to represent its own contents. `subSequence()` returns another
+`BasedSequence` instance with the original base sequence and new start/end offsets.
 
 In this way the source location representing any string being parsed can be obtained using the
-`BasedSequence.getStartOffset()` and `BasedSequence.getEndOffset()`. Any string stored in the
-AST has to be a `subSequence()` of the original source. This constraint makes sense since the
-AST represents the source.
+`BasedSequence.getStartOffset()` and `BasedSequence.getEndOffset()`. At the same time parsing is
+no more complicated than working with `CharSequence`. Any string stored in the AST has to be a
+`subSequence()` of the original source. This constraint makes sense since the AST represents the
+source.
 
-The fly in the ointment is that parsing unescaped text from the source is a bit more involved
-since it is the escaped original which must be added to the AST. For this all methods in the
+The fly in the ointment is that parsing unescaped text from the AST is a bit more involved since
+it is the escaped original which must be added to the AST. For this all methods in the
 `Escaping` utility class were added that take a `BasedSequence` and a `ReplacedTextMapper`
 class. The returned result is a modified sequence whose contents can be mapped to the original
 source using the methods of the `ReplacedTextMapper` object. Allowing parsing of massaged text
 with ability to extract un-massaged counterpart for placement in the AST. See implementation in
-the `flexmark-ext-autolink` `AutolinkPostProcessor` for an example of how this is achieved in a
-working extension.
+the `flexmark-ext-autolink` [AutolinkNodePostProcessor] for an example of how this is achieved
+in a working extension.
 
 Similarly, when using regex matching you cannot simply take the string returned by `group()` but
 must extract a `subSequence` from the input using the start/end offsets for the group. The best
@@ -183,13 +184,13 @@ tools.
 
 Source tracking in the core was complicated by leading tab expansion and prefix removal from
 parsed lines with later concatenation of these partial results for inline parsing, which too
-must track the original source position. This was addressed with additional `BasedSequence`
+must track the original source position. This is addressed with additional `BasedSequence`
 implementation classes: `PrefixedSubSequence` for partially used tabs and `SegmentedSequence`
 for concatenated sequences. The result is almost a transparent propagation of source position
 throughout the parsing process.
 
 If there are any missed or erroneous settings in the AST then these should be caught by tests
-that also validate the generated AST.  
+that also validate the generated AST.
 
 ### Configuring Options
 
@@ -299,97 +300,115 @@ Option data keys for the `HtmlRenderer`:
 
 ## Changes to Extension API from commonmark-java
 
-`PhasedNodeRenderer` and `ParagraphPreProcessor` interfaces were added with associated `Builder`
-methods for extending the parser.
+1. `PhasedNodeRenderer` and `ParagraphPreProcessor` interfaces were added with associated
+   `Builder` methods for extending the parser.
 
-`PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
-document. These phases are listed in the order of their occurrence during document rendering:
+    `PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
+    document. These phases are listed in the order of their occurrence during document
+    rendering:
 
-- `HEAD_TOP`
-- `HEAD`
-- `HEAD_CSS`
-- `HEAD_SCRIPTS`
-- `HEAD_BOTTOM`
-- `BODY_TOP`
-- `BODY`
-- `BODY_BOTTOM`
-- `BODY_LOAD_SCRIPTS`
-- `BODY_SCRIPTS`
+    - `HEAD_TOP`
+    
+    - `HEAD`
+    
+    - `HEAD_CSS`
+    
+    - `HEAD_SCRIPTS`
+    
+    - `HEAD_BOTTOM`
+    
+    - `BODY_TOP`
+    
+    - `BODY`
+    
+    - `BODY_BOTTOM`
+    
+    - `BODY_LOAD_SCRIPTS`
+    
+    - `BODY_SCRIPTS`
 
-`BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node node)`
-method. It is called for every node in the document.
+    `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node
+    node)` method. It is called for every node in the document.
 
-The other phases are only called on the `Document` root node and only for custom renderers that
-implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node node,
-RenderingPhase phase)`.
+    The other phases are only called on the `Document` root node and only for custom renderers
+    that implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node
+    node, RenderingPhase phase)`.
 
-The extension can call `context.render(node)` and `context.renderChildren(node)` during any
-rendering phase. The functions will process the node as they do during the `BODY` rendering
-phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes referenced
-within the page. Similarly, Table of Contents extension can use the `BODY_TOP` phase to insert
-the table of contents at the top of the document.
+    The extension can call `context.render(node)` and `context.renderChildren(node)` during any
+    rendering phase. The functions will process the node as they do during the `BODY` rendering
+    phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes
+    referenced within the page. Similarly, Table of Contents extension can use the `BODY_TOP`
+    phase to insert the table of contents at the top of the document.
 
-The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
-document, with style sheets and scripts.
+    The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
+    document, with style sheets and scripts.
 
-`CustomBlockParserFactory`, `BlockParserFactory` and `BlockParser` are used to extend the
-parsing of blocks that handle partitioning of the document into blocks, which are then parsed
-for inlines and post processed.
+2. `CustomBlockParserFactory`, `BlockParserFactory` and `BlockParser` are used to extend the
+   parsing of blocks that handle partitioning of the document into blocks, which are then parsed
+   for inlines and post processed.
 
-`ParagraphPreProcessor` and `ParagraphPreProcessorFactory` interfaces allow customization of
-pre-processing of block elements at the time they are closed by the parser. This is done by the
-`ParagraphParser` to extract leading reference definition from the paragraph. Special handling
-of `ParagraphParser` block was removed from the parser and instead a generic mechanism was added
-to allow any `BlockParser` to perform similar functionality and to allow adding custom
-pre-processors to handle elements other than the built in reference definitions.
+3. `ParagraphPreProcessor` and `ParagraphPreProcessorFactory` interfaces allow customization of
+   pre-processing of block elements at the time they are closed by the parser. This is done by
+   the `ParagraphParser` to extract leading reference definition from the paragraph. Special
+   handling of `ParagraphParser` block was removed from the parser and instead a generic
+   mechanism was added to allow any `BlockParser` to perform similar functionality and to allow
+   adding custom pre-processors to handle elements other than the built in reference
+   definitions.
 
-`BlockPreProcessor` and `BlockPreProcessorFactory` interfaces allow pre-processing of blocks
-after `ParagraphPreProcessor` instances have run but before inline parsing is performed. Useful
-if you want to replace a standard node with a custom one based on its context or children but
-not inline element information. Currently this mechanism is not used. May be removed in the
-future if it does not prove to be useful.
+4. `BlockPreProcessor` and `BlockPreProcessorFactory` interfaces allow pre-processing of blocks
+   after `ParagraphPreProcessor` instances have run but before inline parsing is performed.
+   Useful if you want to replace a standard node with a custom one based on its context or
+   children but not inline element information. Currently this mechanism is not used. May be
+   removed in the future if it does not prove to be useful.
 
-Document level, extensible properties were added to allow extensions to have document level
-properties which are available during rendering. While parsing these are available from the
-`ParserState::getProperties()`, `state` parameter and during post-processing and rendering from
-the `Document` node reachable via `getDocument()` method of any `Node`.
+5. Document level, extensible properties were added to allow extensions to have document level
+   properties which are available during rendering. While parsing these are available from the
+   `ParserState::getProperties()`, `state` parameter and during post-processing and rendering
+   from the `Document` node reachable via `getDocument()` method of any `Node`.
 
-The `DocumentParser` and `Document` properties will also contain options passed or defined on
-the `Parser.builder()` object, in addition to any added in the process of parsing the document.
+    The `DocumentParser` and `Document` properties will also contain options passed or defined
+    on the `Parser.builder()` object, in addition to any added in the process of parsing the
+    document.
 
-:warning: `HtmlRenderer` options are only available on the rendering context object.
-NodeRenderer extensions should check for their options using the
-`NodeRendererContext.getOptions()` not the `getDocument()` method. If `HtmlRenderer` was
-customized with options which were not passed to `Parser.Builder` then these options will not be
-available through the document properties. The node renderer context options will contain all
-custom options defined for `HtmlRenderer.builder()` and all document properties, which will
-contain all options passed to the `Parser.builder()` plus any defined during the parsing
-process. If an option is customized or defined in the renderer, its value from the document will
-not be accessible. For these you will need to use the document available through the rendering
-context `getDocument()` method.
+    :warning: `HtmlRenderer` options are only available on the rendering context object.
+    NodeRenderer extensions should check for their options using the
+    `NodeRendererContext.getOptions()` not the `getDocument()` method. If `HtmlRenderer` was
+    customized with options which were not passed to `Parser.Builder` then these options will
+    not be available through the document properties. The node renderer context options will
+    contain all custom options defined for `HtmlRenderer.builder()` and all document properties,
+    which will contain all options passed to the `Parser.builder()` plus any defined during the
+    parsing process. If an option is customized or defined in the renderer, its value from the
+    document will not be accessible. For these you will need to use the document available
+    through the rendering context `getDocument()` method.
 
-`DataKey` defines the property, its type and default value instantiation. `DataHolder` and
-`MutableDataHolder` interfaces are used to access or set properties, respectively.
+    `DataKey` defines the property, its type and default value instantiation. `DataHolder` and
+    `MutableDataHolder` interfaces are used to access or set properties, respectively.
 
-`NodeRepository` is an abstract class used to create repositories for nodes: references,
-footnotes and abbreviations.
+    `NodeRepository` is an abstract class used to create repositories for nodes: references,
+    footnotes and abbreviations.
 
-Since the AST now represents the source of the document not the HTML to be rendered, the text
-stored in the AST must be as it is in the source. This means that all un-escaping and resolving
-of references has to be done during the rendering phase. For example a footnote reference to an
-undefined footnote will be rendered as if it was a Text node, including any emphasis embedded in
-the footnote id. If the footnote reference is defined it will render both as expected.
+6. Since the AST now represents the source of the document not the HTML to be rendered, the text
+   stored in the AST must be as it is in the source. This means that all un-escaping and
+   resolving of references has to be done during the rendering phase. For example a footnote
+   reference to an undefined footnote will be rendered as if it was a Text node, including any
+   emphasis embedded in the footnote id. If the footnote reference is defined it will render
+   both as expected.
 
-Handling disparate end of lines used in the source. It too must now be handled in the rendering
-phase. This means that text which contains end of lines must be normalized before it is rendered
-since it is no longer normalized during parsing.
+    Handling disparate end of lines used in the source. It too must now be handled in the
+    rendering phase. This means that text which contains end of lines must be normalized before
+    it is rendered since it is no longer normalized during parsing.
 
-This extra processing is not difficult to implement since the necessary member methods were
-added to the `BasedSequence` class, which used to represent all text in the AST.  
+    This extra processing is not difficult to implement since the necessary member methods were
+    added to the `BasedSequence` class, which used to represent all text in the AST.
+    
+7.  Nodes do not define `accept(Visitor)` method. Instead visitor handling is delegated via
+    `VisitHandler` instances and `NodeVisitor` derived classes.
+
+    <!-- TODO: document the visitor handling with examples -->
 
 ### Parser
 
-Parser Unified options handling was added which are also can be used to selectively disable
+Unified options handling was added which are also can be used to selectively disable
 loading of core processors for greater customization.
 
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
@@ -415,7 +434,7 @@ New extension points for the parser:
 
 ### Renderer
 
-Renderer Unified options handling added, existing configuration options were kept but now they
+Unified options handling added, existing configuration options were kept but now they
 modify the corresponding unified property.
 
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
@@ -526,7 +545,7 @@ hash map and then invoke `extendRenderingNodeAttributes()`:
   output. Used to conditionally put parent open/close tags on separate lines and on the same
   line if there is no text between the tags.
 - `HtmlWriter.openPre()` open a pre-formatted context to prevent `\n` from inserting an indent
-  prefix. 
+  prefix.
 - `HtmlWriter.closePre()` close a pre-formatted context to allow `\n` from inserting an indent
   prefix. Indentation will resume when the last pre-formatted context is closed.
 
@@ -538,6 +557,7 @@ from nodes. TocExtension uses this to get the header text html, but without any 
 :exclamation: `withCondLine()` and `withCondIndent()` only work on `tag..()` functions that take
 a `Runnable` argument for handling child node output.
 
+[AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [CommonMark]: http://commonmark.org/
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [Markdown]: https://daringfireball.net/projects/markdown/
