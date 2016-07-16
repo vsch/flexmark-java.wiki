@@ -210,7 +210,7 @@ Defined in `AnchorLinkExtension` class:
 |--------------------------|---------------|------------------------------------------------------------------|
 | ANCHORLINKS_SET_ID       | `true`        | whether to set the id attribute to the header id, if true        |
 | ANCHORLINKS_SET_NAME     | `false`       | whether to set the name attribute to the header id, if true      |
-| ANCHORLINKS_NO_WRAP_TEXT | `false`       | whether to wrap the heading text in the anchor, if true          |
+| ANCHORLINKS_WRAP_TEXT    | `true`        | whether to wrap the heading text in the anchor, if true          |
 | ANCHORLINKS_TEXT_PREFIX  | `""`          | raw html prefix. Added before heading text, wrapped or unwrapped |
 | ANCHORLINKS_TEXT_SUFFIX  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
 | ANCHORLINKS_ANCHOR_CLASS | `""`          | class for the `a` tag                                            |
