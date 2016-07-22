@@ -104,30 +104,40 @@ properties directly on it or pass it a DataHolder with predefined options.
 
 Defined in `Parser` class:
 
-| Static Field                      | Default Value    | Description                                                                                                                                          |
-|-----------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ASTERISK_DELIMITER_PROCESSOR      | `true`           | enable asterisk delimiter inline processing.                                                                                                         |
-| BLOCK_QUOTE_PARSER                | `true`           | enable parsing of block quotes                                                                                                                       |
-| EXTENSIONS                        | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                     |
-| FENCED_CODE_BLOCK_PARSER          | `true`           | enable parsing of fenced code blocks                                                                                                                 |
-| HEADERS_NO_ATX_SPACE              | `false`          | allow headers without a space between `#` and the header text if true                                                                                |
-| HEADERS_NO_LEAD_SPACE             | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `---` marker for setext, if true (pegdown and GFM), if false commonmark rules. |
-| HEADING_PARSER                    | `true`           | enable parsing of headings                                                                                                                           |
-| HTML_BLOCK_PARSER                 | `true`           | enable parsing of html blocks                                                                                                                        |
-| INDENTED_CODE_BLOCK_PARSER        | `true`           | enable parsing of indented code block                                                                                                                |
-| INLINE_RELAXED_EMPHASIS           | `false`          | Use less stringent emphasis delimiter matching rules if true (like pegdown and GFM), if false use commonmark rules                                   |
-| LIST_BLOCK_PARSER                 | `true`           | enable parsing of lists                                                                                                                              |
-| LISTS_END_ON_DOUBLE_BLANK         | `true`           | enable closing all nested lists on double blank line                                                                                                 |
-| LISTS_AUTO_LOOSE                  | `true`           | enable setting list to loose when a single item in the list is loose                                                                                 |
-| LISTS_BULLET_MATCH                | `true`           | enable starting a new bullet list when list marker does not match                                                                                    |
-| LISTS_FIXED_INDENT                | `0`              | set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix or 4 spaces, whichever is smaller                      |
-| LISTS_RELAXED_START               | `true`           | enable lists to start when not preceded by a blank line                                                                                              |
-| REFERENCE_PARAGRAPH_PRE_PROCESSOR | `true`           | enable parsing of reference definitions                                                                                                              |
-| REFERENCES                        | new repository   | repository for document's reference definitions                                                                                                      |
-| REFERENCES_KEEP                   | `KeepType.FIRST` | which duplicates to keep.                                                                                                                            |
-| THEMATIC_BREAK_PARSER             | `true`           | enable parsing of thematic breaks                                                                                                                    |
-| THEMATIC_BREAK_RELAXED_START      | `true`           | enable parsing of thematic breaks which are not preceded by a blank line                                                                             |
-| UNDERSCORE_DELIMITER_PROCESSOR    | `true`           | enable underscore delimiter inline processing.                                                                                                       |
+| Static Field                           | Default Value    | Description                                                                                                                                                                                                                                                                                  |
+|----------------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ASTERISK_DELIMITER_PROCESSOR           | `true`           | enable asterisk delimiter inline processing.                                                                                                                                                                                                                                                 |
+| BLOCK_QUOTE_PARSER                     | `true`           | enable parsing of block quotes                                                                                                                                                                                                                                                               |
+| EXTENSIONS                             | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                                                                                                                                                             |
+| FENCED_CODE_BLOCK_PARSER               | `true`           | enable parsing of fenced code blocks                                                                                                                                                                                                                                                         |
+| HEADERS_NO_ATX_SPACE                   | `false`          | allow headers without a space between `#` and the header text if true                                                                                                                                                                                                                        |
+| HEADERS_NO_LEAD_SPACE                  | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `---` marker for setext, if true (pegdown and GFM), if false commonmark rules.                                                                                                                                         |
+| HEADING_PARSER                         | `true`           | enable parsing of headings                                                                                                                                                                                                                                                                   |
+| HTML_BLOCK_PARSER                      | `true`           | enable parsing of html blocks                                                                                                                                                                                                                                                                |
+| INDENTED_CODE_BLOCK_PARSER             | `true`           | enable parsing of indented code block                                                                                                                                                                                                                                                        |
+| INDENTED_CODE_NO_TRAILING_BLANK_LINES  | `false`          | enable removing trailing blank lines from indented code blocks                                                                                                                                                                                                                               |
+| INTELLIJ_DUMMY_IDENTIFIER              | `false`          | add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker                                                                                                                                                              |
+| LIST_BLOCK_PARSER                      | `true`           | enable parsing of lists                                                                                                                                                                                                                                                                      |
+| LIST_INTERRUPTS_PARAGRAPH              | `true`           | controls whether lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                                |
+| LISTS_AUTO_LOOSE                       | `true`           | enable setting list to loose when a single item in the list is loose                                                                                                                                                                                                                         |
+| LISTS_BULLET_MATCH                     | `true`           | enable starting a new bullet list when list marker does not match                                                                                                                                                                                                                            |
+| LISTS_END_ON_DOUBLE_BLANK              | `false`          | enable closing all nested lists on double blank line. Old markdown spec                                                                                                                                                                                                                      |
+| LISTS_FIXED_INDENT                     | `0`              | set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix or 4 spaces, whichever is smaller                                                                                                                                                              |
+| LISTS_RELAXED_START                    | `true`           | enable lists to start when not preceded by a blank line                                                                                                                                                                                                                                      |
+| MATCH_CLOSING_FENCE_CHARACTERS         | `true`           | whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.                                                                         |
+| MATCH_NESTED_LINK_REFS_FIRST           | `true`           | custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text |
+| ORDERED_LIST_DOT_ONLY                  | `false`          | ordered list items can only use `.` as delimiter                                                                                                                                                                                                                                             |
+| ORDERED_LIST_INTERRUPTS_PARAGRAPH      | `true`           | enable an ordered list to interrupt a paragraph. if `ORDERED_LIST_START` is true then it will only interrupt a paragraph when list item number is `1.`                                                                                                                                       |
+| ORDERED_LIST_START                     | `true`           | enables lists being generated with a `start=""` attribute if their number is >1, when true and `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is true then any numbered item will interrupt a paragraph                                                                                                 |
+| ORDERED_SUBITEM_INTERRUPTS_PARENT_ITEM | `false`          | allow an ordered sub-item to interrupt the parent item's paragraph, even if `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is set to false                                                                                                                                                              |
+| PARSE_INNER_HTML_COMMENTS              | `false`          | when true will parse inner HTML comments in HTML blocks                                                                                                                                                                                                                                      |
+| PARSE_MULTI_LINE_IMAGE_URLS            | `false`          | not implemented yet, but when it is will allow parsing of multi line urls: ![](something? <br />......<br />) as part of a single paragraph.                                                                                                                                                 |
+| REFERENCE_PARAGRAPH_PRE_PROCESSOR      | `true`           | enable parsing of reference definitions                                                                                                                                                                                                                                                      |
+| REFERENCES                             | new repository   | repository for document's reference definitions                                                                                                                                                                                                                                              |
+| REFERENCES_KEEP                        | `KeepType.FIRST` | which duplicates to keep.                                                                                                                                                                                                                                                                    |
+| THEMATIC_BREAK_PARSER                  | `true`           | enable parsing of thematic breaks                                                                                                                                                                                                                                                            |
+| THEMATIC_BREAK_RELAXED_START           | `true`           | enable parsing of thematic breaks which are not preceded by a blank line                                                                                                                                                                                                                     |
+| UNDERSCORE_DELIMITER_PROCESSOR         | `true`           | whether to process underscore delimiters                                                                                                                                                                                                                                                     |
 
 ### Renderer
 
@@ -141,22 +151,24 @@ Defined in `HtmlRenderer` class:
 
 | Static Field                  | Default Value                   | Description                                                                                                |
 |-------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------|
-| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                                                                    |
+| DO_NOT_RENDER_LINKS           | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
 | ESCAPE_HTML                   | `false`                         | escape all html found in the document                                                                      |
 | ESCAPE_HTML_BLOCKS            | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                   |
 | ESCAPE_HTML_COMMENT_BLOCKS    | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                          |
 | ESCAPE_INLINE_HTML            | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                   |
 | ESCAPE_INLINE_HTML_COMMENTS   | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                   |
-| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                                                                        |
+| GENERATE_HEADER_ID            | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
 | INDENT_SIZE                   | `0`                             | how many spaces to use for each indent level of nested tags                                                |
+| LANGUAGE_CLASS_PREFIX         | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty      |
+| PERCENT_ENCODE_URLS           | `false`                         | percent encode urls                                                                                        |
+| RENDER_HEADER_ID              | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
+| SOFT_BREAK                    | `"\n"`                          | string to use for rendering soft breaks                                                                    |
 | SUPPRESS_HTML                 | `false`                         | suppress html output for all html                                                                          |
 | SUPPRESS_HTML_BLOCKS          | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
 | SUPPRESS_HTML_COMMENT_BLOCKS  | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
 | SUPPRESS_INLINE_HTML          | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
+| SUPPRESS_INLINE_HTML          | `false`                         |                                                                                                            |
 | SUPPRESS_INLINE_HTML_COMMENTS | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
-| RENDER_HEADER_ID              | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
-| GENERATE_HEADER_ID            | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
-| DO_NOT_RENDER_LINKS           | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
@@ -182,7 +194,7 @@ Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 ### Abbreviation
 
 Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
-optionally into `<a></a>` with titles for the abbreviation expansion.  
+optionally into `<a></a>` with titles for the abbreviation expansion.
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
@@ -198,7 +210,7 @@ Defined in `AbbreviationExtension` class:
 
 ### AnchorLink
 
-Automatically adds anchor links to heading, using GitHub id generation algorithm  
+Automatically adds anchor links to heading, using GitHub id generation algorithm
 
 Use class `AnchorLinkExtension` from artifact `flexmark-ext-anchorlink`.
 
@@ -217,7 +229,7 @@ Defined in `AnchorLinkExtension` class:
 
 ### Emoji
 
-Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]  
+Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
@@ -232,7 +244,7 @@ Defined in `EmojiExtension` class:
 ### Footnotes
 
 Allows to create footnote references in the document with footnotes at the bottom of the
-document with links from footnote references to footnotes and reverse.   
+document with links from footnote references to footnotes and reverse.
 
 Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
 
@@ -369,17 +381,17 @@ The following options are available:
 
 Defined in `TocExtension` class:
 
-| Static Field | Default Value | Description                                                                                                                               |
-|--------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| Static Field | Default Value | Description                                                                                                                                |
+|--------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
 | LEVELS       | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
-| IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                         |
-| IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                        |
+| IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                          |
+| IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                         |
 
 Defined in `SimTocExtension` class:
 
 | Static Field        | Default Value | Description                                                                                                                                              |
 |---------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| * LEVELS            | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels                |
+| * LEVELS            | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
 | * IS_TEXT_ONLY      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
 | * IS_NUMBERED       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
 | IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
@@ -405,8 +417,8 @@ Defined in `WikiLinkExtension` class:
 | Static Field        | Default Value | Description                                                                                                                                   |
 |---------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
-| LINK_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                                    |
-| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated link URL                                                                                                    |
+| LINK_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                    |
+| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated link URL                                                                                                     |
 
 ### YAML front matter
 
@@ -414,24 +426,25 @@ Adds support for metadata through a YAML front matter block. This extension only
 subset of YAML syntax. Here's an example of what's supported:
 
 ```markdown
-    ---
-    
-    key: value list: - value 1 - value 2 literal: | this is literal value.
-    
-    literal values 2
-    ---
-    
-    document starts here 
+---
+
+key: value list: - value 1 - value 2 literal: | this is literal value.
+
+literal values 2
+---
+
+document starts here 
 ```
 
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
 
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
-[CommonMark]: http://commonmark.org/
-[Markdown]: https://daringfireball.net/projects/markdown/
-[commonmark.js]: https://github.com/jgm/commonmark.js
-[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
-[Semantic Versioning]: http://semver.org/
 [autolink-java]: https://github.com/robinst/autolink-java
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
+[CommonMark]: http://commonmark.org/
+[Markdown]: https://daringfireball.net/projects/markdown/
+[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+[Semantic Versioning]: http://semver.org/
+[commonmark.js]: https://github.com/jgm/commonmark.js
+
