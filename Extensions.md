@@ -1,4 +1,5 @@
 [TOC]: # 
+
 ### Table of Contents
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
@@ -427,7 +428,7 @@ Defined in `WikiLinkExtension` class:
 |---------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax |
 | LINK_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                    |
-| LINK_FILE_EXTENSION | `".md"`       | Extension to append to generated link URL                                                                                                     |
+| LINK_FILE_EXTENSION | `""`          | Extension to append to generated link URL                                                                                                     |
 
 ### YAML front matter
 
