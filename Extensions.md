@@ -249,6 +249,8 @@ Defined in `EmojiExtension` class:
 
 | Static Field    | Default Value | Description                                                                            |
 |-----------------|---------------|----------------------------------------------------------------------------------------|
+| ATTR_ALIGN      | `"absmiddle"` | default attributes to use for rendering                                                |
+| ATTR_IMAGE_SIZE | `"20"`        | default attributes to use for rendering                                                |
 | ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
 
 ### Footnotes
