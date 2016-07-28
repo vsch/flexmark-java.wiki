@@ -128,7 +128,8 @@ Defined in `Parser` class:
 | LISTS_END_ON_DOUBLE_BLANK                                   | `false`          | enable closing all nested lists on double blank line. Old markdown spec                                                                                                                                                                                                                      |
 | LISTS_FIXED_INDENT                                          | `0`              | set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix or 4 spaces, whichever is smaller                                                                                                                                                              |
 | LISTS_ITEM_TYPE_MATCH                                       | `true`           | enable starting a new list if list item types are different or treating the mismatch as a sub-item, ie. one is a bullet item the other ordered item, when false a bullet list will contain ordered items, and vice versa unless `LISTS_ITEM_MISMATCH_TO_SUBITEM` is true                     |
-| LISTS_ITEM_MISMATCH_TO_SUBITEM                              | `false`          | enable treating a mismatched item as a su-bitem instead of starting a new list |
+| LISTS_ITEM_MISMATCH_TO_SUBITEM                              | `false`          | enable treating a mismatched item as a su-bitem instead of starting a new list                                                                                                                                                                                                               |
+| LISTS_LOOSE_ON_PREV_LOOSE_ITEM                              | `false`          | enable setting the next list item as loose when making an item loose. This makes list items mimic GFM quirky list item parsing.                                                                                                                                                              |
 | LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH                     | `true`           | controls whether ordered lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                        |
 | LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH                | `true`           | controls whether ordered list items are allowed to interrupt other item's text paragraphs. ie. second items and sublist items do not need to have a preceding blank line                                                                                                                     |
 | LISTS_ORDERED_LIST_MANUAL_START                             | `true`           | enable lists to start with first item's number taken from the markdown item marker, else always 1                                                                                                                                                                                            |
@@ -168,6 +169,7 @@ Defined in `HtmlRenderer` class:
 | ESCAPE_INLINE_HTML                | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                   |
 | ESCAPE_INLINE_HTML_COMMENTS       | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                   |
 | GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
+| HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                    |
 | INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                |
 | FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty      |
 | PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                        |
@@ -285,7 +287,7 @@ Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
 ### Gfm-TaskList
 
-Enables bullet list items based task lists using: `[ ]`, `[x]` or `[X]`
+Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
 
 Use class `TaskListExtension` in artifact `flexmark-ext-gfm-tasklist`.
 
@@ -293,13 +295,14 @@ The following options are available:
 
 Defined in `TaskListExtension` class:
 
-| Static Field         | Default Value                                                                                                                                                                                             | Description                                                                         |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>` | string to use for the item done marker html.                                        |
-| ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled">`<br>`</input>`                                          | string to use for the item not done marker html.                                    |
-| ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                                        | tight list item class attribute                                                     |
-| LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                                     | loose list item class attribute, if not set then will use value of tight item class |
-| PARAGRAPH_CLASS      | `""`                                                                                                                                                                                                      | p tag class attribute, only applies to loose list items                             |
+| Static Field               | Default Value                                                                                                                                                                                 | Description                                                                         |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| CONVERT_ORDERED_LIST_ITEMS | `true`                                                                                                                                                                                        | enable conversion of ordered list items to task list items.                         |
+| ITEM_DONE_MARKER           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
+| ITEM_NOT_DONE_MARKER       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
+| ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
+| LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
+| PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
 
 ### Spec Example
 
