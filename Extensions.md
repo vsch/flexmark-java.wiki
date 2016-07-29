@@ -175,6 +175,8 @@ Defined in `HtmlRenderer` class:
 | PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                        |
 | RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
 | SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                    |
+| SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset` |
+| SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set    |
 | SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                          |
 | SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
 | SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
