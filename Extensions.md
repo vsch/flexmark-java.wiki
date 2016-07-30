@@ -339,14 +339,14 @@ The following options are available:
 
 Defined in `TablesExtension` class:
 
-| Static Field             | Default Value         | Description                                                                                                 |
-|--------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------|
-| MIN_HEADER_ROWS          | `0`                   | minimum number of header rows                                                                               |
-| MAX_HEADER_ROWS          | `Integer.MAX_INTEGER` | maximum number of header rows                                                                               |
-| HEADER_SEPARATOR_COLUMNS | `false`               | when true only tables whose header lines contain no more columns than the separator line will be recognized |
-| APPEND_MISSING_COLUMNS   | `false`               | whether table body columns should be at least the number or header columns                                  |
-| DISCARD_EXTRA_COLUMNS    | `false`               | whether to discard body columns that are beyond what is defined in the header                               |
-| COLUMN_SPANS             | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                 |
+| Static Field                  | Default Value         | Description                                                                                                          |
+|-------------------------------|-----------------------|----------------------------------------------------------------------------------------------------------------------|
+| MIN_HEADER_ROWS               | `0`                   | minimum number of header rows                                                                                        |
+| MAX_HEADER_ROWS               | `Integer.MAX_INTEGER` | maximum number of header rows                                                                                        |
+| HEADER_SEPARATOR_COLUMN_MATCH | `false`               | when true only tables whose header lines contain the same number of columns as the separator line will be recognized |
+| APPEND_MISSING_COLUMNS        | `false`               | whether table body columns should be at least the number or header columns                                           |
+| DISCARD_EXTRA_COLUMNS         | `false`               | whether to discard body columns that are beyond what is defined in the header                                        |
+| COLUMN_SPANS                  | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                          |
 
 ### Table of Contents
 
