@@ -418,7 +418,7 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-**\*** :warning: These keys are references to the same in the TocExtension. The two sets refer
+\* :warning: These keys are references to the same in the TocExtension. The two sets refer
 to the same data points in the data set.
 
 ### WikiLinks
