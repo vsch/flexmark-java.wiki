@@ -63,7 +63,9 @@ To configure the parser or renderer, pass a data holder to the `builder()` metho
 desired options configured, including extensions.
 
 ```java
-import javax.swing.text.html.parser.Parser;public class SomeClass {
+import javax.swing.text.html.parser.Parser;
+
+public class SomeClass {
     static final MutableDataHolder OPTIONS = new MutableDataSet()
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
