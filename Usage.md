@@ -2,7 +2,7 @@
 
 ```java
 import com.vladsch.flexmark.html.HtmlRenderer;
-import com.vladsch.flexmark.node.*;
+import com.vladsch.flexmark.ast.*;
 import com.vladsch.flexmark.parser.Parser;
 
 Parser parser = Parser.builder().build();

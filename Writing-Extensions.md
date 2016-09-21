@@ -1,4 +1,5 @@
 [TOC]: # 
+
 ### Table of Contents
 - [Parsing Process](#parsing-process)
 - [Source Tracking](#source-tracking)
@@ -328,13 +329,13 @@ Option data keys for the `HtmlRenderer`:
     - `BODY_SCRIPTS`
 
     `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node
-    node)` method. It is called for every node in the document.
+    ast)` method. It is called for every node in the document.
 
     The other phases are only called on the `Document` root node and only for custom renderers
     that implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node
-    node, RenderingPhase phase)`.
+    ast, RenderingPhase phase)`.
 
-    The extension can call `context.render(node)` and `context.renderChildren(node)` during any
+    The extension can call `context.render(ast)` and `context.renderChildren(ast)` during any
     rendering phase. The functions will process the node as they do during the `BODY` rendering
     phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes
     referenced within the page. Similarly, Table of Contents extension can use the `BODY_TOP`

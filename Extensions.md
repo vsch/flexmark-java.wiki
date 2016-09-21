@@ -63,7 +63,9 @@ To configure the parser or renderer, pass a data holder to the `builder()` metho
 desired options configured, including extensions.
 
 ```java
-import javax.swing.text.html.parser.Parser;public class SomeClass {
+import javax.swing.text.html.parser.Parser;
+
+public class SomeClass {
     static final MutableDataHolder OPTIONS = new MutableDataSet()
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
@@ -109,6 +111,7 @@ Defined in `Parser` class:
 |-------------------------------------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | ASTERISK_DELIMITER_PROCESSOR                                | `true`           | enable asterisk delimiter inline processing.                                                                                                                                                                                                                                                 |
 | BLOCK_QUOTE_PARSER                                          | `true`           | enable parsing of block quotes                                                                                                                                                                                                                                                               |
+| BLOCK_QUOTE_IGNORE_BLANK_LINE                               | `false`          | block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker                                                                                                                                                  |
 | BLOCK_QUOTE_TO_BLANK_LINE                                   | `false`          | block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard                                                                                                                                                                      |
 | EXTENSIONS                                                  | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                                                                                                                                                             |
 | FENCED_CODE_BLOCK_PARSER                                    | `true`           | enable parsing of fenced code blocks                                                                                                                                                                                                                                                         |
@@ -347,6 +350,7 @@ Defined in `TablesExtension` class:
 | APPEND_MISSING_COLUMNS        | `false`               | whether table body columns should be at least the number or header columns                                           |
 | DISCARD_EXTRA_COLUMNS         | `false`               | whether to discard body columns that are beyond what is defined in the header                                        |
 | COLUMN_SPANS                  | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                          |
+| CLASS_NAME                    | ``                    | class name to use on tables                                                                                          |
 
 ### Table of Contents
 
@@ -416,7 +420,7 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-**\*** :warning: These keys are references to the same in the TocExtension. The two sets refer
+\* :warning: These keys are references to the same in the TocExtension. The two sets refer
 to the same data points in the data set.
 
 ### WikiLinks
