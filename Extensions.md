@@ -12,11 +12,13 @@
     - [Footnotes](#footnotes)
     - [Gfm-Strikethrough](#gfm-strikethrough)
     - [Gfm-TaskList](#gfm-tasklist)
+    - [Jira-Converter](#jira-converter)
     - [Spec Example](#spec-example)
     - [Tables](#tables)
     - [Table of Contents](#table-of-contents)
     - [WikiLinks](#wikilinks)
     - [YAML front matter](#yaml-front-matter)
+
 
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
 builder objects can be configured with a list of extensions. Because extensions are optional,
@@ -186,6 +188,7 @@ Defined in `HtmlRenderer` class:
 | SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
 | SUPPRESS_INLINE_HTML              | `false`                         |                                                                                                            |
 | SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
+| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`         |
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
@@ -309,6 +312,15 @@ Defined in `TaskListExtension` class:
 | LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
 | PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
 
+### Jira-Converter
+
+Allows rendering of the markdown AST as JIRA formatted text
+
+Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
+
+No options are defined. Extensions that do no support JIRA formatting will either not generate
+any output for their corresponding nodes.
+
 ### Spec Example
 
 Parses the flexmark extended spec examples into example nodes with particulars broken and many
@@ -420,8 +432,8 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-\* :warning: These keys are references to the same in the TocExtension. The two sets refer
-to the same data points in the data set.
+\* :warning: These keys are references to the same in the TocExtension. The two sets refer to
+the same data points in the data set.
 
 ### WikiLinks
 

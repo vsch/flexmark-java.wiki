@@ -29,7 +29,7 @@ with the following features:
 
 ### Changes from commonmark-java project
 
-- The project is not yet on Maven
+- The project is now on Maven
 - Java compatibility raised to 1.8 so that lambdas could be used
 - Android compatibility neglected for now
 - No attempt is made to keep API backward compatibility to the original project.
