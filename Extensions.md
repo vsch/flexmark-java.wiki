@@ -12,7 +12,6 @@
     - [Footnotes](#footnotes)
     - [Gfm-Strikethrough](#gfm-strikethrough)
     - [Gfm-TaskList](#gfm-tasklist)
-    - [Jira-Converter](#jira-converter)
     - [Spec Example](#spec-example)
     - [Tables](#tables)
     - [Table of Contents](#table-of-contents)
@@ -188,7 +187,6 @@ Defined in `HtmlRenderer` class:
 | SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
 | SUPPRESS_INLINE_HTML              | `false`                         |                                                                                                            |
 | SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
-| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`         |
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
@@ -311,17 +309,6 @@ Defined in `TaskListExtension` class:
 | ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
 | LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
 | PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
-
-### Jira-Converter
-
-Allows rendering of the markdown AST as JIRA formatted text
-
-Use class `JiraConverterExtension` in artifact `flexmark-jira-converter` as the first extension
-in the HtmlRenderer extension list or set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder
-options.
-
-No options are defined. Extensions that do no support JIRA formatting will not generate any
-output for their corresponding nodes.
 
 ### Spec Example
 
