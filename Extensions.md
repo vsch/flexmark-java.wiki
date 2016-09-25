@@ -316,9 +316,12 @@ Defined in `TaskListExtension` class:
 
 Allows rendering of the markdown AST as JIRA formatted text
 
-Use class `JiraConverterExtension` in artifact `flexmark-jira-converter` as the first extension
-in the HtmlRenderer extension list or set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder
-options.
+Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
+ 
+:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
+set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these
+will cause all renderers that precede this extension to generate `HTML` output instead of
+`JIRA`. 
 
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
