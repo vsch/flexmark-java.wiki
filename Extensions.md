@@ -5,9 +5,10 @@
 - [Parser](#parser)
 - [Renderer](#renderer)
 - [Available Extensions](#available-extensions)
-    - [Autolink](#autolink)
     - [Abbreviation](#abbreviation)
     - [AnchorLink](#anchorlink)
+    - [Aside](#aside)
+    - [Autolink](#autolink)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
     - [Gfm-Strikethrough](#gfm-strikethrough)
@@ -203,14 +204,6 @@ The following extensions are developed with this library, each in their own arti
 
 Extension options are defined in their extension class.
 
-### Autolink
-
-Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
-
-:warning: current implementation has significant performance impact on large files.
-
-Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
-
 ### Abbreviation
 
 Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
@@ -246,6 +239,30 @@ Defined in `AnchorLinkExtension` class:
 | ANCHORLINKS_TEXT_PREFIX  | `""`          | raw html prefix. Added before heading text, wrapped or unwrapped |
 | ANCHORLINKS_TEXT_SUFFIX  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
 | ANCHORLINKS_ANCHOR_CLASS | `""`          | class for the `a` tag                                            |
+
+### Aside
+
+Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible
+with the table extension, aside block lines cannot have `|` as the last character of the line,
+and if using this extension the tables must have the lines terminate with a `|` otherwise they
+will be treated as aside blocks.
+
+Use class `AsideExtension` from artifact `flexmark-ext-aside`.
+
+Defined in `AsideExtension` class:
+
+| Static Field         | Default Value | Description                                                                                                                                |
+|----------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| IGNORE_BLANK_LINE    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
+| EXTEND_TO_BLANK_LINE | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
+
+### Autolink
+
+Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
+
+:warning: current implementation has significant performance impact on large files.
+
+Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
 ### Emoji
 
@@ -317,11 +334,11 @@ Defined in `TaskListExtension` class:
 Allows rendering of the markdown AST as JIRA formatted text
 
 Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
- 
+
 :warning: You have to set this extension as the first one in the HtmlRenderer extension list or
 set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these
 will cause all renderers that precede this extension to generate `HTML` output instead of
-`JIRA`. 
+`JIRA`.
 
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
