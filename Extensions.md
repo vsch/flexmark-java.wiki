@@ -183,6 +183,8 @@ Defined in `HtmlRenderer` class:
 | SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                    |
 | SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset` |
 | SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set    |
+| SOURCE_WRAP_HTML                  | `false`                         | if generating source position attribute, then wrap HTML with source position                               |
+| SOURCE_WRAP_HTML_BLOCKS           | value of SOURCE_WRAP_HTML       | if generating source position attribute, then wrap HTML blocks in `div` with source position               |
 | SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                          |
 | SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
 | SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
