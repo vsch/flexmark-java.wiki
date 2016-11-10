@@ -167,32 +167,32 @@ hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in option
 
 Defined in `HtmlRenderer` class:
 
-| Static Field                      | Default Value                   | Description                                                                                                |
-|-----------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------|
-| DO_NOT_RENDER_LINKS               | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
-| ESCAPE_HTML                       | `false`                         | escape all html found in the document                                                                      |
-| ESCAPE_HTML_BLOCKS                | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                   |
-| ESCAPE_HTML_COMMENT_BLOCKS        | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                          |
-| ESCAPE_INLINE_HTML                | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                   |
-| ESCAPE_INLINE_HTML_COMMENTS       | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                   |
-| GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
-| HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                    |
-| INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                |
-| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty      |
-| PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                        |
-| RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
-| SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                    |
-| SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset` |
-| SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set    |
-| SOURCE_WRAP_HTML                  | `false`                         | if generating source position attribute, then wrap HTML with source position                               |
-| SOURCE_WRAP_HTML_BLOCKS           | value of SOURCE_WRAP_HTML       | if generating source position attribute, then wrap HTML blocks in `div` with source position               |
-| SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                          |
-| SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
-| SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
-| SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
-| SUPPRESS_INLINE_HTML              | `false`                         |                                                                                                            |
-| SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
-| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`         |
+| Static Field                      | Default Value                   | Description                                                                                                                                            |
+|-----------------------------------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DO_NOT_RENDER_LINKS               | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled.                                             |
+| ESCAPE_HTML                       | `false`                         | escape all html found in the document                                                                                                                  |
+| ESCAPE_HTML_BLOCKS                | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                                                               |
+| ESCAPE_HTML_COMMENT_BLOCKS        | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                                                                      |
+| ESCAPE_INLINE_HTML                | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                                                               |
+| ESCAPE_INLINE_HTML_COMMENTS       | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                                                               |
+| GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link. |
+| HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                                                                |
+| INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                                                            |
+| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty                                                  |
+| PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                                                                    |
+| RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                                                                        |
+| SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                                                                |
+| SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset`                                             |
+| SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set                                                |
+| SOURCE_WRAP_HTML                  | `false`                         | if generating source position attribute, then wrap HTML with source position                                                                           |
+| SOURCE_WRAP_HTML_BLOCKS           | value of SOURCE_WRAP_HTML       | if generating source position attribute, then wrap HTML blocks in `div` with source position                                                           |
+| SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                                                                      |
+| SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                                                                   |
+| SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                                                                           |
+| SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                                                                   |
+| SUPPRESS_INLINE_HTML              | `false`                         |                                                                                                                                                        |
+| SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                                          |
+| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`                                                     |
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
