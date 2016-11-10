@@ -1,4 +1,4 @@
-[TOC]: # 
+[TOC]: #
 
 ### Table of Contents
 - [Configuring Options](#configuring-options)
@@ -75,7 +75,7 @@ public class SomeClass {
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
             .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()))
             ;
-    
+
     static final Parser PARSER = Parser.builder(OPTIONS).build();
     static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
 }
@@ -227,6 +227,10 @@ Defined in `AbbreviationExtension` class:
 ### AnchorLink
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
+
+:warning: This extension will only render an anchor link for headers that have an id attribute
+associated with them. You need to have the `HtmlRenderer.GENERATE_HEADER_ID` option to set to
+`true` so that header ids are generated.
 
 Use class `AnchorLinkExtension` from artifact `flexmark-ext-anchorlink`.
 
@@ -492,7 +496,7 @@ key: value list: - value 1 - value 2 literal: | this is literal value.
 literal values 2
 ---
 
-document starts here 
+document starts here
 ```
 
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
