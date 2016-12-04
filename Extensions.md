@@ -110,52 +110,189 @@ properties directly on it or pass it a DataHolder with predefined options.
 
 Defined in `Parser` class:
 
-| Static Field                                                | Default Value    | Description                                                                                                                                                                                                                                                                                  |
-|-------------------------------------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ASTERISK_DELIMITER_PROCESSOR                                | `true`           | enable asterisk delimiter inline processing.                                                                                                                                                                                                                                                 |
-| BLOCK_QUOTE_IGNORE_BLANK_LINE                               | `false`          | block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker                                                                                                                                                  |
-| BLOCK_QUOTE_PARSER                                          | `true`           | enable parsing of block quotes                                                                                                                                                                                                                                                               |
-| BLOCK_QUOTE_TO_BLANK_LINE                                   | `false`          | block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard                                                                                                                                                                      |
-| EXTENSIONS                                                  | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                                                                                                                                                             |
-| FENCED_CODE_BLOCK_PARSER                                    | `true`           | enable parsing of fenced code blocks                                                                                                                                                                                                                                                         |
-| HARD_LINE_BREAK_LIMIT                                       | `false`          | only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used.                                                                                                                                                                   |
-| HEADING_NO_ATX_SPACE                                        | `false`          | allow headers without a space between `#` and the header text if true                                                                                                                                                                                                                        |
-| HEADING_NO_LEAD_SPACE                                       | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.                                                                                                                                       |
-| HEADING_PARSER                                              | `true`           | enable parsing of headings                                                                                                                                                                                                                                                                   |
-| HEADING_SETEXT_MARKER_LENGTH                                | `1`              | sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.                                                                                                                                                                            |
-| HTML_BLOCK_PARSER                                           | `true`           | enable parsing of html blocks                                                                                                                                                                                                                                                                |
-| INDENTED_CODE_BLOCK_PARSER                                  | `true`           | enable parsing of indented code block                                                                                                                                                                                                                                                        |
-| INDENTED_CODE_NO_TRAILING_BLANK_LINES                       | `true`           | enable removing trailing blank lines from indented code blocks                                                                                                                                                                                                                               |
-| INTELLIJ_DUMMY_IDENTIFIER                                   | `false`          | add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker                                                                                                                                                              |
-| LIST_BLOCK_PARSER                                           | `true`           | enable parsing of lists                                                                                                                                                                                                                                                                      |
-| LISTS_AUTO_LOOSE                                            | `true`           | enable setting list to loose when a single item in the list is loose                                                                                                                                                                                                                         |
-| LISTS_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH                 | `true`           | controls whether bullet list items are allowed to interrupt other item's text paragraphs. ie. second items and sublist items do not need to have a preceding blank line                                                                                                                      |
-| LISTS_BULLET_ITEM_INTERRUPTS_PARAGRAPH                      | `true`           | controls whether bullet lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                         |
-| LISTS_BULLET_MATCH                                          | `true`           | enable starting a new bullet list when list marker does not match                                                                                                                                                                                                                            |
-| LISTS_END_ON_DOUBLE_BLANK                                   | `false`          | enable closing all nested lists on double blank line. Old markdown spec                                                                                                                                                                                                                      |
-| LISTS_FIXED_INDENT                                          | `0`              | set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix or 4 spaces, whichever is smaller                                                                                                                                                              |
-| LISTS_ITEM_MISMATCH_TO_SUBITEM                              | `false`          | enable treating a mismatched item as a su-bitem instead of starting a new list                                                                                                                                                                                                               |
-| LISTS_ITEM_TYPE_MATCH                                       | `true`           | enable starting a new list if list item types are different or treating the mismatch as a sub-item, ie. one is a bullet item the other ordered item, when false a bullet list will contain ordered items, and vice versa unless `LISTS_ITEM_MISMATCH_TO_SUBITEM` is true                     |
-| LISTS_LOOSE_ON_PREV_LOOSE_ITEM                              | `false`          | enable setting the next list item as loose when making an item loose. This makes list items mimic GFM quirky list item parsing.                                                                                                                                                              |
-| LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH                | `true`           | controls whether ordered list items are allowed to interrupt other item's text paragraphs. ie. second items and sublist items do not need to have a preceding blank line                                                                                                                     |
-| LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH                     | `true`           | controls whether ordered lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                        |
-| LISTS_ORDERED_LIST_DOT_ONLY                                 | `false`          | ordered list items can only use `.` as delimiter                                                                                                                                                                                                                                             |
-| LISTS_ORDERED_LIST_INTERRUPTS_PARAGRAPH                     | `true`           | enable an ordered list to interrupt a paragraph. if `ORDERED_LIST_START` is true then it will only interrupt a paragraph when list item number is `1.`                                                                                                                                       |
-| LISTS_ORDERED_LIST_MANUAL_START                             | `true`           | enable lists to start with first item's number taken from the markdown item marker, else always 1                                                                                                                                                                                            |
-| LISTS_ORDERED_LIST_START                                    | `true`           | enables lists being generated with a `start=""` attribute if their number is >1, when true and `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is true then any numbered item will interrupt a paragraph                                                                                                 |
-| LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH             | `false`          | control whether items numbered >1. can break paragraphs.                                                                                                                                                                                                                                     |
-| LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARENT_ITEM_PARAGRAPH | `false`          | control whether sub items numbered >1. can break parent item's item text paragraphs.                                                                                                                                                                                                         |
-| LISTS_ORDERED_SUBITEM_INTERRUPTS_PARENT_ITEM                | `false`          | allow an ordered sub-item to interrupt the parent item's paragraph, even if `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is set to false                                                                                                                                                              |
-| MATCH_CLOSING_FENCE_CHARACTERS                              | `true`           | whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.                                                                         |
-| MATCH_NESTED_LINK_REFS_FIRST                                | `true`           | custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text |
-| PARSE_INNER_HTML_COMMENTS                                   | `false`          | when true will parse inner HTML comments in HTML blocks                                                                                                                                                                                                                                      |
-| PARSE_MULTI_LINE_IMAGE_URLS                                 | `false`          | not implemented yet, but when it is will allow parsing of multi line urls: ![](something? <br />......<br />) as part of a single paragraph.                                                                                                                                                 |
-| REFERENCE_PARAGRAPH_PRE_PROCESSOR                           | `true`           | enable parsing of reference definitions                                                                                                                                                                                                                                                      |
-| REFERENCES                                                  | new repository   | repository for document's reference definitions                                                                                                                                                                                                                                              |
-| REFERENCES_KEEP                                             | `KeepType.FIRST` | which duplicates to keep.                                                                                                                                                                                                                                                                    |
-| THEMATIC_BREAK_PARSER                                       | `true`           | enable parsing of thematic breaks                                                                                                                                                                                                                                                            |
-| THEMATIC_BREAK_RELAXED_START                                | `true`           | enable parsing of thematic breaks which are not preceded by a blank line                                                                                                                                                                                                                     |
-| UNDERSCORE_DELIMITER_PROCESSOR                              | `true`           | whether to process underscore delimiters                                                                                                                                                                                                                                                     |
+- `ASTERISK_DELIMITER_PROCESSOR` : default `true`  
+  enable asterisk delimiter inline processing.
+
+- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`  
+  block quotes will include blank lines between block quotes and treat them as if the blank
+  lines are also preceded by the block quote marker
+
+- `BLOCK_QUOTE_PARSER` : default `true`  
+  enable parsing of block quotes
+
+- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`  
+  block quotes extend to blank line when true. Enables more customary block quote parsing than
+  commonmark strict standard
+
+- `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option
+  instead of passing extensions to parser builder and renderer builder.
+
+- `FENCED_CODE_BLOCK_PARSER` : default `true`  
+  enable parsing of fenced code blocks
+
+- `HARD_LINE_BREAK_LIMIT` : default `false`  
+  only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true.
+  Otherwise all spaces are used.
+
+- `HEADING_NO_ATX_SPACE` : default `false`  
+  allow headers without a space between `#` and the header text if true
+
+- `HEADING_NO_LEAD_SPACE` : default `false`  
+  do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for
+  setext, if true (pegdown and GFM), if false commonmark rules.
+
+- `HEADING_PARSER` : default `true`  
+  enable parsing of headings
+
+- `HEADING_SETEXT_MARKER_LENGTH` : default `1`  
+  sets the minimum number of `-` or `=` needed under a setext heading text before it being
+  recognized as a heading.
+
+- `HTML_BLOCK_PARSER` : default `true`  
+  enable parsing of html blocks
+
+- `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true`  
+  enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML
+  blocks need a blank line before.
+
+- `INDENTED_CODE_BLOCK_PARSER` : default `true`  
+  enable parsing of indented code block
+
+- `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true`  
+  enable removing trailing blank lines from indented code blocks
+
+- `INTELLIJ_DUMMY_IDENTIFIER` : default `false`  
+  add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for
+  IntelliJ completion location marker
+
+- `LIST_BLOCK_PARSER` : default `true`  
+  enable parsing of lists
+
+- `LISTS_AUTO_LOOSE` : default `true`  
+  enable setting list to loose when a single item in the list is loose
+
+- `LISTS_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `true`  
+  controls whether bullet list items are allowed to interrupt other item's text paragraphs. ie.
+  second items and sublist items do not need to have a preceding blank line
+
+- `LISTS_BULLET_ITEM_INTERRUPTS_PARAGRAPH` : default `true`  
+  controls whether bullet lists are allowed to interrupt paragraphs. ie. lists do not need to
+  start with a blank line.
+
+- `LISTS_BULLET_MATCH` : default `true`  
+  enable starting a new bullet list when list marker does not match
+
+- `LISTS_CONTENT_INDENT` : default `false`  
+  enables handling of list items based on whether their indent > marker indent for the list and
+  < content indent of the previous list item
+
+- `LISTS_CONTENT_INDENT_OFFSET` : default `0`  
+  offset added to previous list's content indent level before doing the above comparison, trial
+  and error baby!
+
+- `LISTS_CONTENT_INDENT_OVERRIDES_CODE_OFFSET` : default `false`  
+  when enabled list item's content indent overrides code indent level usually content indent+4
+
+- `LISTS_CONTENT_INDENT_OVER_MARKER_TO_FIRST_ITEM` : default `false`  
+  when set will put list items over the marker indent but before the previous list item's
+  &nbsp;<!-- TEST: what happens if marker to sub-item is not set and marker to first item is not set -->
+  content indent as a sibling of the list item. 
+
+- `LISTS_CONTENT_INDENT_OVER_MARKER_TO_SUB_ITEM` : default `false`  
+  enable treating a items with indent less than previous item's indent as a sub-item of previous
+  item instead of a sibling. If it sounds f'up that's because it is but that is how some
+  processors handle it--item with less indent becomes a sub item of the previous item.
+
+- `LISTS_EMPTY_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `false`  
+  controls whether empty bullet list items are allowed to interrupt other item's text
+  paragraphs. ie. second items and sublist items do not need to have a preceding blank line
+
+- `LISTS_END_ON_DOUBLE_BLANK` : default `false`  
+  enable closing all nested lists on double blank line. Old markdown spec
+
+- `LISTS_FIXED_INDENT` : default `0`  
+  set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix
+  or 4 spaces, whichever is smaller
+
+- `LISTS_ITEM_MISMATCH_TO_SUB_ITEM` : default `false`  
+  enable treating mismatched item (ie. ordered in bullet and vice-versa) as sub-item instead of
+  either ignoring type change or starting a new list
+
+- `LISTS_ITEM_TYPE_MATCH` : default `true`  
+  enable starting a new list if list item types are different or treating the mismatch as a
+  sub-item, ie. one is a bullet item the other ordered item, when false a bullet list will
+  contain ordered item nodes, and vice versa. If `LISTS_ITEM_MISMATCH_TO_SUBITEM` is true then
+  the mismatches will become sub-items of the previous item
+
+- `LISTS_LOOSE_ON_PREV_LOOSE_ITEM` : default `false`  
+  enable setting the next list item as loose when making an item loose. This makes list items
+  mimic GFM quirky list item parsing.
+
+- `LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `true`  
+  controls whether ordered list items are allowed to interrupt other item's text paragraphs.
+
+- `LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH` : default `true`  
+  controls whether ordered lists are allowed to interrupt paragraphs. ie. lists do not need to
+  start with a blank line.
+
+- `LISTS_ORDERED_LIST_DOT_ONLY` : default `false`  
+  ordered list items can only use `.` as delimiter
+
+- `LISTS_ORDERED_LIST_INTERRUPTS_PARAGRAPH` : default `true`  
+  enable an ordered list to interrupt a paragraph. if `ORDERED_LIST_START` is true then it will
+  only interrupt a paragraph when list item number is `1.`
+
+- `LISTS_ORDERED_LIST_MANUAL_START` : default `true`  
+  enable lists to start with first item's number taken from the markdown item marker, else
+  always 1
+
+- `LISTS_ORDERED_LIST_START` : default `true`  
+  enables lists being generated with a `start=""` attribute if their number is >1, when true and
+  `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is true then any numbered item will interrupt a paragraph
+
+- `LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH` : default `false`  
+  control whether items numbered >1. can break paragraphs.
+
+- `LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARENT_ITEM_PARAGRAPH` : default `false`  
+  control whether sub items numbered >1. can break parent item's item text paragraphs.
+
+- `MATCH_CLOSING_FENCE_CHARACTERS` : default `true`  
+  whether the closing fence character has to match opening character, when false then back ticks
+  can open and tildes close and vice versa. The number of characters in the opener and close
+  still have to be the same.
+
+- `MATCH_NESTED_LINK_REFS_FIRST` : default `true`  
+  custom link ref processors that take tested `[]` have priority over ones that do not. ie.
+  `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this
+  option is true. IF false then the same would be a ref link `test` with a footnote `^f`
+  refernce for text
+
+- `PARSE_INNER_HTML_COMMENTS` : default `false`  
+  when true will parse inner HTML comments in HTML blocks
+
+- `PARSE_MULTI_LINE_IMAGE_URLS` : default `false`  
+  not implemented yet, but when it is will allow parsing of multi line urls:
+  ![](something?
+  ......  
+  )
+  as part of a single paragraph.
+
+- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true`  
+  enable parsing of reference definitions
+
+- `REFERENCES` : default new repository repository for document's reference definitions
+
+- `REFERENCES_KEEP` : default `KeepType.FIRST`  
+  which duplicates to keep.
+
+- `THEMATIC_BREAK_PARSER` : default `true`  
+  enable parsing of thematic breaks
+
+- `THEMATIC_BREAK_RELAXED_START` : default `true`  
+  enable parsing of thematic breaks which are not preceded by a blank line
+
+- `UNDERSCORE_DELIMITER_PROCESSOR` : default `true`  
+  whether to process underscore delimiters
 
 ### Renderer
 
