@@ -21,9 +21,7 @@
     - [YAML front matter](#yaml-front-matter)
 
 
-Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
-builder objects can be configured with a list of extensions. Because extensions are optional,
-they live in separate artifacts, so additional dependencies need to be added as well.
+Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the builder objects can be configured with a list of extensions. Because extensions are optional, they live in separate artifacts, so additional dependencies need to be added as well.
 
 <!--
 Let's look at how to enable tables from GitHub Flavored Markdown. First, add an additional
@@ -54,16 +52,11 @@ To configure another extension in the above example, just add it to the list.
 
 ### Configuring Options
 
-A generic options API was added to allow easy configuration of the parser, renderer and
-extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
-defines the type of its value and a default value.
+A generic options API was added to allow easy configuration of the parser, renderer and extensions. It consists of `DataKey<T>` instances defined by various components. Each data key defines the type of its value and a default value.
 
-The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
-being a read only container. Since the data key provides a unique identifier for the data there
-is no collision for options.
+The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former being a read only container. Since the data key provides a unique identifier for the data there is no collision for options.
 
-To configure the parser or renderer, pass a data holder to the `builder()` method with the
-desired options configured, including extensions.
+To configure the parser or renderer, pass a data holder to the `builder()` method with the desired options configured, including extensions.
 
 ```java
 import javax.swing.text.html.parser.Parser;
@@ -81,226 +74,110 @@ public class SomeClass {
 }
 ```
 
-In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when
-duplicate references are defined in the source. In this case it is configured to keep the last
-value, whereas the default behavior is to keep the first value.
+In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when duplicate references are defined in the source. In this case it is configured to keep the last value, whereas the default behavior is to keep the first value.
 
-The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for
-rendering. Similarly, extension options can be added at the same time. Any options not set will
-default to their respective defaults as defined by their data keys.
+The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for rendering. Similarly, extension options can be added at the same time. Any options not set will default to their respective defaults as defined by their data keys.
 
-All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as
-is the case for references, abbreviations and footnotes. This provides a consistent mechanism
-for overriding the default behavior of these references for duplicates from keep first to keep
-last.
+All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as is the case for references, abbreviations and footnotes. This provides a consistent mechanism for overriding the default behavior of these references for duplicates from keep first to keep last.
 
-By convention, data keys are defined in the extension class and in the case of the core in the
-`Parser` or `HtmlRenderer`.
+By convention, data keys are defined in the extension class and in the case of the core in the `Parser` or `HtmlRenderer`.
 
-Data keys are described in their respective extension classes and in `Parser` and
-`HtmlRenderer`.
+Data keys are described in their respective extension classes and in `Parser` and `HtmlRenderer`.
 
 ### Parser
 
-Unified options handling added which are also used to selectively disable loading of core
-parsers and processors.
+Unified options handling added which are also used to selectively disable loading of core parsers and processors.
 
-`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
-properties directly on it or pass it a DataHolder with predefined options.
+`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize properties directly on it or pass it a DataHolder with predefined options.
 
 Defined in `Parser` class:
 
-- `ASTERISK_DELIMITER_PROCESSOR` : default `true`  
-  enable asterisk delimiter inline processing.
-
-- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`  
-  block quotes will include blank lines between block quotes and treat them as if the blank
-  lines are also preceded by the block quote marker
-
-- `BLOCK_QUOTE_PARSER` : default `true`  
-  enable parsing of block quotes
-
-- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`  
-  block quotes extend to blank line when true. Enables more customary block quote parsing than
-  commonmark strict standard
-
-- `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option
-  instead of passing extensions to parser builder and renderer builder.
-
-- `FENCED_CODE_BLOCK_PARSER` : default `true`  
-  enable parsing of fenced code blocks
-
-- `HARD_LINE_BREAK_LIMIT` : default `false`  
-  only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true.
-  Otherwise all spaces are used.
-
-- `HEADING_NO_ATX_SPACE` : default `false`  
-  allow headers without a space between `#` and the header text if true
-
-- `HEADING_NO_LEAD_SPACE` : default `false`  
-  do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for
-  setext, if true (pegdown and GFM), if false commonmark rules.
-
-- `HEADING_PARSER` : default `true`  
-  enable parsing of headings
-
-- `HEADING_SETEXT_MARKER_LENGTH` : default `1`  
-  sets the minimum number of `-` or `=` needed under a setext heading text before it being
-  recognized as a heading.
-
-- `HTML_BLOCK_PARSER` : default `true`  
-  enable parsing of html blocks
-
-- `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true`  
-  enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML
-  blocks need a blank line before.
-
-- `INDENTED_CODE_BLOCK_PARSER` : default `true`  
-  enable parsing of indented code block
-
-- `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true`  
-  enable removing trailing blank lines from indented code blocks
-
-- `INTELLIJ_DUMMY_IDENTIFIER` : default `false`  
-  add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for
-  IntelliJ completion location marker
-
-- `LIST_BLOCK_PARSER` : default `true`  
-  enable parsing of lists
-
-- `LISTS_AUTO_LOOSE` : default `true`  
-  enable setting list to loose when a single item in the list is loose
-
-- `LISTS_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `true`  
-  controls whether bullet list items are allowed to interrupt other item's text paragraphs. ie.
-  second items and sublist items do not need to have a preceding blank line
-
-- `LISTS_BULLET_ITEM_INTERRUPTS_PARAGRAPH` : default `true`  
-  controls whether bullet lists are allowed to interrupt paragraphs. ie. lists do not need to
-  start with a blank line.
-
-- `LISTS_BULLET_MATCH` : default `true`  
-  enable starting a new bullet list when list marker does not match
-
-- `LISTS_CONTENT_INDENT` : default `false`  
-  enables handling of list items based on whether their indent > marker indent for the list and
-  < content indent of the previous list item
-
-- `LISTS_CONTENT_INDENT_OFFSET` : default `0`  
-  offset added to previous list's content indent level before doing the above comparison, trial
-  and error baby!
-
-- `LISTS_CONTENT_INDENT_OVERRIDES_CODE_OFFSET` : default `false`  
-  when enabled list item's content indent overrides code indent level usually content indent+4
-
-- `LISTS_CONTENT_INDENT_OVER_MARKER_TO_FIRST_ITEM` : default `false`  
-  when set will put list items over the marker indent but before the previous list item's
-  &nbsp;<!-- TEST: what happens if marker to sub-item is not set and marker to first item is not set -->
-  content indent as a sibling of the list item. 
-
-- `LISTS_CONTENT_INDENT_OVER_MARKER_TO_SUB_ITEM` : default `false`  
-  enable treating a items with indent less than previous item's indent as a sub-item of previous
-  item instead of a sibling. If it sounds f'up that's because it is but that is how some
-  processors handle it--item with less indent becomes a sub item of the previous item.
-
-- `LISTS_EMPTY_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `false`  
-  controls whether empty bullet list items are allowed to interrupt other item's text
-  paragraphs. ie. second items and sublist items do not need to have a preceding blank line
-
-- `LISTS_END_ON_DOUBLE_BLANK` : default `false`  
-  enable closing all nested lists on double blank line. Old markdown spec
-
-- `LISTS_FIXED_INDENT` : default `0`  
-  set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix
-  or 4 spaces, whichever is smaller
-
-- `LISTS_ITEM_MISMATCH_TO_SUB_ITEM` : default `false`  
-  enable treating mismatched item (ie. ordered in bullet and vice-versa) as sub-item instead of
-  either ignoring type change or starting a new list
-
-- `LISTS_ITEM_TYPE_MATCH` : default `true`  
-  enable starting a new list if list item types are different or treating the mismatch as a
-  sub-item, ie. one is a bullet item the other ordered item, when false a bullet list will
-  contain ordered item nodes, and vice versa. If `LISTS_ITEM_MISMATCH_TO_SUBITEM` is true then
-  the mismatches will become sub-items of the previous item
-
-- `LISTS_LOOSE_ON_PREV_LOOSE_ITEM` : default `false`  
-  enable setting the next list item as loose when making an item loose. This makes list items
-  mimic GFM quirky list item parsing.
-
-- `LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH` : default `true`  
-  controls whether ordered list items are allowed to interrupt other item's text paragraphs.
-
-- `LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH` : default `true`  
-  controls whether ordered lists are allowed to interrupt paragraphs. ie. lists do not need to
-  start with a blank line.
-
-- `LISTS_ORDERED_LIST_DOT_ONLY` : default `false`  
-  ordered list items can only use `.` as delimiter
-
-- `LISTS_ORDERED_LIST_INTERRUPTS_PARAGRAPH` : default `true`  
-  enable an ordered list to interrupt a paragraph. if `ORDERED_LIST_START` is true then it will
-  only interrupt a paragraph when list item number is `1.`
-
-- `LISTS_ORDERED_LIST_MANUAL_START` : default `true`  
-  enable lists to start with first item's number taken from the markdown item marker, else
-  always 1
-
-- `LISTS_ORDERED_LIST_START` : default `true`  
-  enables lists being generated with a `start=""` attribute if their number is >1, when true and
-  `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is true then any numbered item will interrupt a paragraph
-
-- `LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH` : default `false`  
-  control whether items numbered >1. can break paragraphs.
-
-- `LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARENT_ITEM_PARAGRAPH` : default `false`  
-  control whether sub items numbered >1. can break parent item's item text paragraphs.
-
-- `MATCH_CLOSING_FENCE_CHARACTERS` : default `true`  
-  whether the closing fence character has to match opening character, when false then back ticks
-  can open and tildes close and vice versa. The number of characters in the opener and close
-  still have to be the same.
-
-- `MATCH_NESTED_LINK_REFS_FIRST` : default `true`  
-  custom link ref processors that take tested `[]` have priority over ones that do not. ie.
-  `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this
-  option is true. IF false then the same would be a ref link `test` with a footnote `^f`
-  refernce for text
-
-- `PARSE_INNER_HTML_COMMENTS` : default `false`  
-  when true will parse inner HTML comments in HTML blocks
-
-- `PARSE_MULTI_LINE_IMAGE_URLS` : default `false`  
-  not implemented yet, but when it is will allow parsing of multi line urls:
+- `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing. 
+- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker 
+- `BLOCK_QUOTE_PARSER` : default `true` enable parsing of block quotes 
+- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false` block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard 
+- `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. 
+- `FENCED_CODE_BLOCK_PARSER` : default `true` enable parsing of fenced code blocks 
+- `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used. 
+- `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true 
+- `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules. 
+- `HEADING_PARSER` : default `true` enable parsing of headings 
+- `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading. 
+- `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks 
+- `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before. 
+- `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block 
+- `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks 
+- `INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker 
+- `LIST_BLOCK_PARSER` : default `true` enable parsing of lists 
+- `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same. 
+- `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text 
+- `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks 
+- `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
   ![](something?
-  ......  
+  ......
   )
-  as part of a single paragraph.
+  as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)` 
+- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions 
+- `REFERENCES` : default new repository repository for document's reference definitions 
+- `REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep. 
+- `THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks 
+- `THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line 
+- `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters 
 
-- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true`  
-  enable parsing of reference definitions
+#### List Parsing Options
 
-- `REFERENCES` : default new repository repository for document's reference definitions
+Because list parsing is the greatest discrepancy between Markdown parser implementations. Before CommonMark there was no hard specification for parsing lists and every implementation took artistic license with how it determines what the list should look like.
 
-- `REFERENCES_KEEP` : default `KeepType.FIRST`  
-  which duplicates to keep.
+`flexmark-java` implements four parser families based on their list processing characteristics. In addition to `ParserEmulationFamily` setting, each of the families has a standard set of common options that control list processing, with defaults set by each but modifiable by the end user. 
 
-- `THEMATIC_BREAK_PARSER` : default `true`  
-  enable parsing of thematic breaks
+There are a few ways to configure the list parsing options: 
 
-- `THEMATIC_BREAK_RELAXED_START` : default `true`  
-  enable parsing of thematic breaks which are not preceded by a blank line
+1. first via individual keys
+2. by configuring an instance of `MutableListOptions` and then passing it to `MutableDataHolder.setFrom(MutableDataSetter)`
+3. start with the `ParserEmulationFamily.getOptions()` and modify defaults for the family and then pass it to `MutableDataHolder.setFrom(MutableDataSetter)` 
 
-- `UNDERSCORE_DELIMITER_PROCESSOR` : default `true`  
-  whether to process underscore delimiters
+##### List Item Options
+
+- [ ] item indent columns: `Parser.ITEM_INDENT`, `ListOptions.itemIndent`
+- [ ] item code indent column: `Parser.CODE_INDENT`, `ListOptions.codeIndent`
+- [ ] new item code indent column: `Parser.NEW_ITEM_CODE_INDENT`, `ListOptions.newItemCodeIndent`
+- [ ] list items require explicit space after marker `Parser.LISTS_ITEM_MARKER_SPACE`, `ListOptions.itemMarkerSpace`
+- [ ] mismatch item type starts a new list: `Parser.LISTS_ITEM_TYPE_MISMATCH_TO_NEW_LIST`, `ListOptions.itemTypeMismatchToNewList`
+- [ ] mismatch item type start a sub-list: `Parser.LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST`, `ListOptions.itemTypeMismatchToSubList`
+- [ ] bullet or ordered item delimiter mismatch starts a new list: `Parser.LISTS_DELIMITER_MISMATCH_TO_NEW_LIST`, `ListOptions.delimiterMismatchToNewList`
+- [ ] ordered items only with `.` after digit, otherwise `)` is also allowed: `Parser.LISTS_ORDERED_ITEM_DOT_ONLY`, `ListOptions.orderedItemDotOnly`
+- [ ] first ordered item prefix sets start number of list: `Parser.LISTS_ORDERED_LIST_MANUAL_START`, `ListOptions.orderedListManualStart`
+- [ ] item is loose if it contains a blank line after its item text: `Parser.LISTS_LOOSE_WHEN_BLANK_FOLLOWS_ITEM_PARAGRAPH`, `ListOptions.looseWhenBlankFollowsItemParagraph`
+- [ ] item is loose if it or previous item is loose: `Parser.LISTS_LOOSE_ON_PREV_LOOSE_ITEM`, `ListOptions.looseOnPrevLooseItem`
+- [ ] item is loose if it has loose sub-item: `Parser.LISTS_LOOSE_WHEN_HAS_LOOSE_SUB_ITEM`, `ListOptions.looseWhenHasLooseSubItem`
+- [ ] item is loose if it has trailing blank line in it or its last child: `Parser.LISTS_LOOSE_WHEN_HAS_TRAILING_BLANK_LINE`, `ListOptions.looseWhenHasTrailingBlankLine`
+- [ ] all items are loose if any in the list are loose: `Parser.LISTS_AUTO_LOOSE`, `ListOptions.autoLoose`
+- [ ] auto loose list setting `Parser.LISTS_AUTO_LOOSE` only applies to simple 1 level lists: `Parser.LISTS_AUTO_LOOSE_ONE_LEVEL_LISTS`, `ListOptions.autoLooseOneLevelLists`
+
+##### List Item Paragraph Interruption Options
+
+- [ ] bullet item can interrupt a paragraph: `Parser.LISTS_BULLET_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.bulletItemInterruptsParagraph`
+- [ ] ordered item can interrupt a paragraph: `Parser.LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.orderedItemInterruptsParagraph`
+- [ ] ordered non 1 item can interrupt a paragraph: `Parser.LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.orderedNonOneItemInterruptsParagraph`
+- [ ] empty bullet item can interrupt a paragraph: `Parser.LISTS_EMPTY_BULLET_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.emptyBulletItemInterruptsParagraph`
+- [ ] empty ordered item can interrupt a paragraph: `Parser.LISTS_EMPTY_ORDERED_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedItemInterruptsParagraph`
+- [ ] empty ordered non 1 item can interrupt a paragraph: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneItemInterruptsParagraph`
+- [ ] bullet item can interrupt a paragraph of a list item: `Parser.LISTS_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.bulletItemInterruptsItemParagraph`
+- [ ] ordered item can interrupt a paragraph of a list item: `Parser.LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.orderedItemInterruptsItemParagraph`
+- [ ] ordered non 1 item can interrupt a paragraph of a list item: `Parser.LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.orderedNonOneItemInterruptsItemParagraph`
+- [ ] empty bullet item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyBulletItemInterruptsItemParagraph`
+- [ ] empty ordered non 1 item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedItemInterruptsItemParagraph`
+- [ ] empty ordered item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneItemInterruptsItemParagraph`
+- [ ] empty bullet sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_BULLET_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyBulletSubItemInterruptsItemParagraph`
+- [ ] empty ordered non 1 sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedSubItemInterruptsItemParagraph`
+- [ ] empty ordered sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneSubItemInterruptsItemParagraph`
+
 
 ### Renderer
 
-Unified options handling added, existing configuration options were kept but now they modify the
-corresponding unified option.
+Unified options handling added, existing configuration options were kept but now they modify the corresponding unified option.
 
-Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
-hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
+Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
 
 Defined in `HtmlRenderer` class:
 
@@ -331,12 +208,7 @@ Defined in `HtmlRenderer` class:
 | SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                                          |
 | TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`                                                     |
 
-:exclamation: All the escape and suppress options have dynamic default value. This allows you to
-set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
-set value will be used for that key. Similarly, comment affecting keys take their values from
-the non-comment counterpart. If you want to exclude comments from being affected by suppression
-or escaping then you need to set the corresponding comment key to `false` and set the
-non-comment key to `true`.
+:exclamation: All the escape and suppress options have dynamic default value. This allows you to set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the set value will be used for that key. Similarly, comment affecting keys take their values from the non-comment counterpart. If you want to exclude comments from being affected by suppression or escaping then you need to set the corresponding comment key to `false` and set the non-comment key to `true`.
 
 ## Available Extensions
 
@@ -346,8 +218,7 @@ Extension options are defined in their extension class.
 
 ### Abbreviation
 
-Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
-optionally into `<a></a>` with titles for the abbreviation expansion.
+Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or optionally into `<a></a>` with titles for the abbreviation expansion.
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
@@ -365,9 +236,7 @@ Defined in `AbbreviationExtension` class:
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
 
-:warning: This extension will only render an anchor link for headers that have an id attribute
-associated with them. You need to have the `HtmlRenderer.GENERATE_HEADER_ID` option to set to
-`true` so that header ids are generated.
+:warning: This extension will only render an anchor link for headers that have an id attribute associated with them. You need to have the `HtmlRenderer.GENERATE_HEADER_ID` option to set to `true` so that header ids are generated.
 
 Use class `AnchorLinkExtension` from artifact `flexmark-ext-anchorlink`.
 
@@ -386,10 +255,7 @@ Defined in `AnchorLinkExtension` class:
 
 ### Aside
 
-Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible
-with the table extension, aside block lines cannot have `|` as the last character of the line,
-and if using this extension the tables must have the lines terminate with a `|` otherwise they
-will be treated as aside blocks.
+Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible with the table extension, aside block lines cannot have `|` as the last character of the line, and if using this extension the tables must have the lines terminate with a `|` otherwise they will be treated as aside blocks.
 
 Use class `AsideExtension` from artifact `flexmark-ext-aside`.
 
@@ -426,8 +292,7 @@ Defined in `EmojiExtension` class:
 
 ### Footnotes
 
-Allows to create footnote references in the document with footnotes at the bottom of the
-document with links from footnote references to footnotes and reverse.
+Allows to create footnote references in the document with footnotes at the bottom of the document with links from footnote references to footnotes and reverse.
 
 Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
 
@@ -449,8 +314,7 @@ Defined in `FootnoteExtension` class:
 
 ### Gfm-Strikethrough
 
-Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
-be rendered as strikethrough text.
+Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will be rendered as strikethrough text.
 
 Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
@@ -479,18 +343,13 @@ Allows rendering of the markdown AST as JIRA formatted text
 
 Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 
-:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
-set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these
-will cause all renderers that precede this extension to generate `HTML` output instead of
-`JIRA`.
+:warning: You have to set this extension as the first one in the HtmlRenderer extension list or set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these will cause all renderers that precede this extension to generate `HTML` output instead of `JIRA`.
 
-No options are defined. Extensions that do no support JIRA formatting will not generate any
-output for their corresponding nodes.
+No options are defined. Extensions that do no support JIRA formatting will not generate any output for their corresponding nodes.
 
 ### Spec Example
 
-Parses the flexmark extended spec examples into example nodes with particulars broken and many
-rendering options. Otherwise these parse as fenced code.
+Parses the flexmark extended spec examples into example nodes with particulars broken and many rendering options. Otherwise these parse as fenced code.
 
 Use class `SpecExampleExtension` from artifact `flexmark-ext-spec-example`.
 
@@ -510,9 +369,7 @@ Defined in `SpecExampleExtension` class:
 
 ### Tables
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
-handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to handle column span syntax, ability to have more than one header row, disparate column numbers between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
@@ -532,11 +389,7 @@ Defined in `TablesExtension` class:
 
 ### Table of Contents
 
-Table of contents extension is really two extensions in one: `[TOC]` element which renders a
-table of contents and a simulated `[TOC]:#` element which also renders a table of contents but
-is also intended for post processors that will append a table of contents after the element.
-Resulting in a source file with a table of contents element which will render on any markdown
-processor.
+Table of contents extension is really two extensions in one: `[TOC]` element which renders a table of contents and a simulated `[TOC]:#` element which also renders a table of contents but is also intended for post processors that will append a table of contents after the element. Resulting in a source file with a table of contents element which will render on any markdown processor.
 
 The extension has a class for generating the updated text to go under the simulated TOC element.
 
@@ -546,8 +399,7 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
 1. `style` consists of space separated list of options:
 
-    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
-      is to include heading levels 2 and 3. Examples:
+    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default is to include heading levels 2 and 3. Examples:
         - `levels=4` include levels 2,3 and 4
         - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
         - `levels=2-4,5` include levels 2,3,4 and 5
@@ -565,14 +417,9 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
     - `numbered` to use a numbered list for TOC items
 
-2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
-   heading will be generated for the table of contents. `#` prefix in the title will specify the
-   header level to use for the heading above the table of contents listing. If no `#` prefix is
-   used then the heading level will be taken from project settings.
+2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no heading will be generated for the table of contents. `#` prefix in the title will specify the header level to use for the heading above the table of contents listing. If no `#` prefix is used then the heading level will be taken from project settings.
 
-The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the
-document. The child node `SimTocContent` represents the text which is to be replaced with an
-updated table of contents.
+The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the document. The child node `SimTocContent` represents the text which is to be replaced with an updated table of contents.
 
 Use class `TocExtension` or `SimTocExtension` in artifact `flexmark-ext-toc`.
 
@@ -598,14 +445,11 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-\* :warning: These keys are references to the same in the TocExtension. The two sets refer to
-the same data points in the data set.
+\* :warning: These keys are references to the same in the TocExtension. The two sets refer to the same data points in the data set.
 
 ### WikiLinks
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
-handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to handle column span syntax, ability to have more than one header row, disparate column numbers between rows, etc.
 
 Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
@@ -622,8 +466,7 @@ Defined in `WikiLinkExtension` class:
 
 ### YAML front matter
 
-Adds support for metadata through a YAML front matter block. This extension only supports a
-subset of YAML syntax. Here's an example of what's supported:
+Adds support for metadata through a YAML front matter block. This extension only supports a subset of YAML syntax. Here's an example of what's supported:
 
 ```markdown
 ---
@@ -636,8 +479,8 @@ literal values 2
 document starts here
 ```
 
-Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
-metadata, use `YamlFrontMatterVisitor`.
+Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch metadata, use `YamlFrontMatterVisitor`.
+
 
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [autolink-java]: https://github.com/robinst/autolink-java

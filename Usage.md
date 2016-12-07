@@ -1,14 +1,72 @@
 #### Parse and render to HTML
 
 ```java
-import com.vladsch.flexmark.html.HtmlRenderer;
-import com.vladsch.flexmark.ast.*;
-import com.vladsch.flexmark.parser.Parser;
+package com.vladsch.flexmark.samples;
 
-Parser parser = Parser.builder().build();
-Node document = parser.parse("This is *Sparta*");
-HtmlRenderer renderer = HtmlRenderer.builder().build();
-renderer.render(document);  // "<p>This is <em>Sparta</em></p>\n"
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.parser.ParserEmulationFamily;
+import com.vladsch.flexmark.util.options.MutableDataHolder;
+import com.vladsch.flexmark.util.options.MutableDataSet;
+
+public class BasicSample {
+    void commonMark() {
+        Parser parser = Parser.builder().build();
+        Node document = parser.parse("This is *Sparta*");
+        HtmlRenderer renderer = HtmlRenderer.builder().build();
+        renderer.render(document);  // "<p>This is <em>Sparta</em></p>\n"
+    }
+
+    void kramdown() {
+        MutableDataHolder options = new MutableDataSet();
+        options.setFrom(ParserEmulationFamily.KRAMDOWN.getOptions());
+
+        Parser parser = Parser.builder(options).build();
+        HtmlRenderer renderer = HtmlRenderer.builder(options).build();
+
+        Node document = parser.parse("This is *Sparta*");
+        renderer.render(document);  // "<p>This is <em>Sparta</em></p>\n"
+    }
+
+    void multiMarkdown() {
+        MutableDataHolder options = new MutableDataSet();
+
+        // configure for MultiMarkdown differences from family
+        options.setFrom(ParserEmulationFamily.FIXED_INDENT.getOptions()
+                .setAutoLoose(true)
+                .setAutoLooseOneLevelLists(true)
+                .setItemMarkerSpace(false)
+                .setLooseWhenBlankFollowsItemParagraph(true)
+                .setLooseWhenHasTrailingBlankLine(false))
+                
+                // Other compatibility options, outside of lists
+                .set(HtmlRenderer.RENDER_HEADER_ID, true)
+                .set(HtmlRenderer.HEADER_ID_GENERATOR_RESOLVE_DUPES, false)
+                .set(HtmlRenderer.HEADER_ID_GENERATOR_TO_DASH_CHARS, "")
+                .set(HtmlRenderer.HEADER_ID_GENERATOR_NO_DUPED_DASHES, true)
+                .set(HtmlRenderer.SOFT_BREAK, " ");
+
+        Parser parser = Parser.builder(options).build();
+        HtmlRenderer renderer = HtmlRenderer.builder(options).build();
+
+        Node document = parser.parse("This is *Sparta*");
+        renderer.render(document);  // "<p>This is <em>Sparta</em></p>\n"
+    }
+
+    void markdown() {
+        MutableDataHolder options = new MutableDataSet();
+
+        // configure for MultiMarkdown differences from family
+        options.setFrom(ParserEmulationFamily.MARKDOWN.getOptions());
+
+        Parser parser = Parser.builder(options).build();
+        HtmlRenderer renderer = HtmlRenderer.builder(options).build();
+
+        Node document = parser.parse("This is *Sparta*");
+        renderer.render(document);  // "<p>This is <em>Sparta</em></p>\n"
+    }
+}
 ```
 
 This uses the parser and renderer with default options. Both builders have methods for
@@ -21,23 +79,39 @@ the caller.
 #### Use a visitor to process parsed nodes
 
 ```java
-Node node = parser.parse("Example\n=======\n\nSome more text");
-WordCountVisitor visitor = new WordCountVisitor();
-node.accept(visitor);
-visitor.wordCount;  // 4
+package com.vladsch.flexmark.samples;
 
-class WordCountVisitor extends AbstractVisitor {
-    int wordCount = 0;
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.ast.NodeVisitor;
+import com.vladsch.flexmark.ast.Text;
+import com.vladsch.flexmark.ast.VisitHandler;
+import com.vladsch.flexmark.parser.Parser;
 
-    @Override
+@SuppressWarnings({ "unchecked", "WeakerAccess" })
+public class VisitorSample {
+    int wordCount;
+    
+    // example of visitor for a node or nodes, just add VisitHandlers<> to the list
+    // any node type not handled by the visitor will default to visiting its children
+    NodeVisitor visitor = new NodeVisitor(
+            new VisitHandler<>(Text.class, this::visit)
+    );
+
     public void visit(Text text) {
         // This is called for all Text nodes. Override other visit methods for other node types.
+        wordCount += text.getChars().unescape().split("\\W+").length;
+
+        // Descending into children
+        visitor.visitChildren(text);
 
         // Count words (this is just an example, don't actually do it this way for various reasons).
-        wordCount += text.getLiteral().split("\\W+").length;
+    }
 
-        // Descend into children (could be omitted in this case because Text nodes don't have children).
-        visitChildren(text);
+    void countWords() {
+        Parser parser = Parser.builder().build();
+        Node document = parser.parse("Example\n=======\n\nSome more text");
+
+        System.out.println(wordCount);  // 4
     }
 }
 ```
