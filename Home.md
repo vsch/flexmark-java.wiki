@@ -1,40 +1,45 @@
-## ![](raw/master/assets/images/flexmark-icon-logo.png) flexmark-java
+## ![flexmark icon logo] flexmark-java
 
 Java library for parsing and rendering [Markdown] text according to the [CommonMark]
-specification (and some extensions).
+specification with many extensions. Originally written as a replacement for [pegdown] parser
+used in [Markdown Navigator] plugin for [JetBrains] line of IDEs.
 
 Provides classes for parsing input to an abstract syntax tree of nodes (AST), visiting and
 manipulating nodes, and rendering to HTML. It is a rework of [commonmark-java] to generate AST
-which allows recreating the original source, full source position references for all nodes and
-easier JetBrains Open API PsiTree generation.
+that represents markdown source elements with full source offset details for every character in
+the element's AST which allows recreating the original source or using it for syntax
+highlighting.
 
-It has a similar API to [commonmark-java] and many added extensions and enhancements to the core
-with the following features:
+It has a similar API to [commonmark-java] and many added extensions and enhancements to
+the core with the following features:
 
 * Small (minimal dependencies)
-* Fast, about 25 times faster than pegdown and 10 times faster than [intellij-markdown] only
-  about 35%-40% slower than [commonmark-java] after adding easy source tracking  
-* Flexible (manipulate the AST after parsing, customize HTML rendering)
-* Extensible (tables, strikethrough, autolinks and more, see below)
-* Complete source position tracking in the AST with all source elements represented in the AST
-* Extensible common options setting mechanism to allow easy parser, renderer and extension
-  behaviour modification.
-* Practically all behavior of the core parser can be modified, including the default
-  InlineParser.
+* Fast, about 30x faster than pegdown, 10x faster than [intellij-markdown] and only about
+  35%-50% slower than [commonmark-java] after adding source tracking and other markdown
+  emulation modes.
+* Flexible: custom block parsers, delimiter parsers, manipulate the AST after parsing, customize
+  HTML rendering, roll your own option for everything.
+* Extensible with tables, strikethrough, auto-links and other extensions included out of the box.
+* Complete source position tracking in the AST with all markdown source elements represented and
+  source offset for every non-space character in the source available
+* Universal options API used to to configure parser, renderer and extensions.
+* Practically all behavior of the core parser can be modified, including disabling and replacing
+  core block parsers and default inline processing.
 
 ### Requirements
 
-* Java 8 or above
+* Java 8 or above (to be downgraded to Java 7 in the next release)
 * The core has no dependencies; for extensions, see below
 
 ### Changes from commonmark-java project
 
-- The project is now on Maven
-- Java compatibility raised to 1.8 so that lambdas could be used
-- Android compatibility neglected for now
+- The project is on [![Maven Central status]][flexmark-java on Maven]
+- Java compatibility raised to 1.8 so that lambda syntax could be used during early development
+  will removed in the next release to support android compatibility
+- Android compatibility to be added once Java 8 requirement is removed 
 - No attempt is made to keep API backward compatibility to the original project.
 
-    This is a work in progress with many API changes.
+    The API has stabilized but some changes may be necessary before 1.0 release. 
 
 ### Feature Comparison
 
@@ -83,7 +88,7 @@ pathological input of 17 `[` parses in 650ms, 18 `[` in 1300ms
 ### History
 
 The motivation for creating this project was to replace [pegdown] as the parser for
-[Markdown Navigator] plugin for JetBrains line of IDEs. [pegdown] has many performance issues
+[Markdown Navigator] plugin for [JetBrains] line of IDEs. [pegdown] has many performance issues
 that cannot be resolved because of its implementation. Additionally, [pegdown] parsing of
 markdown elements interact with each other and it can only parse the full file with no ability
 to mark a spot beyond which no roll back should occur. For some sources this causes [pegdown] to
@@ -97,14 +102,26 @@ boiler plate code and make tests in extensions use the [commonmark] spec.txt for
 addition of having the AST as part of the test so that the AST could be validated for every
 construct and every extension.
 
-The end goal is to have a parser that can be easily extended to be compatible with:
+The end goal is to have a parser that can be easily extended to be compatible with major
+processor families and individual processor variations:
 
-- [pegdown]
-- [CommonMark]
-- [GitHub Flavoured Markdown]
-- [Kramdown]
-- [MultiMarkdown]
-- [PhpExtra]
+- [x] [CommonMark][] [(spec 0.27)][CommonMark (spec 0.27)]
+      - [x] [GitHub Flavoured Markdown] as used in GitHub Comments (recently changed to
+            CommonMark)
+      - [ ] [League/CommonMark]()
+- [x] FixedIndent
+      - [x] [MultiMarkdown]
+      - [x] [pegdown]
+      - [ ] [pandoc]
+- [x] [Kramdown]
+      - [x] [GitHub Flavoured Markdown] aka GitHub Document Markdown
+      - [ ] GitHub Docs
+      - [ ] Jekyll
+- [x] [Markdown.pl][Markdown]
+      - [ ] Php Markdown Extra
+- [x] 
+
+
 
 [CommonMark]: http://commonmark.org/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
@@ -125,6 +142,7 @@ The end goal is to have a parser that can be easily extended to be compatible wi
 [GitHub]: https://github.com/vsch/laravel-translation-manager
 [GitHub Issues page]: issues
 [IntelliJ IDEA]: http://www.jetbrains.com/idea
+[JetBrains]: https://plugins.jetbrains.com
 [JetBrains plugin comment and rate page]: https://plugins.jetbrains.com/plugin/writeComment?pr=&pluginId=7896
 [JetBrains plugin page]: https://plugins.jetbrains.com/plugin?pr=&pluginId=7896
 [Kotlin]: http://kotlinlang.org
@@ -151,4 +169,8 @@ The end goal is to have a parser that can be easily extended to be compatible wi
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
 [vsch/pegdown]: https://github.com/vsch/pegdown/tree/develop
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
+[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
+[Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
+[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
+[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
 

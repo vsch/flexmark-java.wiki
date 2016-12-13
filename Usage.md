@@ -20,6 +20,8 @@ public class BasicSample {
 
     void kramdown() {
         MutableDataHolder options = new MutableDataSet();
+        
+        // configure for kramdown family
         options.setFrom(ParserEmulationFamily.KRAMDOWN.getOptions());
 
         Parser parser = Parser.builder(options).build();
@@ -32,7 +34,7 @@ public class BasicSample {
     void multiMarkdown() {
         MutableDataHolder options = new MutableDataSet();
 
-        // configure for MultiMarkdown differences from family
+        // configure for MultiMarkdown differences from FixedIndent family
         options.setFrom(ParserEmulationFamily.FIXED_INDENT.getOptions()
                 .setAutoLoose(true)
                 .setAutoLooseOneLevelLists(true)
@@ -57,7 +59,7 @@ public class BasicSample {
     void markdown() {
         MutableDataHolder options = new MutableDataSet();
 
-        // configure for MultiMarkdown differences from family
+        // configure for Markdown.pl family
         options.setFrom(ParserEmulationFamily.MARKDOWN.getOptions());
 
         Parser parser = Parser.builder(options).build();
@@ -73,8 +75,8 @@ This uses the parser and renderer with default options. Both builders have metho
 configuring their behavior, e.g. calling `escapeHtml(true)` on `HtmlRenderer` will escape raw
 HTML tags and blocks. For all available options, see methods on the builders.
 
-Note that this library doesn't try to sanitize the resulting HTML; that is the responsibility of
-the caller.
+Note that this library does not try to sanitize the resulting HTML; that is the responsibility
+of the caller.
 
 #### Use a visitor to process parsed nodes
 

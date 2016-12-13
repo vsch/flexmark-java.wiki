@@ -19,27 +19,28 @@
     - [Table of Contents](#table-of-contents)
     - [WikiLinks](#wikilinks)
     - [YAML front matter](#yaml-front-matter)
+    - [YouTrack-Converter](#youtrack-converter)
 
 
-Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the builder objects can be configured with a list of extensions. Because extensions are optional, they live in separate artifacts, so additional dependencies need to be added as well.
+Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
+builder objects can be configured with a list of extensions. Because extensions are optional,
+they live in separate artifacts, so additional dependencies need to be added as well.
 
-<!--
-Let's look at how to enable tables from GitHub Flavored Markdown. First, add an additional
-dependency (see [Maven Central] for others):
+Let's look at how to enable tables from GitHub Flavored Markdown or MultiMarkdown, which ever
+your prefer. First, add an additional dependency (see [Maven Central] for others):
 
 ```xml
 <dependency>
-    <groupId>com.atlassian.commonmark</groupId>
-    <artifactId>commonmark-ext-gfm-tables</artifactId>
-    <version>0.5.1</version>
+    <groupId>com.vladsch.flexmark</groupId>
+    <artifactId>flexmark-ext-tables</artifactId>
+    <version>0.7.0</version>
 </dependency>
 ```
--->
 
 Configure the extension on the builders:
 
 ```java
-import com.vladsch.flexmark.ext.gfm.tables.TablesExtension;
+import com.vladsch.flexmark.ext.tables.TablesExtension;
 
 class SomeClass {
     List<Extension> extensions = Arrays.asList(TablesExtension.create());
@@ -52,43 +53,64 @@ To configure another extension in the above example, just add it to the list.
 
 ### Configuring Options
 
-A generic options API was added to allow easy configuration of the parser, renderer and extensions. It consists of `DataKey<T>` instances defined by various components. Each data key defines the type of its value and a default value.
+A generic options API was added to allow easy configuration of the parser, renderer and
+extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
+defines the type of its value and a default value.
 
-The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former being a read only container. Since the data key provides a unique identifier for the data there is no collision for options.
+The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
+being a read only container. Since the data key provides a unique identifier for the data there
+is no collision for options.
 
-To configure the parser or renderer, pass a data holder to the `builder()` method with the desired options configured, including extensions.
+To configure the parser or renderer, pass a data holder to the `builder()` method with the
+desired options configured, including extensions.
 
 ```java
-import javax.swing.text.html.parser.Parser;
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.parser.Parser;
 
 public class SomeClass {
     static final MutableDataHolder OPTIONS = new MutableDataSet()
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
-            .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()))
-            ;
+            // for full GFM table compatibility add the following table extension options:
+            .set(TablesExtension.COLUMN_SPANS, false)
+            .set(TablesExtension.APPEND_MISSING_COLUMNS, true)
+            .set(TablesExtension.DISCARD_EXTRA_COLUMNS, true)
+            .set(TablesExtension.HEADER_SEPARATOR_COLUMN_MATCH, true)
+            .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()));
 
     static final Parser PARSER = Parser.builder(OPTIONS).build();
     static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
 }
 ```
 
-In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when duplicate references are defined in the source. In this case it is configured to keep the last value, whereas the default behavior is to keep the first value.
+In the code sample above, `Parser.REFERENCES_KEEP` defines the behavior of references when
+duplicate references are defined in the source. In this case it is configured to keep the last
+value, whereas the default behavior is to keep the first value.
 
-The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for rendering. Similarly, extension options can be added at the same time. Any options not set will default to their respective defaults as defined by their data keys.
+The `HtmlRenderer.INDENT_SIZE` and `HtmlRenderer.PERCENT_ENCODE_URLS` define options to use for
+rendering. Similarly, extension options can be added at the same time. Any options not set, will
+default to their respective defaults as defined by their data keys.
 
-All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as is the case for references, abbreviations and footnotes. This provides a consistent mechanism for overriding the default behavior of these references for duplicates from keep first to keep last.
+All markdown element reference types should be stored using a subclass of `NodeRepository<T>` as
+is the case for references, abbreviations and footnotes. This provides a consistent mechanism
+for overriding the default behavior of these references for duplicates from keep first to keep
+last.
 
-By convention, data keys are defined in the extension class and in the case of the core in the `Parser` or `HtmlRenderer`.
+By convention, data keys are defined in the extension class and in the case of the core in the
+`Parser` or `HtmlRenderer`.
 
-Data keys are described in their respective extension classes and in `Parser` and `HtmlRenderer`.
+Data keys are described in their respective extension classes and in `Parser` and
+`HtmlRenderer`.
 
 ### Parser
 
-Unified options handling added which are also used to selectively disable loading of core parsers and processors.
+Unified options handling added which are also used to selectively disable loading of core
+parsers and processors.
 
-`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize properties directly on it or pass it a DataHolder with predefined options.
+`Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
+properties directly on it or pass it a DataHolder with predefined options.
 
 Defined in `Parser` class:
 
@@ -130,15 +152,22 @@ Defined in `Parser` class:
 
 #### List Parsing Options
 
-Because list parsing is the greatest discrepancy between Markdown parser implementations. Before CommonMark there was no hard specification for parsing lists and every implementation took artistic license with how it determines what the list should look like.
+Because list parsing is the greatest discrepancy between Markdown parser implementations. Before
+CommonMark there was no hard specification for parsing lists and every implementation took
+artistic license with how it determines what the list should look like.
 
-`flexmark-java` implements four parser families based on their list processing characteristics. In addition to `ParserEmulationFamily` setting, each of the families has a standard set of common options that control list processing, with defaults set by each but modifiable by the end user. 
+`flexmark-java` implements four parser families based on their list processing characteristics.
+In addition to `ParserEmulationFamily` setting, each of the families has a standard set of
+common options that control list processing, with defaults set by each but modifiable by the end
+user.
 
-There are a few ways to configure the list parsing options: 
+There are a few ways to configure the list parsing options:
 
 1. first via individual keys
-2. by configuring an instance of `MutableListOptions` and then passing it to `MutableDataHolder.setFrom(MutableDataSetter)`
-3. start with the `ParserEmulationFamily.getOptions()` and modify defaults for the family and then pass it to `MutableDataHolder.setFrom(MutableDataSetter)` 
+2. by configuring an instance of `MutableListOptions` and then passing it to
+   `MutableDataHolder.setFrom(MutableDataSetter)`
+3. start with the `ParserEmulationFamily.getOptions()` and modify defaults for the family and
+   then pass it to `MutableDataHolder.setFrom(MutableDataSetter)`
 
 ##### List Item Options
 
@@ -186,9 +215,11 @@ There are a few ways to configure the list parsing options:
 
 ### Renderer
 
-Unified options handling added, existing configuration options were kept but now they modify the corresponding unified option.
+Unified options handling added, existing configuration options were kept but now they modify the
+corresponding unified option.
 
-Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
+Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
+hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
 
 Defined in `HtmlRenderer` class:
 
@@ -219,7 +250,12 @@ Defined in `HtmlRenderer` class:
 | SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                                          |
 | TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`                                                     |
 
-:exclamation: All the escape and suppress options have dynamic default value. This allows you to set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the set value will be used for that key. Similarly, comment affecting keys take their values from the non-comment counterpart. If you want to exclude comments from being affected by suppression or escaping then you need to set the corresponding comment key to `false` and set the non-comment key to `true`.
+:exclamation: All the escape and suppress options have dynamic default value. This allows you to
+set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
+set value will be used for that key. Similarly, comment affecting keys take their values from
+the non-comment counterpart. If you want to exclude comments from being affected by suppression
+or escaping then you need to set the corresponding comment key to `false` and set the
+non-comment key to `true`.
 
 ## Available Extensions
 
@@ -229,7 +265,8 @@ Extension options are defined in their extension class.
 
 ### Abbreviation
 
-Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or optionally into `<a></a>` with titles for the abbreviation expansion.
+Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
+optionally into `<a></a>` with titles for the abbreviation expansion.
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
 
@@ -247,7 +284,9 @@ Defined in `AbbreviationExtension` class:
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
 
-:warning: This extension will only render an anchor link for headers that have an id attribute associated with them. You need to have the `HtmlRenderer.GENERATE_HEADER_ID` option to set to `true` so that header ids are generated.
+:warning: This extension will only render an anchor link for headers that have an id attribute
+associated with them. You need to have the `HtmlRenderer.GENERATE_HEADER_ID` option to set to
+`true` so that header ids are generated.
 
 Use class `AnchorLinkExtension` from artifact `flexmark-ext-anchorlink`.
 
@@ -266,7 +305,10 @@ Defined in `AnchorLinkExtension` class:
 
 ### Aside
 
-Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible with the table extension, aside block lines cannot have `|` as the last character of the line, and if using this extension the tables must have the lines terminate with a `|` otherwise they will be treated as aside blocks.
+Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible
+with the table extension, aside block lines cannot have `|` as the last character of the line,
+and if using this extension the tables must have the lines terminate with a `|` otherwise they
+will be treated as aside blocks.
 
 Use class `AsideExtension` from artifact `flexmark-ext-aside`.
 
@@ -303,7 +345,8 @@ Defined in `EmojiExtension` class:
 
 ### Footnotes
 
-Allows to create footnote references in the document with footnotes at the bottom of the document with links from footnote references to footnotes and reverse.
+Allows to create footnote references in the document with footnotes at the bottom of the
+document with links from footnote references to footnotes and reverse.
 
 Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
 
@@ -325,7 +368,8 @@ Defined in `FootnoteExtension` class:
 
 ### Gfm-Strikethrough
 
-Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will be rendered as strikethrough text.
+Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
+be rendered as strikethrough text.
 
 Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
@@ -354,13 +398,18 @@ Allows rendering of the markdown AST as JIRA formatted text
 
 Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 
-:warning: You have to set this extension as the first one in the HtmlRenderer extension list or set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these will cause all renderers that precede this extension to generate `HTML` output instead of `JIRA`.
+:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
+set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these
+will cause all renderers that precede this extension to generate `HTML` output instead of
+`JIRA`.
 
-No options are defined. Extensions that do no support JIRA formatting will not generate any output for their corresponding nodes.
+No options are defined. Extensions that do no support JIRA formatting will not generate any
+output for their corresponding nodes.
 
 ### Spec Example
 
-Parses the flexmark extended spec examples into example nodes with particulars broken and many rendering options. Otherwise these parse as fenced code.
+Parses the flexmark extended spec examples into example nodes with particulars broken and many
+rendering options. Otherwise these parse as fenced code.
 
 Use class `SpecExampleExtension` from artifact `flexmark-ext-spec-example`.
 
@@ -380,7 +429,9 @@ Defined in `SpecExampleExtension` class:
 
 ### Tables
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to handle column span syntax, ability to have more than one header row, disparate column numbers between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
+handle column span syntax, ability to have more than one header row, disparate column numbers
+between rows, etc.
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
@@ -400,7 +451,11 @@ Defined in `TablesExtension` class:
 
 ### Table of Contents
 
-Table of contents extension is really two extensions in one: `[TOC]` element which renders a table of contents and a simulated `[TOC]:#` element which also renders a table of contents but is also intended for post processors that will append a table of contents after the element. Resulting in a source file with a table of contents element which will render on any markdown processor.
+Table of contents extension is really two extensions in one: `[TOC]` element which renders a
+table of contents and a simulated `[TOC]:#` element which also renders a table of contents but
+is also intended for post processors that will append a table of contents after the element.
+Resulting in a source file with a table of contents element which will render on any markdown
+processor.
 
 The extension has a class for generating the updated text to go under the simulated TOC element.
 
@@ -410,7 +465,8 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
 1. `style` consists of space separated list of options:
 
-    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default is to include heading levels 2 and 3. Examples:
+    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
+      is to include heading levels 2 and 3. Examples:
         - `levels=4` include levels 2,3 and 4
         - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
         - `levels=2-4,5` include levels 2,3,4 and 5
@@ -428,9 +484,14 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
     - `numbered` to use a numbered list for TOC items
 
-2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no heading will be generated for the table of contents. `#` prefix in the title will specify the header level to use for the heading above the table of contents listing. If no `#` prefix is used then the heading level will be taken from project settings.
+2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
+   heading will be generated for the table of contents. `#` prefix in the title will specify the
+   header level to use for the heading above the table of contents listing. If no `#` prefix is
+   used then the heading level will be taken from project settings.
 
-The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the document. The child node `SimTocContent` represents the text which is to be replaced with an updated table of contents.
+The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the
+document. The child node `SimTocContent` represents the text which is to be replaced with an
+updated table of contents.
 
 Use class `TocExtension` or `SimTocExtension` in artifact `flexmark-ext-toc`.
 
@@ -456,11 +517,14 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-\* :warning: These keys are references to the same in the TocExtension. The two sets refer to the same data points in the data set.
+\* :warning: These keys are references to the same in the TocExtension. The two sets refer to
+the same data points in the data set.
 
 ### WikiLinks
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to handle column span syntax, ability to have more than one header row, disparate column numbers between rows, etc.
+Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
+handle column span syntax, ability to have more than one header row, disparate column numbers
+between rows, etc.
 
 Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
@@ -477,7 +541,8 @@ Defined in `WikiLinkExtension` class:
 
 ### YAML front matter
 
-Adds support for metadata through a YAML front matter block. This extension only supports a subset of YAML syntax. Here's an example of what's supported:
+Adds support for metadata through a YAML front matter block. This extension only supports a
+subset of YAML syntax. Here's an example of what's supported:
 
 ```markdown
 ---
@@ -494,8 +559,22 @@ document starts here
 [commonmark.js]: https://github.com/jgm/commonmark.js
 <!-- @formatter:on -->
 
-Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch metadata, use `YamlFrontMatterVisitor`.
+Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
+metadata, use `YamlFrontMatterVisitor`.
 
+### YouTrack-Converter
+
+Allows rendering of the markdown AST as YouTrack formatted text
+
+Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`.
+
+:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
+set data key `HtmlRenderer.TYPE` to `"YOUTRACK"` in builder options. Not doing either one of
+these will cause all renderers that precede this extension to generate `HTML` output instead of
+`JIRA`.
+
+No options are defined. Extensions that do no support JIRA formatting will not generate any
+output for their corresponding nodes.
 
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [autolink-java]: https://github.com/robinst/autolink-java
