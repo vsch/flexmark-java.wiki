@@ -28,15 +28,14 @@ the core with the following features:
 
 ### Requirements
 
-* Java 8 or above (to be downgraded to Java 7 in the next release)
+* Java 7 or above
 * The core has no dependencies; for extensions, see below
 
 ### Changes from commonmark-java project
 
 - The project is on [![Maven Central status]][flexmark-java on Maven]
-- Java compatibility raised to 1.8 so that lambda syntax could be used during early development
-  will removed in the next release to support android compatibility
-- Android compatibility to be added once Java 8 requirement is removed 
+- Java compatibility now 1.7
+- Android compatibility to be added 
 - No attempt is made to keep API backward compatibility to the original project.
 
     The API has stabilized but some changes may be necessary before 1.0 release. 
