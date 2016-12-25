@@ -11,10 +11,12 @@
     - [Autolink](#autolink)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
-    - [Gfm-Strikethrough](#gfm-strikethrough)
+    - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
+    - [Ins](#ins)
     - [Jira-Converter](#jira-converter)
     - [Spec Example](#spec-example)
+    - [Superscript](#superscript)
     - [Tables](#tables)
     - [Table of Contents](#table-of-contents)
     - [WikiLinks](#wikilinks)
@@ -116,37 +118,37 @@ Defined in `Parser` class:
 
 <!-- @formatter:off -->
 
-- `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing. 
-- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker 
-- `BLOCK_QUOTE_PARSER` : default `true` enable parsing of block quotes 
-- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false` block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard 
-- `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder. 
-- `FENCED_CODE_BLOCK_PARSER` : default `true` enable parsing of fenced code blocks 
-- `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used. 
-- `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true 
-- `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules. 
-- `HEADING_PARSER` : default `true` enable parsing of headings 
-- `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading. 
-- `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks 
-- `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before. 
-- `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block 
-- `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks 
-- `INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker 
-- `LIST_BLOCK_PARSER` : default `true` enable parsing of lists 
-- `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same. 
-- `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text 
-- `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks 
+- `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
+- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
+- `BLOCK_QUOTE_PARSER` : default `true` enable parsing of block quotes
+- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false` block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard
+- `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.
+- `FENCED_CODE_BLOCK_PARSER` : default `true` enable parsing of fenced code blocks
+- `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used.
+- `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true
+- `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
+- `HEADING_PARSER` : default `true` enable parsing of headings
+- `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
+- `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
+- `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
+- `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
+- `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks
+- `INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker
+- `LIST_BLOCK_PARSER` : default `true` enable parsing of lists
+- `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.
+- `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
+- `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
   ![](something?
   ......
   )
-  as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)` 
-- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions 
-- `REFERENCES` : default new repository repository for document's reference definitions 
-- `REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep. 
-- `THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks 
-- `THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line 
-- `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters 
+  as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)`
+- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
+- `REFERENCES` : default new repository repository for document's reference definitions
+- `REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep.
+- `THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks
+- `THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line
+- `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters
 
 <!-- @formatter:on -->
 
@@ -366,12 +368,21 @@ Defined in `FootnoteExtension` class:
 | FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
 | FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
 
-### Gfm-Strikethrough
+### Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
 be rendered as strikethrough text.
 
 Use class `StrikethroughExtension` in artifact `flexmark-ext-gfm-strikethrough`.
+
+Enables subscript of text by enclosing it in `~`. For example, in `hey ~you~`, `you` will be
+rendered as subscript text.
+
+Use class `SubscriptExtension` in artifact `flexmark-ext-gfm-strikethrough`.
+
+To enables both subscript and strikethrough:
+
+Use class `StrikethroughSubscriptExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
 ### Gfm-TaskList
 
@@ -391,6 +402,13 @@ Defined in `TaskListExtension` class:
 | ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
 | LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
 | PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+
+### Ins
+
+Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you++`, `you` will be
+rendered as inserted text.
+
+Use class `InsExtension` in artifact `flexmark-ext-ins`.
 
 ### Jira-Converter
 
@@ -426,6 +444,13 @@ Defined in `SpecExampleExtension` class:
 | SPEC_EXAMPLE_BREAK                | spec example break back ticks                                      | changes the prefix recognized. Used for testing. Used for testing to change default since the tests are specified in spec examples. |
 | SPEC_TYPE_BREAK                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
 | SPEC_OPTION_NODES                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
+
+### Superscript
+
+Enables ins tagging of text by enclosing it in `^`. For example, in `hey ^you^`, `you` will be
+rendered as superscript text.
+
+Use class `SuperscriptExtension` in artifact `flexmark-ext-superscript`.
 
 ### Tables
 
