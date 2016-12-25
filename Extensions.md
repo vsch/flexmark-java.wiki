@@ -384,6 +384,9 @@ To enables both subscript and strikethrough:
 
 Use class `StrikethroughSubscriptExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
+:warning: Only one of these extensions can be included in the extension list. If you want both
+strikethrough and subscript use the `StrikethroughSubscriptExtension`.
+
 ### Gfm-TaskList
 
 Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
