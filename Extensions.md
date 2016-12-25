@@ -596,7 +596,7 @@ Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`
 :warning: You have to set this extension as the first one in the HtmlRenderer extension list or
 set data key `HtmlRenderer.TYPE` to `"YOUTRACK"` in builder options. Not doing either one of
 these will cause all renderers that precede this extension to generate `HTML` output instead of
-`JIRA`.
+`YOUTRACK`.
 
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
