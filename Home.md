@@ -35,10 +35,10 @@ the core with the following features:
 
 - The project is on [![Maven Central status]][flexmark-java on Maven]
 - Java compatibility now 1.7
-- Android compatibility to be added 
+- Android compatibility to be added
 - No attempt is made to keep API backward compatibility to the original project.
 
-    The API has stabilized but some changes may be necessary before 1.0 release. 
+    The API has stabilized but some changes may be necessary before 1.0 release.
 
 ### Feature Comparison
 
@@ -68,11 +68,11 @@ the core with the following features:
 |  | :x: | :x: | :x: |
 -->
 
-###### (1) 
+###### (1)
 
 pathological input of 10,000 `[` parses in 11ms, 10,000 nested `[` `]` parse in 450ms
 
-###### (2) 
+###### (2)
 
 pathological input of 17 `[` parses in 650ms, 18 `[` in 1300ms
 
@@ -118,7 +118,7 @@ processor families and individual processor variations:
       - [ ] Jekyll
 - [x] [Markdown.pl][Markdown]
       - [ ] Php Markdown Extra
-- [x] 
+- [x]
 
 
 
@@ -130,7 +130,7 @@ processor families and individual processor variations:
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
 [PhpExtra]: https://michelf.ca/projects/php-markdown/extra/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
-[intellij-markdown]: https://github.com/valich/intellij-markdown 
+[intellij-markdown]: https://github.com/valich/intellij-markdown
 [pegdown]: http://pegdown.org
 [.gitignore]: http://hsz.mobi
 [Android Studio]: http://developer.android.com/sdk/installing/studio.html
