@@ -475,6 +475,7 @@ Defined in `TablesExtension` class:
 | APPEND_MISSING_COLUMNS        | `false`               | whether table body columns should be at least the number or header columns                                           |
 | DISCARD_EXTRA_COLUMNS         | `false`               | whether to discard body columns that are beyond what is defined in the header                                        |
 | COLUMN_SPANS                  | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                          |
+| WITH_CAPTION                  | `true`                | when true will parse table caption line, line after table with format `[` ... `]`                                    |
 | CLASS_NAME                    | ``                    | class name to use on tables                                                                                          |
 
 ### Table of Contents
