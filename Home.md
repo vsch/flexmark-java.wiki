@@ -10,8 +10,8 @@ that represents markdown source elements with full source offset details for eve
 the element's AST which allows recreating the original source or using it for syntax
 highlighting.
 
-It has a similar API to [commonmark-java] and many added extensions and enhancements to
-the core with the following features:
+It has a similar API to [commonmark-java] and many added extensions and enhancements to the core
+with the following features:
 
 * Small (minimal dependencies)
 * Fast, about 30x faster than pegdown, 10x faster than [intellij-markdown] and only about
@@ -19,7 +19,8 @@ the core with the following features:
   emulation modes.
 * Flexible: custom block parsers, delimiter parsers, manipulate the AST after parsing, customize
   HTML rendering, roll your own option for everything.
-* Extensible with tables, strikethrough, auto-links and other extensions included out of the box.
+* Extensible with tables, strikethrough, auto-links and other extensions included out of the
+  box.
 * Complete source position tracking in the AST with all markdown source elements represented and
   source offset for every non-space character in the source available
 * Universal options API used to to configure parser, renderer and extensions.
@@ -120,16 +121,18 @@ processor families and individual processor variations:
       - [ ] Php Markdown Extra
 - [x]
 
-
-
 [CommonMark]: http://commonmark.org/
+[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
+[JetBrains]: https://plugins.jetbrains.com
 [Kramdown]: http://kramdown.gettalong.org/
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
+[Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
-[PhpExtra]: https://michelf.ca/projects/php-markdown/extra/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
+[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
+[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
 [intellij-markdown]: https://github.com/valich/intellij-markdown
 [pegdown]: http://pegdown.org
 [.gitignore]: http://hsz.mobi
@@ -141,11 +144,11 @@ processor families and individual processor variations:
 [GitHub]: https://github.com/vsch/laravel-translation-manager
 [GitHub Issues page]: issues
 [IntelliJ IDEA]: http://www.jetbrains.com/idea
-[JetBrains]: https://plugins.jetbrains.com
 [JetBrains plugin comment and rate page]: https://plugins.jetbrains.com/plugin/writeComment?pr=&pluginId=7896
 [JetBrains plugin page]: https://plugins.jetbrains.com/plugin?pr=&pluginId=7896
 [Kotlin]: http://kotlinlang.org
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
+[PhpExtra]: https://michelf.ca/projects/php-markdown/extra/
 [PhpStorm]: http://www.jetbrains.com/phpstorm
 [Pipe Table Formatter]: https://github.com/anton-dev-ua/PipeTableFormatter
 [PyCharm]: http://www.jetbrains.com/pycharm
@@ -168,8 +171,3 @@ processor families and individual processor variations:
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
 [vsch/pegdown]: https://github.com/vsch/pegdown/tree/develop
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
-[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
-[Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
-[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
-[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
-
