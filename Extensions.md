@@ -9,6 +9,7 @@
     - [AnchorLink](#anchorlink)
     - [Aside](#aside)
     - [Autolink](#autolink)
+    - [Definition Lists](#definition-lists)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
@@ -329,6 +330,30 @@ Turns plain links such as URLs and email addresses into links (based on [autolin
 
 Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
+### Definition Lists
+
+Converts definition syntax of [Php Markdown Extra Definition List] to `<dl></dl>` HTML and
+corresponding AST nodes.
+
+Definition items can be preceded by `:` or `~`, depending on the configured options.
+
+Use class `DefinitionExtension` from artifact `flexmark-ext-definition`.
+
+The following options are available:
+
+Defined in `DefinitionExtension` class:
+
+| Static Field  | Default Value | Description                                                                     |
+|---------------|---------------|---------------------------------------------------------------------------------|
+| COLON_MARKER  | `true`        | enable use of `:` as definition item marker                                     |
+| MARKER_SPACES | `1`           | minimum number of spaces after definition item marker for valid definition item |
+| TILDE_MARKER  | `true`        | enable use of `~` as definition item marker                                     |
+
+:information_source: this extension uses list parsing and indentation rules and will its best to align list
+item and definition item parsing according to selected options.
+
+Wiki: [[Definition List Extension]]
+
 ### Emoji
 
 Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
@@ -516,7 +541,7 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
    heading will be generated for the table of contents. `#` prefix in the title will specify the
    header level to use for the heading above the table of contents listing. If no `#` prefix is
-   used then the heading level will be taken from project settings.
+   used then the heading level will be taken from `SimTocExtension.TITLE_LEVEL` option.
 
 The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the
 document. The child node `SimTocContent` represents the text which is to be replaced with an
@@ -530,7 +555,7 @@ Defined in `TocExtension` class:
 
 | Static Field | Default Value | Description                                                                                                                                |
 |--------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS       | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
+| LEVELS       | `0x00C0`        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
 | IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                          |
 | IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                         |
 
@@ -538,7 +563,7 @@ Defined in `SimTocExtension` class:
 
 | Static Field        | Default Value | Description                                                                                                                                              |
 |---------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| * LEVELS            | 0x00C0        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
+| * LEVELS            | `0x00C0`        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
 | * IS_TEXT_ONLY      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
 | * IS_NUMBERED       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
 | IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
@@ -546,7 +571,7 @@ Defined in `SimTocExtension` class:
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
 | AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
 
-\* :warning: These keys are references to the same in the TocExtension. The two sets refer to
+\* :warning: These keys are references to the keys in the TocExtension. The two sets refer to
 the same data points in the data set.
 
 ### WikiLinks
@@ -561,12 +586,15 @@ The following options are available:
 
 Defined in `WikiLinkExtension` class:
 
-| Static Field        | Default Value | Description                                                                                                                                       |
-|---------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| DISABLE_RENDERING   | `false`       | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML |
-| LINK_FIRST_SYNTAX   | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax     |
-| LINK_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                        |
-| LINK_FILE_EXTENSION | `""`          | Extension to append to generated link URL                                                                                                         |
+| Static Field         | Default Value | Description                                                                                                                                             |
+|----------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DISABLE_RENDERING    | `false`       | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
+| IMAGE_LINKS          | `false`       | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
+| IMAGE_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                              |
+| IMAGE_FILE_EXTENSION | `""`          | Extension to append to generated link URL                                                                                                               |
+| LINK_FIRST_SYNTAX    | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
+| LINK_PREFIX          | `""`          | Prefix to add to the to generated link URL                                                                                                              |
+| LINK_FILE_EXTENSION  | `""`          | Extension to append to generated link URL                                                                                                               |
 
 ### YAML front matter
 
@@ -612,4 +640,5 @@ output for their corresponding nodes.
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 [Semantic Versioning]: http://semver.org/
+[Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 

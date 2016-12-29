@@ -1,4 +1,4 @@
-[TOC]: # 
+[TOC]: #
 
 ### Table of Contents
 - [Parsing Process](#parsing-process)
@@ -75,7 +75,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    added, replaced or removed. Any other nodes can also be added to the AST, however no inline
    blocks have been created at this point.
 
-    Node creation and removal should be communicated the the `ParserState` instance via its
+    Node creation and removal should be communicated to the `ParserState` instance via its
     implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
     to allow the internal parser optimization structures to be updated so that further block
     pre-processing will proceed correctly.
@@ -107,7 +107,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    the markdown element to the rendered URL.
 
     #### Node Post Processors
-    
+
     Node post processors specify the classes of nodes they want to post process, with ancestor
     exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be
     called for every AST node that matches the given criteria.
@@ -133,7 +133,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     descendants**_ since any child nodes of an unlinked node are removed from the AST.
 
     #### Document Post Processors
-    
+
     Document post processors are invoked using the `processDocument(Document)` member function
     and the returned document will be used as the document for further processing.
 
@@ -334,23 +334,23 @@ Option data keys for the `HtmlRenderer`:
     rendering:
 
     - `HEAD_TOP`
-    
+
     - `HEAD`
-    
+
     - `HEAD_CSS`
-    
+
     - `HEAD_SCRIPTS`
-    
+
     - `HEAD_BOTTOM`
-    
+
     - `BODY_TOP`
-    
+
     - `BODY`
-    
+
     - `BODY_BOTTOM`
-    
+
     - `BODY_LOAD_SCRIPTS`
-    
+
     - `BODY_SCRIPTS`
 
     `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node
@@ -426,7 +426,7 @@ Option data keys for the `HtmlRenderer`:
 
     This extra processing is not difficult to implement since the necessary member methods were
     added to the `BasedSequence` class, which used to represent all text in the AST.
-    
+
 7.  Nodes do not define `accept(Visitor)` method. Instead visitor handling is delegated via
     `VisitHandler` instances and `NodeVisitor` derived classes.
 
