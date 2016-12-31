@@ -588,6 +588,7 @@ Defined in `WikiLinkExtension` class:
 
 | Static Field         | Default Value | Description                                                                                                                                             |
 |----------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ALLOW_INLINES        | `false`       | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
 | DISABLE_RENDERING    | `false`       | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
 | IMAGE_LINKS          | `false`       | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
 | IMAGE_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                              |
