@@ -191,6 +191,8 @@ There are a few ways to configure the list parsing options:
 - item is loose if it has trailing blank line in it or its last child: `Parser.LISTS_LOOSE_WHEN_HAS_TRAILING_BLANK_LINE`, `ListOptions.looseWhenHasTrailingBlankLine`
 - all items are loose if any in the list are loose: `Parser.LISTS_AUTO_LOOSE`, `ListOptions.autoLoose`
 - auto loose list setting `Parser.LISTS_AUTO_LOOSE` only applies to simple 1 level lists: `Parser.LISTS_AUTO_LOOSE_ONE_LEVEL_LISTS`, `ListOptions.autoLooseOneLevelLists`
+- list item marker suffixes, content indent computed after suffix: `Parser.LISTS_ITEM_MARKER_SUFFIXES`, `ListOptions.itemMarkerSuffixes`
+- list item marker suffixes apply to numbered items: `Parser.LISTS_NUMBERED_ITEM_MARKER_SUFFIXED`, `ListOptions.numberedItemMarkerSuffixed`
 
 <!-- @formatter:on -->
 
@@ -444,11 +446,6 @@ Allows rendering of the markdown AST as JIRA formatted text
 
 Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 
-:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
-set data key `HtmlRenderer.TYPE` to `"JIRA"` in builder options. Not doing either one of these
-will cause all renderers that precede this extension to generate `HTML` output instead of
-`JIRA`.
-
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
 
@@ -625,11 +622,6 @@ metadata, use `YamlFrontMatterVisitor`.
 Allows rendering of the markdown AST as YouTrack formatted text
 
 Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`.
-
-:warning: You have to set this extension as the first one in the HtmlRenderer extension list or
-set data key `HtmlRenderer.TYPE` to `"YOUTRACK"` in builder options. Not doing either one of
-these will cause all renderers that precede this extension to generate `HTML` output instead of
-`YOUTRACK`.
 
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
