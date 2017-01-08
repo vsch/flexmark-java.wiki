@@ -1,12 +1,15 @@
 #### Parse and render to HTML
 
+Source:
+[BasicSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/BasicSample.java)
+
 ```java
 package com.vladsch.flexmark.samples;
 
 import com.vladsch.flexmark.ast.Node;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.parser.ParserEmulationFamily;
+import com.vladsch.flexmark.parser.ParserEmulationProfile;
 import com.vladsch.flexmark.util.options.MutableDataHolder;
 import com.vladsch.flexmark.util.options.MutableDataSet;
 
@@ -20,9 +23,7 @@ public class BasicSample {
 
     void kramdown() {
         MutableDataHolder options = new MutableDataSet();
-        
-        // configure for kramdown family
-        options.setFrom(ParserEmulationFamily.KRAMDOWN.getOptions());
+        options.setFrom(ParserEmulationProfile.KRAMDOWN);
 
         Parser parser = Parser.builder(options).build();
         HtmlRenderer renderer = HtmlRenderer.builder(options).build();
@@ -33,21 +34,7 @@ public class BasicSample {
 
     void multiMarkdown() {
         MutableDataHolder options = new MutableDataSet();
-
-        // configure for MultiMarkdown differences from FixedIndent family
-        options.setFrom(ParserEmulationFamily.FIXED_INDENT.getOptions()
-                .setAutoLoose(true)
-                .setAutoLooseOneLevelLists(true)
-                .setItemMarkerSpace(false)
-                .setLooseWhenBlankFollowsItemParagraph(true)
-                .setLooseWhenHasTrailingBlankLine(false))
-                
-                // Other compatibility options, outside of lists
-                .set(HtmlRenderer.RENDER_HEADER_ID, true)
-                .set(HtmlRenderer.HEADER_ID_GENERATOR_RESOLVE_DUPES, false)
-                .set(HtmlRenderer.HEADER_ID_GENERATOR_TO_DASH_CHARS, "")
-                .set(HtmlRenderer.HEADER_ID_GENERATOR_NO_DUPED_DASHES, true)
-                .set(HtmlRenderer.SOFT_BREAK, " ");
+        options.setFrom(ParserEmulationProfile.MULTI_MARKDOWN);
 
         Parser parser = Parser.builder(options).build();
         HtmlRenderer renderer = HtmlRenderer.builder(options).build();
@@ -58,9 +45,7 @@ public class BasicSample {
 
     void markdown() {
         MutableDataHolder options = new MutableDataSet();
-
-        // configure for Markdown.pl family
-        options.setFrom(ParserEmulationFamily.MARKDOWN.getOptions());
+        options.setFrom(ParserEmulationProfile.MARKDOWN);
 
         Parser parser = Parser.builder(options).build();
         HtmlRenderer renderer = HtmlRenderer.builder(options).build();
@@ -79,6 +64,9 @@ Note that this library does not try to sanitize the resulting HTML; that is the 
 of the caller.
 
 #### Use a visitor to process parsed nodes
+
+Source:
+[VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/VisitorSample.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -114,6 +102,92 @@ public class VisitorSample {
         Node document = parser.parse("Example\n=======\n\nSome more text");
 
         System.out.println(wordCount);  // 4
+    }
+}
+```
+
+#### Customize HTML attributes via Attribute Provider
+
+Source:
+[AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/AttributeProviderSample.java)
+
+```java
+package com.vladsch.flexmark.samples;
+
+import com.vladsch.flexmark.Extension;
+import com.vladsch.flexmark.ast.AutoLink;
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
+import com.vladsch.flexmark.html.AttributeProvider;
+import com.vladsch.flexmark.html.AttributeProviderFactory;
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.html.IndependentAttributeProviderFactory;
+import com.vladsch.flexmark.html.renderer.AttributablePart;
+import com.vladsch.flexmark.html.renderer.NodeRendererContext;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.util.html.Attributes;
+import com.vladsch.flexmark.util.options.MutableDataHolder;
+import com.vladsch.flexmark.util.options.MutableDataSet;
+
+import java.util.Arrays;
+
+public class AttributeProviderSample {
+    static class SampleExtension implements HtmlRenderer.HtmlRendererExtension {
+        @Override
+        public void rendererOptions(final MutableDataHolder options) {
+            // add any configuration settings to options you want to apply to everything, here
+        }
+
+        @Override
+        public void extend(final HtmlRenderer.Builder rendererBuilder, final String rendererType) {
+            rendererBuilder.attributeProviderFactory(SampleAttributeProvider.Factory());
+        }
+
+        static SampleExtension create() {
+            return new SampleExtension();
+        }
+    }
+
+    static class SampleAttributeProvider implements AttributeProvider {
+        @Override
+        public void setAttributes(final Node node, final AttributablePart part, final Attributes attributes) {
+            if (node instanceof AutoLink && part == AttributablePart.LINK) {
+                // Put info in custom attribute instead
+                attributes.replaceValue("class", "my-autolink-class");
+            }
+        }
+
+        static AttributeProviderFactory Factory() {
+            return new IndependentAttributeProviderFactory() {
+                @Override
+                public AttributeProvider create(NodeRendererContext context) {
+                    //noinspection ReturnOfInnerClass
+                    return new SampleAttributeProvider();
+                }
+            };
+        }
+    }
+
+    static String commonMark(String markdown) {
+        MutableDataHolder options = new MutableDataSet();
+        options.set(Parser.EXTENSIONS, Arrays.asList(new Extension[] { AutolinkExtension.create(), SampleExtension.create() }));
+
+        // change soft break to hard break
+        options.set(HtmlRenderer.SOFT_BREAK, "<br/>");
+
+        Parser parser = Parser.builder(options).build();
+        Node document = parser.parse(markdown);
+        HtmlRenderer renderer = HtmlRenderer.builder(options).build();
+        final String html = renderer.render(document);
+        return html;
+    }
+
+    public static void main(String[] args) {
+        String html = commonMark("http://github.com/vsch/flexmark-java");
+        System.out.println(html); // output: <p><a href="http://github.com/vsch/flexmark-java" class="my-autolink-class">http://github.com/vsch/flexmark-java</a></p>
+
+        html = commonMark("hello\nworld");
+        System.out.println(html); // output: <p>hello<br/>world</p>
     }
 }
 ```

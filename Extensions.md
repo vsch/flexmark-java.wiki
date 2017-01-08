@@ -36,7 +36,7 @@ your prefer. First, add an additional dependency (see [Maven Central] for others
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-ext-tables</artifactId>
-    <version>0.7.0</version>
+    <version>0.11.0</version>
 </dependency>
 ```
 
@@ -46,9 +46,11 @@ Configure the extension on the builders:
 import com.vladsch.flexmark.ext.tables.TablesExtension;
 
 class SomeClass {
-    List<Extension> extensions = Arrays.asList(TablesExtension.create());
-    Parser parser = Parser.builder().extensions(extensions).build();
-    HtmlRenderer renderer = HtmlRenderer.builder().extensions(extensions).build();
+    static final MutableDataHolder OPTIONS = new MutableDataSet()
+                .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()));
+    
+    Parser parser = Parser.builder(options).build();
+    HtmlRenderer renderer = HtmlRenderer.builder(options).build();
 }
 ```
 
@@ -76,6 +78,7 @@ public class SomeClass {
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
+            
             // for full GFM table compatibility add the following table extension options:
             .set(TablesExtension.COLUMN_SPANS, false)
             .set(TablesExtension.APPEND_MISSING_COLUMNS, true)
@@ -120,12 +123,17 @@ Defined in `Parser` class:
 <!-- @formatter:off -->
 
 - `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
-- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
-- `BLOCK_QUOTE_PARSER` : default `true` enable parsing of block quotes
-- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false` block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard
+- `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`, when `true` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
+- `BLOCK_QUOTE_PARSER` : default `true`, when `true` parsing of block quotes is enabled
+- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
+- `BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
+- `BLOCK_QUOTE_INTERRUPTS_PARAGRAPH` : default `true`, when `true` block quote can interrupt a paragraph, else needs blank line before
+- `BLOCK_QUOTE_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes can interrupt list item text, else need blank line before to be included in list items
+- `BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
 - `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.
 - `FENCED_CODE_BLOCK_PARSER` : default `true` enable parsing of fenced code blocks
 - `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used.
+- `HEADING_CAN_INTERRUPT_ITEM_PARAGRAPH` : default `true` allow headings to interrupt list item paragraphs
 - `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true
 - `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `HEADING_PARSER` : default `true` enable parsing of headings
@@ -140,7 +148,7 @@ Defined in `Parser` class:
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
 - `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
-  ![](something?
+  ![](someURL?
   ......
   )
   as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)`
@@ -160,17 +168,20 @@ CommonMark there was no hard specification for parsing lists and every implement
 artistic license with how it determines what the list should look like.
 
 `flexmark-java` implements four parser families based on their list processing characteristics.
-In addition to `ParserEmulationFamily` setting, each of the families has a standard set of
+In addition to `ParserEmulationProfile` setting, each of the families has a standard set of
 common options that control list processing, with defaults set by each but modifiable by the end
 user.
 
 There are a few ways to configure the list parsing options:
 
-1. first via individual keys
-2. by configuring an instance of `MutableListOptions` and then passing it to
-   `MutableDataHolder.setFrom(MutableDataSetter)`
-3. start with the `ParserEmulationFamily.getOptions()` and modify defaults for the family and
+1. the recommended way is to apply `ParserEmulationProfile` to options via
+   `MutableDataHolder.setFrom(ParserEmulationProfile)` to have all options configured for a
+   particular parser.
+2. start with the `ParserEmulationProfile.getOptions()` and modify defaults for the family and
    then pass it to `MutableDataHolder.setFrom(MutableDataSetter)`
+3. by configuring an instance of `MutableListOptions` and then passing it to
+   `MutableDataHolder.setFrom(MutableDataSetter)`
+4. first via individual keys
 
 ##### List Item Options
 
@@ -185,10 +196,11 @@ There are a few ways to configure the list parsing options:
 - bullet or ordered item delimiter mismatch starts a new list: `Parser.LISTS_DELIMITER_MISMATCH_TO_NEW_LIST`, `ListOptions.delimiterMismatchToNewList`
 - ordered items only with `.` after digit, otherwise `)` is also allowed: `Parser.LISTS_ORDERED_ITEM_DOT_ONLY`, `ListOptions.orderedItemDotOnly`
 - first ordered item prefix sets start number of list: `Parser.LISTS_ORDERED_LIST_MANUAL_START`, `ListOptions.orderedListManualStart`
-- item is loose if it contains a blank line after its item text: `Parser.LISTS_LOOSE_WHEN_BLANK_FOLLOWS_ITEM_PARAGRAPH`, `ListOptions.looseWhenBlankFollowsItemParagraph`
-- item is loose if it or previous item is loose: `Parser.LISTS_LOOSE_ON_PREV_LOOSE_ITEM`, `ListOptions.looseOnPrevLooseItem`
+- item is loose if it contains a blank line after its item text: `Parser.LISTS_LOOSE_WHEN_BLANK_LINE_FOLLOWS_ITEM_PARAGRAPH`, `ListOptions.looseWhenBlankLineFollowsItemParagraph`
+- item is loose if it is first item and has trailing blank line or if previous item has a trailing blank line: `Parser.LISTS_LOOSE_WHEN_PREV_HAS_TRAILING_BLANK_LINE`, `ListOptions.looseWhenPrevHasTrailingBlankLine`
 - item is loose if it has loose sub-item: `Parser.LISTS_LOOSE_WHEN_HAS_LOOSE_SUB_ITEM`, `ListOptions.looseWhenHasLooseSubItem`
 - item is loose if it has trailing blank line in it or its last child: `Parser.LISTS_LOOSE_WHEN_HAS_TRAILING_BLANK_LINE`, `ListOptions.looseWhenHasTrailingBlankLine`
+- item is loose if it has non-list children: `Parser.LISTS_LOOSE_WHEN_HAS_NON_LIST_CHILDREN`, `ListOptions.looseWhenHasNonListChildren`
 - all items are loose if any in the list are loose: `Parser.LISTS_AUTO_LOOSE`, `ListOptions.autoLoose`
 - auto loose list setting `Parser.LISTS_AUTO_LOOSE` only applies to simple 1 level lists: `Parser.LISTS_AUTO_LOOSE_ONE_LEVEL_LISTS`, `ListOptions.autoLooseOneLevelLists`
 - list item marker suffixes, content indent computed after suffix: `Parser.LISTS_ITEM_MARKER_SUFFIXES`, `ListOptions.itemMarkerSuffixes`
@@ -351,8 +363,10 @@ Defined in `DefinitionExtension` class:
 | MARKER_SPACES | `1`           | minimum number of spaces after definition item marker for valid definition item |
 | TILDE_MARKER  | `true`        | enable use of `~` as definition item marker                                     |
 
-:information_source: this extension uses list parsing and indentation rules and will its best to align list
-item and definition item parsing according to selected options.
+:information_source: this extension uses list parsing and indentation rules and will its best to
+align list item and definition item parsing according to selected options. For non-fixed indent
+family of parsers will use the definition item content indent column for sub-items, otherwise
+uses the `Parser.LISTS_ITEM_INDENT` value for sub-items.
 
 Wiki: [[Definition List Extension]]
 
@@ -424,18 +438,18 @@ The following options are available:
 
 Defined in `TaskListExtension` class:
 
-| Static Field               | Default Value                                                                                                                                                                                 | Description                                                                         |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ITEM_DONE_MARKER           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
-| ITEM_NOT_DONE_MARKER       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
-| ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
-| LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
-| PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+| Static Field         | Default Value                                                                                                                                                                                 | Description                                                                         |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
+| ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
+| ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
+| LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
+| PARAGRAPH_CLASS      | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
 
 ### Ins
 
-Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you++`, `you` will be
-rendered as inserted text.
+Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you++`, `you` will
+be rendered as inserted text.
 
 Use class `InsExtension` in artifact `flexmark-ext-ins`.
 
@@ -515,24 +529,24 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
 1. `style` consists of space separated list of options:
 
-    - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
-      is to include heading levels 2 and 3. Examples:
-        - `levels=4` include levels 2,3 and 4
-        - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
-        - `levels=2-4,5` include levels 2,3,4 and 5
-        - `levels=1,3` include levels 1 and 3
+   - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
+     is to include heading levels 2 and 3. Examples:
+     - `levels=4` include levels 2,3 and 4
+     - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
+     - `levels=2-4,5` include levels 2,3,4 and 5
+     - `levels=1,3` include levels 1 and 3
 
-    - `html` simulated TOC only, generate HTML version of the TOC content
+   - `html` simulated TOC only, generate HTML version of the TOC content
 
-    - `markdown` simulated TOC only, generate Markdown version of the TOC content
+   - `markdown` simulated TOC only, generate Markdown version of the TOC content
 
-    - `text` to only include the text of the heading
+   - `text` to only include the text of the heading
 
-    - `formatted` to include text and inline formatting
+   - `formatted` to include text and inline formatting
 
-    - `bullet` to use a bullet list for the TOC items
+   - `bullet` to use a bullet list for the TOC items
 
-    - `numbered` to use a numbered list for TOC items
+   - `numbered` to use a numbered list for TOC items
 
 2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
    heading will be generated for the table of contents. `#` prefix in the title will specify the
@@ -551,7 +565,7 @@ Defined in `TocExtension` class:
 
 | Static Field | Default Value | Description                                                                                                                                |
 |--------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS       | `0x00C0`        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
+| LEVELS       | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
 | IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                          |
 | IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                         |
 
@@ -559,7 +573,7 @@ Defined in `SimTocExtension` class:
 
 | Static Field        | Default Value | Description                                                                                                                                              |
 |---------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| * LEVELS            | `0x00C0`        | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
+| * LEVELS            | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
 | * IS_TEXT_ONLY      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
 | * IS_NUMBERED       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
 | IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
@@ -622,15 +636,15 @@ Allows rendering of the markdown AST as YouTrack formatted text
 
 Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`.
 
-No options are defined. Extensions that do no support JIRA formatting will not generate any
+No options are defined. Extensions that do no support YouTrack formatting will not generate any
 output for their corresponding nodes.
 
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
+[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+[Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [autolink-java]: https://github.com/robinst/autolink-java
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [CommonMark]: http://commonmark.org/
 [Markdown]: https://daringfireball.net/projects/markdown/
-[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 [Semantic Versioning]: http://semver.org/
-[Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 

@@ -39,7 +39,7 @@ with the following features:
 - Android compatibility to be added
 - No attempt is made to keep API backward compatibility to the original project.
 
-    The API has stabilized but some changes may be necessary before 1.0 release.
+  API is changing and will continue to evolve before 1.0 release.
 
 ### Feature Comparison
 
@@ -112,7 +112,6 @@ processor families and individual processor variations:
 - [x] FixedIndent
       - [x] [MultiMarkdown]
       - [x] [pegdown]
-      - [ ] [pandoc]
 - [x] [Kramdown]
       - [x] [GitHub Flavoured Markdown] aka GitHub Document Markdown
       - [ ] GitHub Docs

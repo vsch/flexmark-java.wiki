@@ -1,11 +1,9 @@
-I realized that previous results had the code running commonmark-java and flexmark-java
-parsing and rendering, while intellij-markdown and pegdown were only running parsing. Also,
-commonmark-java was only running with ext-gfm-tables but to make it more fair to pegdown I
-added ext-gfm-strikethrough and disabled auto-link extension for all parsers that have the
-option since it causes significant parser slow-down for all parsers:
+To make it more fair to pegdown I added ext-gfm-strikethrough and disabled auto-link extension
+for all parsers that have the option since it causes significant parser slow-down for all
+parsers:
 
-I also added a flexmark-java configured with all extensions, except for auto-links, for an
-idea of how extra extensions affect performance.
+I also added a flexmark-java configured with all extensions, except for auto-links, for an idea
+of how extra extensions affect performance.
 
 | File             | commonmark-java | flexmark-java | flexmark-java-all | intellij-markdown |   pegdown |
 |:-----------------|----------------:|--------------:|------------------:|------------------:|----------:|
@@ -47,26 +45,27 @@ Ratios of above:
 | overall          |            0.67 |          1.00 |              1.06 |             11.03 |     25.16 |
 
 * [VERSION.md] is the version log file I use for Markdown Navigator
-* [commonMarkSpec.md] is a 33k line file used in [intellij-markdown] test suite for
-  performance evaluation.
+* [commonMarkSpec.md] is a 33k line file used in [intellij-markdown] test suite for performance
+  evaluation.
 * [spec.txt] commonmark spec markdown file in the [commonmark-java] project
 * [hang-pegdown.md] is a file containing a single line of 17 characters `[[[[[[[[[[[[[[[[[`
   which causes pegdown to go into a hyper-exponential parse time.
-* [hang-pegdown2.md] a file containing a single line of 18 characters `[[[[[[[[[[[[[[[[[[`
-  which causes pegdown to go into a hyper-exponential parse time.
-* [wrap.md] is a file I was using to test wrap on typing performance only to discover that
-  it has nothing to do with the wrap on typing code when 0.1 seconds is taken by pegdown to
-  parse the file. In the plugin the parsing may happen more than once: syntax highlighter
-  pass, psi tree building pass, external annotator.
+* [hang-pegdown2.md] a file containing a single line of 18 characters `[[[[[[[[[[[[[[[[[[` which
+  causes pegdown to go into a hyper-exponential parse time.
+* [wrap.md] is a file I was using to test wrap on typing performance only to discover that it
+  has nothing to do with the wrap on typing code when 0.1 seconds is taken by pegdown to parse
+  the file. In the plugin the parsing may happen more than once: syntax highlighter pass, psi
+  tree building pass, external annotator.
 * markdown_example.md a file with 10,000+ lines containing 500kB+ of text.
 * [table.md] is a file with a fairly large table to test table parsing performance
 
-[commonmark-java]: https://github.com/atlassian/commonmark-java
+[VERSION.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/VERSION.md
 [commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
+[commonmark-java]: https://github.com/atlassian/commonmark-java
 [hang-pegdown.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown.md
 [hang-pegdown2.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown2.md
+[intellij-markdown]: https://github.com/valich/intellij-markdown
 [spec.txt]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/spec.md
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
-[VERSION.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/VERSION.md
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
-[intellij-markdown]: https://github.com/valich/intellij-markdown 
+

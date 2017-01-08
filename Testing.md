@@ -1,28 +1,27 @@
-The commonmark spec.txt file is an excellent format which provides the narrative
-description, source and generated HTML. It is a format against which to run parser
-compliance tests.
+The commonmark spec.txt file is an excellent format which provides the narrative description,
+source and generated HTML. It is a format against which to run parser compliance tests.
 
 The format of this file was modified to add AST output to allow testing of the generated AST
 which is crucial for using this parser for syntax highlighting. All test util classes were
 modified to handle the original format and the extended format.
 
 To allow testing of parser options and extensions, the format was extended to specify which
-options should be used in running the test. The test subclass must provide a mapping from
-the option string to a test specific options set. This allows a single test spec file to be
-used to test more than one parser configuration.
+options should be used in running the test. The test subclass must provide a mapping from the
+option string to a test specific options set. This allows a single test spec file to be used to
+test more than one parser configuration.
 
-In all cases the original format is supported and the original spec.txt file is used to
-validate parser compliance.
+In all cases the original format is supported and the original spec.txt file is used to validate
+parser compliance.
 
 `ComboSpecTestCase` class which combines the functionality of `SpecTestCase` and
-`FullSpecTestCase`. Only one test class per extension is needed if all the tests can be done
-via a spec.txt file.   
+`FullSpecTestCase`. Only one test class per extension is needed if all the tests can be done via
+a spec.txt file.
 
 `FullSpecTestCase` regenerates the spec text with the expected HTML and AST replaced by the
 parser generated results then asserting that this is equal to the original, in addition to
-running the individual tests. This allows comparing compliance to full spec in one place and
-in the case of running the tests in JetBrains IDEA, makes it easy to copy generated results
-to the expected inputs to make creating and updating expected results easier.....
+running the individual tests. This allows comparing compliance to full spec in one place and in
+the case of running the tests in JetBrains IDEA, makes it easy to copy generated results to the
+expected inputs to make creating and updating expected results easier.....
 
 If the spec file does not have an AST section then the expected AST will not be generated or
 validated, nor will it be present in the generated full file result.
@@ -34,22 +33,28 @@ format:
 
 - all text in the start line of an example, between `example` and end of line is ignored
 
-- if the start example line end in: `options(....)` then the text between `()` is used as
-  the option set identifier, leading and trailing blanks of the identifier are ignored. If
-  the resulting identifier is empty then default parser configuration will be used.
+- if the start example line ends in: `options(....)` then the text between `()` is used as the
+  option set identifier, leading and trailing blanks of the identifier are ignored. If the
+  resulting identifier is empty then default parser configuration will be used.
 
-    The string in options is taken as a comma separated list, spaces are trimmed off. If
-    more than one option is present then the combination of the DataHolder contents will be
-    used to run the test case.
+  The string in options is taken as a comma separated list, spaces are trimmed off. If more than
+  one option is present then the combination of the DataHolder contents will be used to run the
+  test case.
 
-    If the same key is set in two options, the value assigned to the one coming later in the
-    list will be used.
+  If the same key is set in two options, the value assigned to the one coming later in the list
+  will be used.
 
-    :warning: Option `ignore` is processed by the base class and if present will result in
-    an AssumptionViolatedException being thrown causing the test case to be ignored.
+  :warning: Option `IGNORE` is processed by the base class and if present will result in an
+  AssumptionViolatedException being thrown causing the test case to be ignored.
 
-- `FullSpecTestCase` will add `Section`, example number and any options provided in the
-  original spec file.  
+  Option `FAIL` is processed by the base class and if present will result in an expectation of
+  failed comparison to be thrown by the example.
+
+  Option `NO_FILE_EOL` is the default and will remove the trailing EOL from example source if it
+  is not preceded by a blank line. `FILE_EOL` can be used to disable this behaviour.
+
+- `FullSpecTestCase` will add `Section`, example number and any options provided in the original
+  spec file.
 
 Sample spec examples with and without the `options()` clause
 
@@ -97,19 +102,18 @@ Sample spec examples with and without the `options()` clause
       Reference[33, 45] refOpen:[33, 34, "["] ref:[34, 37, "ref"] refClose:[37, 39, "]:"] urlOpen:[0, 0] url:[40, 45, "/url3"] urlClose:[0, 0] titleOpen:[0, 0] title:[0, 0] titleClose:[0, 0]
     ````````````````````````````````
 
-The first part is the markdown source, the expected HTML is separated by single `.` on the
-line. Expected AST is added as a third part to the original spec.txt, also separated by a
-single `.` on the line.  
+The first part is the markdown source, the expected HTML is separated by single `.` on the line.
+Expected AST is added as a third part to the original spec.txt, also separated by a single `.`
+on the line.
 
-The best way to create a test for an extension is to start with a copy of an existing one
-and modify the markdown source for the extension, deleting the expected HTML and AST text
-but leaving the `.` separator lines. Running the `FullSpecTestCase` derived test will create
-a full spec file with all section filled in with actual results. These should be validated
-then copied to the spec file.
+The best way to create a test for an extension is to start with a copy of an existing one and
+modify the markdown source for the extension, deleting the expected HTML and AST text but
+leaving the `.` separator lines. Running the `FullSpecTestCase` derived test will create a full
+spec file with all section filled in with actual results. These should be validated then copied
+to the spec file.
 
-The options are passed to the test class `options(String optionSet)` method with a
-`DataHolder` return value which will be used to run the example for which this option was
-provided.
+The options are passed to the test class `options(String optionSet)` method with a `DataHolder`
+return value which will be used to run the example for which this option was provided.
 
 ```java
 public class ComboCustomSpecTest extends ComboSpecTestCase {
