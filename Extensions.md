@@ -21,6 +21,7 @@
     - [Tables](#tables)
     - [Table of Contents](#table-of-contents)
     - [WikiLinks](#wikilinks)
+    - [XWiki Macro Extension](#xwiki-macro-extension)
     - [YAML front matter](#yaml-front-matter)
     - [YouTrack-Converter](#youtrack-converter)
 
@@ -48,7 +49,7 @@ import com.vladsch.flexmark.ext.tables.TablesExtension;
 class SomeClass {
     static final MutableDataHolder OPTIONS = new MutableDataSet()
                 .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()));
-    
+
     Parser parser = Parser.builder(options).build();
     HtmlRenderer renderer = HtmlRenderer.builder(options).build();
 }
@@ -78,7 +79,7 @@ public class SomeClass {
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
-            
+
             // for full GFM table compatibility add the following table extension options:
             .set(TablesExtension.COLUMN_SPANS, false)
             .set(TablesExtension.APPEND_MISSING_COLUMNS, true)
@@ -586,9 +587,7 @@ the same data points in the data set.
 
 ### WikiLinks
 
-Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
-handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
+Enables wiki links `[[page reference]]` and optionally wiki images `![[image reference]]`
 
 Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
@@ -606,6 +605,23 @@ Defined in `WikiLinkExtension` class:
 | LINK_FIRST_SYNTAX    | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
 | LINK_PREFIX          | `""`          | Prefix to add to the to generated link URL                                                                                                              |
 | LINK_FILE_EXTENSION  | `""`          | Extension to append to generated link URL                                                                                                               |
+
+### XWiki Macro Extension
+
+Application provided macros of the form `{{macroName}}content{{/macroName}}` or the block macro
+form:
+
+```markdown
+{{macroName}}
+content
+{{/macroName}}
+```
+
+Use class `MacroExtension` in artifact `flexmark-ext-xwiki-macros`.
+
+The following options are available:
+
+Defined in `WikiLinkExtension` class:
 
 ### YAML front matter
 
