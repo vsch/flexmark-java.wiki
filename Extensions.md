@@ -15,6 +15,7 @@
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
     - [Ins](#ins)
+    - [Jekyll Tags](#jekyll-tags)
     - [Jira-Converter](#jira-converter)
     - [Spec Example](#spec-example)
     - [Superscript](#superscript)
@@ -254,6 +255,7 @@ Defined in `HtmlRenderer` class:
 | INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                                                            |
 | FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty                                                  |
 | PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                                                                    |
+| RECHECK_UNDEFINED_REFERENCES      | `false`                         | Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing    |
 | RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                                                                        |
 | SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                                                                |
 | SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset`                                             |
@@ -453,6 +455,31 @@ Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you+
 be rendered as inserted text.
 
 Use class `InsExtension` in artifact `flexmark-ext-ins`.
+
+### Jekyll Tags
+
+Allows rendering of Jekyll `{% tag %}` with and without parameters.
+
+Use class `JekyllTagExtension` in artifact `flexmark-ext-jekyll-tag`.
+
+:information_source: you can process the include tags and add the content of these files to the
+`INCLUDED_HTML` map so that the content is rendered. If the included content starts off as
+Markdown and may contain references that are used by the document which includes the file, then
+you can transfer the references from the included document to the including document using the
+`Parser.transferReferences(Document, Document)`
+
+The following options are available:
+
+Defined in `JekyllTagExtension` class:
+
+| Static Field       | Default Value                | Description                                                                                            |
+|--------------------|------------------------------|--------------------------------------------------------------------------------------------------------|
+| ENABLE_INLINE_TAGS | `true`                       | parse inline tags.                                                                                     |
+| ENABLE_BLOCK_TAGS  | `true`                       | parse block tags.                                                                                      |
+| ENABLE_RENDERING   | `false`                      | render tags as text                                                                                    |
+| INCLUDED_HTML      | `(Map<String, String>)null`  | map of include tag parameter string to HTML content to be used to replace the tag element in rendering |
+| LIST_INCLUDES_ONLY | `true`                       | only add include tags to TAG_LIST if true, else add all tags                                           |
+| TAG_LIST           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
 
 ### Jira-Converter
 
