@@ -151,6 +151,12 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
     determines inheritance by looking back at the `getParent()` function of a node this becomes
     very inefficient on large documents.
 
+7. Include File Support allows extensions to copy their custom reference defining elements from
+   included document to the including document so that any included custom elements requiring
+   definition of these references will be resolved correctly before rendering. This is an
+   optional step that should be performed by the application between parsing the document and
+   rendering it. See [Include Markdown and HTML content with Jekyll Tag Extension]
+
 ### Source Tracking
 
 To track source location in the AST, all parsing is performed using `BasedSequence` class which
@@ -593,3 +599,6 @@ a `Runnable` argument for handling child node output.
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 
+
+
+[Include Markdown and HTML content with Jekyll Tag Extension]: Usage#include-markdown-and-html-content-with-jekyll-tag-extension
