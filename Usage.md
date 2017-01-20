@@ -3,11 +3,10 @@
 - [Parse and render to HTML](#parse-and-render-to-html)
 - [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
 - [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
-- [Include Markdown and HTML content with Jekyll Tag Extension](#include-markdown-and-html-content-with-jekyll-tag-extension)
-- [API documentation](#api-documentation)
+- [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
 
 
-#### Parse and render to HTML
+### Parse and render to HTML
 
 Source:
 [BasicSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/BasicSample.java)
@@ -72,7 +71,7 @@ HTML tags and blocks. For all available options, see methods on the builders.
 Note that this library does not try to sanitize the resulting HTML; that is the responsibility
 of the caller.
 
-#### Use a visitor to process parsed nodes
+### Use a visitor to process parsed nodes
 
 Source:
 [VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/VisitorSample.java)
@@ -115,7 +114,7 @@ public class VisitorSample {
 }
 ```
 
-#### Customize HTML attributes via Attribute Provider
+### Customize HTML attributes via Attribute Provider
 
 Source:
 [AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/AttributeProviderSample.java)
@@ -201,7 +200,7 @@ public class AttributeProviderSample {
 }
 ```
 
-#### Include Markdown and HTML content with Jekyll Tag Extension
+### Include Markdown and HTML File Content
 
 Source:
 [JekyllIncludeFileSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/JekyllIncludeFileSample.java)
@@ -221,9 +220,9 @@ Markdown include sample is effectively:
 
   ```markdown
   ## Included Heading
-                 
+
   Included paragraph
-  
+
   [ref]: http://example.com
   ```
 
@@ -231,9 +230,9 @@ Markdown include sample is effectively:
 
   ```markdown
   http://github.com/vsch/flexmark-java
-  
+
   [ref]
-  
+
   {% include test.md %}
   ```
 
@@ -258,9 +257,9 @@ Raw content include sample is effectively:
 
   ```markdown
   http://github.com/vsch/flexmark-java
-  
+
   [ref]
-  
+
   {% include test.html %}
   ```
 
@@ -386,8 +385,10 @@ public class JekyllIncludeFileSample {
 }
 ```
 
+<!--
 ### API documentation
 
 Javadocs are not available online <!--on
 [javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).-->
+ -->
 

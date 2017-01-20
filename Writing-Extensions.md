@@ -8,6 +8,7 @@
     - [Parser](#parser)
     - [Renderer](#renderer)
 
+
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
 builder objects can be configured with a list of extensions. Because extensions are optional,
 they live in separate artifacts, so additional dependencies need to be added as well.
@@ -25,60 +26,60 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    line begins a block they recognize as one they create. Any lines not claimed by some block
    parser are claimed by the core `ParagraphParser`.
 
-    A block parser can claim lines currently accumulated by the paragraph parser with the
-    ability to replace it as the currently active parser.
+   A block parser can claim lines currently accumulated by the paragraph parser with the ability
+   to replace it as the currently active parser.
 
 2. Paragraph blocks are processed to remove leading **lines** that are should not be processed
    as text. For example link references are processed and removed from the paragraphs. **Only
    full lines** should be processed at this step. Partial removal of text should be done at the
    next step.
 
-    The inline parser instance is available to blocks at this time to allow them to use the API
-    to help process the text. Processors that require inline processing of their contents should
-    be run after the core reference link paragraph processor, otherwise some link refs will not
-    be recognized because they are not defined yet. A custom processor factory should return
-    `ReferencePreProcessorFactory.class` from `getAfterDependents()`. Similarly, if a paragraph
-    processor needs to run before another pre-processor then it should return the processor's
-    factory class from `getBeforeDependents()`.
+   The inline parser instance is available to blocks at this time to allow them to use the API
+   to help process the text. Processors that require inline processing of their contents should
+   be run after the core reference link paragraph processor, otherwise some link refs will not
+   be recognized because they are not defined yet. A custom processor factory should return
+   `ReferencePreProcessorFactory.class` from `getAfterDependents()`. Similarly, if a paragraph
+   processor needs to run before another pre-processor then it should return the processor's
+   factory class from `getBeforeDependents()`.
 
-    Any circular dependencies will cause an `IllegalStateException()` to be thrown during
-    builder preparation stage.
+   Any circular dependencies will cause an `IllegalStateException()` to be thrown during builder
+   preparation stage.
 
-    The paragraph pre-processing is divided into stages of paragraph pre-processors to allow for
-    dependencies to be respected.
+   The paragraph pre-processing is divided into stages of paragraph pre-processors to allow for
+   dependencies to be respected.
 
-    Paragraph pre-processors can also report that they `affectsGlobalStat()`, which means that
-    some document properties are affected by the result of their processing. For example,
-    `ReferencePreProcessorFactory` does so because reference link definitions affect the
-    `REFERENCES` node repository.
+   Paragraph pre-processors can also report that they `affectsGlobalStat()`, which means that
+   some document properties are affected by the result of their processing. For example,
+   `ReferencePreProcessorFactory` does so because reference link definitions affect the
+   `REFERENCES` node repository.
 
-    Since a global processor will be run on all the paragraphs in the document before one of its
-    dependents is allowed to process any paragraphs, global processors will be the only
-    processor in their respective pre-processing stage.
+   Since a global processor will be run on all the paragraphs in the document before one of its
+   dependents is allowed to process any paragraphs, global processors will be the only processor
+   in their respective pre-processing stage.
 
-    Non global processors within the same stage will be run sequentially on each paragraph block
-    until no more changes to the paragraph are made. This means that non-global processors of
-    the same stage are allowed to have intermixed content, while global ones will only be run
-    once for each paragraph. Non-global processors dependent on one or more global processors
-    will be run at the first available stage after all their global dependencies have completed
-    processing.
+   Non global processors within the same stage will be run sequentially on each paragraph block
+   until no more changes to the paragraph are made. This means that non-global processors of the
+   same stage are allowed to have intermixed content, while global ones will only be run once
+   for each paragraph. Non-global processors dependent on one or more global processors will be
+   run at the first available stage after all their global dependencies have completed
+   processing.
 
-    The order of pre-processors within a stage will be based on dependencies between processors
-    and where not so constrained on the registration order of their corresponding extensions.
+   The order of pre-processors within a stage will be based on dependencies between processors
+   and where not so constrained on the registration order of their corresponding extensions.
 
-    :warning: It is best to implement the desired customization by using block parsers rather
-    than paragraph pre-processors. Use the latter only if proper interpretation is not possible
-    without using the inline parser API. Using the inline parser API during block parsing is a
-    serious performance issue.
+   :warning: It is best to implement the desired customization by using block parsers rather
+   than paragraph pre-processors. Use the latter only if proper interpretation is not possible
+   without using the inline parser API. Using the inline parser API during block parsing is a
+   serious performance issue.
 
 3. Block pre processing is strictly for custom processors. At this point block nodes can be
    added, replaced or removed. Any other nodes can also be added to the AST, however no inline
    blocks have been created at this point.
 
-    Node creation and removal should be communicated to the `ParserState` instance via its
-    implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
-    to allow the internal parser optimization structures to be updated so that further block
-    pre-processing will proceed correctly.
+   Node creation and removal should be communicated to the `ParserState` instance via its
+   implementation of the `BlockParserTracker` and `BlockTracker` interfaces. This is necessary
+   to allow the internal parser optimization structures to be updated so that further block
+   pre-processing will proceed correctly.
 
 4. During inline processing each block is given the chance to process inline elements contained
    in its text node or nodes. There are two types of customizations available at this step: link
@@ -86,15 +87,15 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    end character to determine their span. Delimiters may be nested and have a minimum and
    maximum level of nesting.
 
-    Link ref processors are responsible for processing custom elements that are recognized as
-    possible link refs, ie. they are delimited by `![` or `[` and terminated by `]`. Link ref
-    processors determine whether brackets can be nested, whether the `!` should be processed as
-    text or part of their node and determine whether they accept the potential link ref text as
-    their node. Full text, `![]` or `[]` is given for approval to give maximum flexibility on
-    handling contained white space.
+   Link ref processors are responsible for processing custom elements that are recognized as
+   possible link refs, ie. they are delimited by `![` or `[` and terminated by `]`. Link ref
+   processors determine whether brackets can be nested, whether the `!` should be processed as
+   text or part of their node and determine whether they accept the potential link ref text as
+   their node. Full text, `![]` or `[]` is given for approval to give maximum flexibility on
+   handling contained white space.
 
-    Footnote `[^footnote]` and Wiki link `[[wiki link]]` extensions make use of ths extension
-    mechanism.
+   Footnote `[^footnote]` and Wiki link `[[wiki link]]` extensions make use of ths extension
+   mechanism.
 
 5. Post processing step is for final AST modifications. Post processors come in two varieties:
    node and document post processors. Although the `PostProcessor` interface is used for both
@@ -106,56 +107,56 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    renderers. LinkResolvers are responsible for converting the link url text from the text in
    the markdown element to the rendered URL.
 
-    #### Node Post Processors
+   #### Node Post Processors
 
-    Node post processors specify the classes of nodes they want to post process, with ancestor
-    exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be
-    called for every AST node that matches the given criteria.
+   Node post processors specify the classes of nodes they want to post process, with ancestor
+   exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be called
+   for every AST node that matches the given criteria.
 
-    Any modifications to the AST must be communicated to the `NodeTracker` instance, which is
-    responsible for updating the internal structures used to optimize node selection for
-    processors.
+   Any modifications to the AST must be communicated to the `NodeTracker` instance, which is
+   responsible for updating the internal structures used to optimize node selection for
+   processors.
 
-    Specifically, each new node added or moved in the AST hierarchy will need to have its
-    ancestor list updated for further node post processing. These notification functions should
-    be called after the particular changed hierarchy change is complete to eliminate unnecessary
-    updates for intermediate AST changes.
+   Specifically, each new node added or moved in the AST hierarchy will need to have its
+   ancestor list updated for further node post processing. These notification functions should
+   be called after the particular changed hierarchy change is complete to eliminate unnecessary
+   updates for intermediate AST changes.
 
-    Nodes that contain child nodes which are new or have been moved from their previous parents
-    need to be notified via the `nodeAddedWithChildren(Node)`, rather than using
-    `nodeAdded(Node)` callback for each individual node. Similarly, greater depth changes should
-    be communicated via `nodeAddedWithDescendants(Node)` notification.
+   Nodes that contain child nodes which are new or have been moved from their previous parents
+   need to be notified via the `nodeAddedWithChildren(Node)`, rather than using
+   `nodeAdded(Node)` callback for each individual node. Similarly, greater depth changes should
+   be communicated via `nodeAddedWithDescendants(Node)` notification.
 
-    Complete node removals should be communicated via `nodeRemoved()` function after all its
-    child nodes that need to be moved elsewhere have been removed.
+   Complete node removals should be communicated via `nodeRemoved()` function after all its
+   child nodes that need to be moved elsewhere have been removed.
 
-    :warning: All node removal functions will perform node removal of the node and _**all its
-    descendants**_ since any child nodes of an unlinked node are removed from the AST.
+   :warning: All node removal functions will perform node removal of the node and _**all its
+   descendants**_ since any child nodes of an unlinked node are removed from the AST.
 
-    #### Document Post Processors
+   #### Document Post Processors
 
-    Document post processors are invoked using the `processDocument(Document)` member function
-    and the returned document will be used as the document for further processing.
+   Document post processors are invoked using the `processDocument(Document)` member function
+   and the returned document will be used as the document for further processing.
 
-    Document processors are responsible for finding nodes of interest by recursively traversing
-    the AST. For this reason, using a document post processor should only be done when
-    processing cannot be done on individual nodes.
+   Document processors are responsible for finding nodes of interest by recursively traversing
+   the AST. For this reason, using a document post processor should only be done when processing
+   cannot be done on individual nodes.
 
-    Although, traversing the AST for one extension is faster than creating, maintaining and
-    accessing the optimization structures in the parser, doing this with just two extensions on
-    a large document is a much slower process.
+   Although, traversing the AST for one extension is faster than creating, maintaining and
+   accessing the optimization structures in the parser, doing this with just two extensions on a
+   large document is a much slower process.
 
-    This performance gain is especially true for extensions that exclude nodes based on their
-    ancestor types in the AST. For node post processors this hierarchy is determined during a
-    single traversal of the AST to build all the node tracking structures. If the extension
-    determines inheritance by looking back at the `getParent()` function of a node this becomes
-    very inefficient on large documents.
+   This performance gain is especially true for extensions that exclude nodes based on their
+   ancestor types in the AST. For node post processors this hierarchy is determined during a
+   single traversal of the AST to build all the node tracking structures. If the extension
+   determines inheritance by looking back at the `getParent()` function of a node this becomes
+   very inefficient on large documents.
 
 7. Include File Support allows extensions to copy their custom reference defining elements from
    included document to the including document so that any included custom elements requiring
    definition of these references will be resolved correctly before rendering. This is an
    optional step that should be performed by the application between parsing the document and
-   rendering it. See [Include Markdown and HTML content with Jekyll Tag Extension]
+   rendering it. See [Include Markdown and HTML File Content]
 
 ### Source Tracking
 
@@ -335,45 +336,44 @@ Option data keys for the `HtmlRenderer`:
 1. `PhasedNodeRenderer` and `ParagraphPreProcessor` interfaces were added with associated
    `Builder` methods for extending the parser.
 
-    `PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
-    document. These phases are listed in the order of their occurrence during document
-    rendering:
+   `PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
+   document. These phases are listed in the order of their occurrence during document rendering:
 
-    - `HEAD_TOP`
+   - `HEAD_TOP`
 
-    - `HEAD`
+   - `HEAD`
 
-    - `HEAD_CSS`
+   - `HEAD_CSS`
 
-    - `HEAD_SCRIPTS`
+   - `HEAD_SCRIPTS`
 
-    - `HEAD_BOTTOM`
+   - `HEAD_BOTTOM`
 
-    - `BODY_TOP`
+   - `BODY_TOP`
 
-    - `BODY`
+   - `BODY`
 
-    - `BODY_BOTTOM`
+   - `BODY_BOTTOM`
 
-    - `BODY_LOAD_SCRIPTS`
+   - `BODY_LOAD_SCRIPTS`
 
-    - `BODY_SCRIPTS`
+   - `BODY_SCRIPTS`
 
-    `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node
-    ast)` method. It is called for every node in the document.
+   `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node ast)`
+   method. It is called for every node in the document.
 
-    The other phases are only called on the `Document` root node and only for custom renderers
-    that implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node
-    ast, RenderingPhase phase)`.
+   The other phases are only called on the `Document` root node and only for custom renderers
+   that implement the `PhasedNodeRenderer` interface. The `PhasedNodeRenderer::render(Node ast,
+   RenderingPhase phase)`.
 
-    The extension can call `context.render(ast)` and `context.renderChildren(ast)` during any
-    rendering phase. The functions will process the node as they do during the `BODY` rendering
-    phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes
-    referenced within the page. Similarly, Table of Contents extension can use the `BODY_TOP`
-    phase to insert the table of contents at the top of the document.
+   The extension can call `context.render(ast)` and `context.renderChildren(ast)` during any
+   rendering phase. The functions will process the node as they do during the `BODY` rendering
+   phase. The `FootnoteExtension` uses the `BODY_BOTTOM` phase to render the footnotes
+   referenced within the page. Similarly, Table of Contents extension can use the `BODY_TOP`
+   phase to insert the table of contents at the top of the document.
 
-    The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
-    document, with style sheets and scripts.
+   The `HEAD...` phases are not used by any extension but can be used to generate a full HTML
+   document, with style sheets and scripts.
 
 2. `CustomBlockParserFactory`, `BlockParserFactory` and `BlockParser` are used to extend the
    parsing of blocks that handle partitioning of the document into blocks, which are then parsed
@@ -398,26 +398,26 @@ Option data keys for the `HtmlRenderer`:
    `ParserState::getProperties()`, `state` parameter and during post-processing and rendering
    from the `Document` node reachable via `getDocument()` method of any `Node`.
 
-    The `DocumentParser` and `Document` properties will also contain options passed or defined
-    on the `Parser.builder()` object, in addition to any added in the process of parsing the
-    document.
+   The `DocumentParser` and `Document` properties will also contain options passed or defined on
+   the `Parser.builder()` object, in addition to any added in the process of parsing the
+   document.
 
-    :warning: `HtmlRenderer` options are only available on the rendering context object.
-    NodeRenderer extensions should check for their options using the
-    `NodeRendererContext.getOptions()` not the `getDocument()` method. If `HtmlRenderer` was
-    customized with options which were not passed to `Parser.Builder` then these options will
-    not be available through the document properties. The node renderer context options will
-    contain all custom options defined for `HtmlRenderer.builder()` and all document properties,
-    which will contain all options passed to the `Parser.builder()` plus any defined during the
-    parsing process. If an option is customized or defined in the renderer, its value from the
-    document will not be accessible. For these you will need to use the document available
-    through the rendering context `getDocument()` method.
+   :warning: `HtmlRenderer` options are only available on the rendering context object.
+   NodeRenderer extensions should check for their options using the
+   `NodeRendererContext.getOptions()` not the `getDocument()` method. If `HtmlRenderer` was
+   customized with options which were not passed to `Parser.Builder` then these options will not
+   be available through the document properties. The node renderer context options will contain
+   all custom options defined for `HtmlRenderer.builder()` and all document properties, which
+   will contain all options passed to the `Parser.builder()` plus any defined during the parsing
+   process. If an option is customized or defined in the renderer, its value from the document
+   will not be accessible. For these you will need to use the document available through the
+   rendering context `getDocument()` method.
 
-    `DataKey` defines the property, its type and default value instantiation. `DataHolder` and
-    `MutableDataHolder` interfaces are used to access or set properties, respectively.
+   `DataKey` defines the property, its type and default value instantiation. `DataHolder` and
+   `MutableDataHolder` interfaces are used to access or set properties, respectively.
 
-    `NodeRepository` is an abstract class used to create repositories for nodes: references,
-    footnotes and abbreviations.
+   `NodeRepository` is an abstract class used to create repositories for nodes: references,
+   footnotes and abbreviations.
 
 6. Since the AST now represents the source of the document not the HTML to be rendered, the text
    stored in the AST must be as it is in the source. This means that all un-escaping and
@@ -426,12 +426,12 @@ Option data keys for the `HtmlRenderer`:
    emphasis embedded in the footnote id. If the footnote reference is defined it will render
    both as expected.
 
-    Handling disparate end of lines used in the source. It too must now be handled in the
-    rendering phase. This means that text which contains end of lines must be normalized before
-    it is rendered since it is no longer normalized during parsing.
+   Handling disparate end of lines used in the source. It too must now be handled in the
+   rendering phase. This means that text which contains end of lines must be normalized before
+   it is rendered since it is no longer normalized during parsing.
 
-    This extra processing is not difficult to implement since the necessary member methods were
-    added to the `BasedSequence` class, which used to represent all text in the AST.
+   This extra processing is not difficult to implement since the necessary member methods were
+   added to the `BasedSequence` class, which used to represent all text in the AST.
 
 7.  Nodes do not define `accept(Visitor)` method. Instead visitor handling is delegated via
     `VisitHandler` instances and `NodeVisitor` derived classes.
@@ -440,8 +440,8 @@ Option data keys for the `HtmlRenderer`:
 
 ### Parser
 
-Unified options handling was added which are also can be used to selectively disable
-loading of core processors for greater customization.
+Unified options handling was added which are also can be used to selectively disable loading of
+core processors for greater customization.
 
 `Parser.builder()` now implements `MutableDataHolder` so you can use `get`/`set` to customize
 properties.
@@ -466,8 +466,8 @@ New extension points for the parser:
 
 ### Renderer
 
-Unified options handling added, existing configuration options were kept but now they
-modify the corresponding unified property.
+Unified options handling added, existing configuration options were kept but now they modify the
+corresponding unified property.
 
 Renderer `Builder()` now has an `indentSize(int)` method to set size of indentation for
 hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in options.
@@ -590,6 +590,7 @@ from nodes. TocExtension uses this to get the header text html, but without any 
 a `Runnable` argument for handling child node output.
 
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
+[Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content
 [CommonMark]: http://commonmark.org/
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [Markdown]: https://daringfireball.net/projects/markdown/
@@ -599,6 +600,3 @@ a `Runnable` argument for handling child node output.
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 
-
-
-[Include Markdown and HTML content with Jekyll Tag Extension]: Usage#include-markdown-and-html-content-with-jekyll-tag-extension
