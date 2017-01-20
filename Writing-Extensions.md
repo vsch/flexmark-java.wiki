@@ -101,13 +101,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    node and document post processors. Although the `PostProcessor` interface is used for both
    types, a post processor can only be one or the other.
 
-6. HTML rendering step. Renders the final AST. Extension provide default renderers for their
-   custom nodes. Rendering for any node can be customized by replacing the default renderer or
-   through an attribute provider that will override HTML element attributes for default
-   renderers. LinkResolvers are responsible for converting the link url text from the text in
-   the markdown element to the rendered URL.
-
-   #### Node Post Processors
+   ##### Node Post Processors
 
    Node post processors specify the classes of nodes they want to post process, with ancestor
    exclusion criteria. The `process(NodeTracker, Node)` function of the processor will be called
@@ -133,7 +127,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    :warning: All node removal functions will perform node removal of the node and _**all its
    descendants**_ since any child nodes of an unlinked node are removed from the AST.
 
-   #### Document Post Processors
+   ##### Document Post Processors
 
    Document post processors are invoked using the `processDocument(Document)` member function
    and the returned document will be used as the document for further processing.
@@ -152,11 +146,17 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    determines inheritance by looking back at the `getParent()` function of a node this becomes
    very inefficient on large documents.
 
+6. HTML rendering step. Renders the final AST. Extension provide default renderers for their
+   custom nodes. Rendering for any node can be customized by replacing the default renderer or
+   through an attribute provider that will override HTML element attributes for default
+   renderers. LinkResolvers are responsible for converting the link url text from the text in
+   the markdown element to the rendered URL.
+
 7. Include File Support allows extensions to copy their custom reference defining elements from
    included document to the including document so that any included custom elements requiring
    definition of these references will be resolved correctly before rendering. This is an
-   optional step that should be performed by the application between parsing the document and
-   rendering it. See [Include Markdown and HTML File Content]
+   optional step that should be performed by the application after parsing the document and
+   before rendering it. See [Include Markdown and HTML File Content]
 
 ### Source Tracking
 
