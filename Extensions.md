@@ -648,7 +648,13 @@ Use class `MacroExtension` in artifact `flexmark-ext-xwiki-macros`.
 
 The following options are available:
 
-Defined in `WikiLinkExtension` class:
+Defined in `MacroExtension` class:
+
+| Static Field         | Default Value | Description                             |
+|----------------------|---------------|-----------------------------------------|
+| ENABLE_INLINE_MACROS | `true`        | enable inline macro processing          |
+| ENABLE_BLOCK_MACROS  | `true`        | enable block macro processing           |
+| ENABLE_RENDERING     | `false`       | enable rendering of macro nodes as text |
 
 ### YAML front matter
 
