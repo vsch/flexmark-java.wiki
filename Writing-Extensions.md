@@ -251,85 +251,14 @@ By convention, data keys are defined in the extension class and in the case of t
 :warning: The `DataHolder` argument passed to the `DataValueFactory::create()` method will be
 `null` when creating a read-only default value instance for use by the key. The class
 constructor should be able to handle this case seamlessly. To make it convenient to implement
-such classes, use the `DataKey::getFrom(DataHolder)` method instead of the
-`DataHolder::get(DataKey)` method to access the values of interest. The former will provide the
+such classes, use the `DataKey.getFrom(DataHolder)` method instead of the
+`DataHolder.get(DataKey)` method to access the values of interest. The former will provide the
 key's default value if the data holder argument is `null`, the latter will generate a run time
 `java.lang.ExceptionInInitializerError` error.
 
-Option data keys for the `Parser`:
+For Option data keys for the `Parser` see [[Extensions: Parser|Extensions#parser]]
 
-| Static Field                                                | Default Value    | Description                                                                                                                                                                                                                                                                                  |
-|-------------------------------------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ASTERISK_DELIMITER_PROCESSOR                                | `true`           | enable asterisk delimiter inline processing.                                                                                                                                                                                                                                                 |
-| BLOCK_QUOTE_PARSER                                          | `true`           | enable parsing of block quotes                                                                                                                                                                                                                                                               |
-| BLOCK_QUOTE_IGNORE_BLANK_LINE                               | `false`          | block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker                                                                                                                                                  |
-| BLOCK_QUOTE_TO_BLANK_LINE                                   | `false`          | block quotes extend to blank line when true. Enables more customary block quote parsing than commonmark strict standard                                                                                                                                                                      |
-| EXTENSIONS                                                  | empty list       | list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.                                                                                                                                                             |
-| FENCED_CODE_BLOCK_PARSER                                    | `true`           | enable parsing of fenced code blocks                                                                                                                                                                                                                                                         |
-| HEADING_NO_ATX_SPACE                                        | `false`          | allow headers without a space between `#` and the header text if true                                                                                                                                                                                                                        |
-| HEADING_NO_LEAD_SPACE                                       | `false`          | do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.                                                                                                                                       |
-| HEADING_PARSER                                              | `true`           | enable parsing of headings                                                                                                                                                                                                                                                                   |
-| HEADING_SETEXT_MARKER_LENGTH                                | `1`              | sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.                                                                                                                                                                            |
-| HTML_BLOCK_PARSER                                           | `true`           | enable parsing of html blocks                                                                                                                                                                                                                                                                |
-| INDENTED_CODE_BLOCK_PARSER                                  | `true`           | enable parsing of indented code block                                                                                                                                                                                                                                                        |
-| INDENTED_CODE_NO_TRAILING_BLANK_LINES                       | `false`          | enable removing trailing blank lines from indented code blocks                                                                                                                                                                                                                               |
-| INTELLIJ_DUMMY_IDENTIFIER                                   | `false`          | add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker                                                                                                                                                              |
-| LIST_BLOCK_PARSER                                           | `true`           | enable parsing of lists                                                                                                                                                                                                                                                                      |
-| LISTS_AUTO_LOOSE                                            | `true`           | enable setting list to loose when a single item in the list is loose                                                                                                                                                                                                                         |
-| LISTS_BULLET_ITEM_INTERRUPTS_PARAGRAPH                      | `true`           | controls whether bullet lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                         |
-| LISTS_BULLET_ITEM_INTERRUPTS_ITEM_PARAGRAPH                 | `true`           | controls whether bullet list items are allowed to interrupt other item's text paragraphs. ie. second items and sublist items do not need to have a preceding blank line                                                                                                                      |
-| LISTS_BULLET_MATCH                                          | `true`           | enable starting a new bullet list when list marker does not match                                                                                                                                                                                                                            |
-| LISTS_END_ON_DOUBLE_BLANK                                   | `false`          | enable closing all nested lists on double blank line. Old markdown spec                                                                                                                                                                                                                      |
-| LISTS_FIXED_INDENT                                          | `0`              | set list item indent to a fixed number of spaces, 0 means item indent is the list item prefix or 4 spaces, whichever is smaller                                                                                                                                                              |
-| LISTS_ITEM_TYPE_MATCH                                       | `true`           | enable starting a new list if list item types are different or treating the mismatch as a sub-item, ie. one is a bullet item the other ordered item, when false a bullet list will contain ordered items, and vice versa unless `LISTS_ITEM_MISMATCH_TO_SUBITEM` is true                     |
-| LISTS_ITEM_MISMATCH_TO_SUBITEM                              | `false`          | enable treating a mismatched item as a su-bitem instead of starting a new list                                                                                                                                                                                                               |
-| LISTS_LOOSE_ON_PREV_LOOSE_ITEM                              | `false`          | enable setting the next list item as loose when making an item loose. This makes list items mimic GFM quirky list item parsing.                                                                                                                                                              |
-| LISTS_ORDERED_ITEM_INTERRUPTS_PARAGRAPH                     | `true`           | controls whether ordered lists are allowed to interrupt paragraphs. ie. lists do not need to start with a blank line.                                                                                                                                                                        |
-| LISTS_ORDERED_ITEM_INTERRUPTS_ITEM_PARAGRAPH                | `true`           | controls whether ordered list items are allowed to interrupt other item's text paragraphs. ie. second items and sublist items do not need to have a preceding blank line                                                                                                                     |
-| LISTS_ORDERED_LIST_MANUAL_START                             | `true`           | enable lists to start with first item's number taken from the markdown item marker, else always 1                                                                                                                                                                                            |
-| LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARAGRAPH             | `false`          | control whether items numbered >1. can break paragraphs.                                                                                                                                                                                                                                     |
-| LISTS_ORDERED_NON_ONE_ITEM_INTERRUPTS_PARENT_ITEM_PARAGRAPH | `false`          | control whether sub items numbered >1. can break parent item's item text paragraphs.                                                                                                                                                                                                         |
-| MATCH_CLOSING_FENCE_CHARACTERS                              | `true`           | whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.                                                                         |
-| MATCH_NESTED_LINK_REFS_FIRST                                | `true`           | custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text |
-| ORDERED_LIST_DOT_ONLY                                       | `false`          | ordered list items can only use `.` as delimiter                                                                                                                                                                                                                                             |
-| ORDERED_LIST_INTERRUPTS_PARAGRAPH                           | `true`           | enable an ordered list to interrupt a paragraph. if `ORDERED_LIST_START` is true then it will only interrupt a paragraph when list item number is `1.`                                                                                                                                       |
-| ORDERED_LIST_START                                          | `true`           | enables lists being generated with a `start=""` attribute if their number is >1, when true and `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is true then any numbered item will interrupt a paragraph                                                                                                 |
-| ORDERED_SUBITEM_INTERRUPTS_PARENT_ITEM                      | `false`          | allow an ordered sub-item to interrupt the parent item's paragraph, even if `ORDERED_LIST_INTERRUPTS_PARAGRAPH` is set to false                                                                                                                                                              |
-| PARSE_INNER_HTML_COMMENTS                                   | `false`          | when true will parse inner HTML comments in HTML blocks                                                                                                                                                                                                                                      |
-| PARSE_MULTI_LINE_IMAGE_URLS                                 | `false`          | not implemented yet, but when it is will allow parsing of multi line urls: ![](something? <br />......<br />) as part of a single paragraph.                                                                                                                                                 |
-| REFERENCE_PARAGRAPH_PRE_PROCESSOR                           | `true`           | enable parsing of reference definitions                                                                                                                                                                                                                                                      |
-| REFERENCES                                                  | new repository   | repository for document's reference definitions                                                                                                                                                                                                                                              |
-| REFERENCES_KEEP                                             | `KeepType.FIRST` | which duplicates to keep.                                                                                                                                                                                                                                                                    |
-| THEMATIC_BREAK_PARSER                                       | `true`           | enable parsing of thematic breaks                                                                                                                                                                                                                                                            |
-| THEMATIC_BREAK_RELAXED_START                                | `true`           | enable parsing of thematic breaks which are not preceded by a blank line                                                                                                                                                                                                                     |
-| UNDERSCORE_DELIMITER_PROCESSOR                              | `true`           | whether to process underscore delimiters                                                                                                                                                                                                                                                     |
-
-Option data keys for the `HtmlRenderer`:
-
-| Static Field                      | Default Value                   | Description                                                                                                |
-|-----------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------|
-| DO_NOT_RENDER_LINKS               | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled. |
-| ESCAPE_HTML                       | `false`                         | escape all html found in the document                                                                      |
-| ESCAPE_HTML_BLOCKS                | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                   |
-| ESCAPE_HTML_COMMENT_BLOCKS        | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                          |
-| ESCAPE_INLINE_HTML                | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                   |
-| ESCAPE_INLINE_HTML_COMMENTS       | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                   |
-| GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. Use this when an  |
-| HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                    |
-| INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                |
-| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty      |
-| PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                        |
-| RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                            |
-| SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                    |
-| SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset` |
-| SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set    |
-| SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                          |
-| SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                       |
-| SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                               |
-| SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                       |
-| SUPPRESS_INLINE_HTML              | `false`                         |                                                                                                            |
-| SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                              |
-| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`         |
+For Option data keys for the `HtmlRenderer` see [[Extensions: Renderer|Extensions#renderer]]
 
 ## Changes to Extension API from commonmark-java
 
@@ -436,7 +365,7 @@ Option data keys for the `HtmlRenderer`:
 7.  Nodes do not define `accept(Visitor)` method. Instead visitor handling is delegated via
     `VisitHandler` instances and `NodeVisitor` derived classes.
 
-    <!-- TODO: document the visitor handling with examples -->
+    [[Usage: Use A Visitor To Process Parsed Nodes|Usage#use-a-visitor-to-process-parsed-nodes]]
 
 ### Parser
 
@@ -481,12 +410,11 @@ Instead of writing out all the opening, closing tags and attributes individually
 
 ```java
 class CustomNodeRenderer implements NodeRenderer {
-    @Override
-    public void render(NodeRendererContext context, HtmlWriter html, BlockQuote node) {
+    public void render(BlockQuote node, NodeRendererContext context, HtmlWriter html) {
         html.line();
         html.tag("blockquote", getAttrs(node));
         html.line();
-        visitChildren(node);
+        context.renderChildren(node);
         html.line();
         html.tag("/blockquote");
         html.line();
@@ -499,20 +427,22 @@ tag is handled automatically:
 
 ```java
 class CustomNodeRenderer implements NodeRenderer {
-    @Override
-    public void render(NodeRendererContext context, HtmlWriter html, BlockQuote node) {
-        html.withAttr().tagIndent("blockquote", () -> {
-            context.visitChildren(node);
+    public void render(final BlockQuote node, final NodeRendererContext context, final HtmlWriter html) {
+        html.withAttr().tagIndent("blockquote", new Runnable() {
+            @Override
+            public void run() {
+                context.renderChildren(node);
+            }
         });
     }
 }
 ```
 
-For increased stack use the added benefits are:
+For the pentalty of increased stack use the added benefits are:
 
 - indenting child tags
 - attributes are easier to handle since they only require setting the attributes with `.attr()`
-  and using `.withAttr()` call before the `tag ()` method
+  and using `.withAttr()` call before the `tag...()` method
 - tag is automatically close The previous behavior of using explicit attribute parameter is
   still preserved.
 
@@ -525,7 +455,7 @@ The indentation useful for testing because it is easier to visually validate and
 >     2. item 2
 ```
 
-the the rendered html:
+the rendered html:
 
 ```html
 <blockquote>
@@ -557,44 +487,17 @@ than this:
 </blockquote>
 ```
 
-Some methods of HtmlWriter were changed to be more descriptive instead of passing boolean
-arguments. New methods were added to allow accumulation of attributes without having to create a
-hash map and then invoke `extendRenderingNodeAttributes()`:
-
-- `tagVoid()` a void tag
-- `tagVoidLine()` a void tag that should be by itself on a line, equivalent to
-  `.line().tag().line()`
-- `tagLine()` a non-void tag that should start on a new line and should have its closing tag the
-  last one on the line.
-- `tagIndent()` a tag that indents contained lines, takes a `Runnable` argument.
-- `attr(String name, String value)` set an attribute for the next `.withAttr()` tag generation.
-- `withAttr()` the next tag should take accumulated attributes as default and allow overrides by
-  extensions.
-- `withCondIndent()` will do an indent before an indenting child tag. Used by a tight list item,
-  which does not normally do an indent, but if it contains other indenting tags then these
-  should be indented.
-- `withCondLine()` will output an EOL after the opening tag, but only if a child node produces
-  output. Used to conditionally put parent open/close tags on separate lines and on the same
-  line if there is no text between the tags.
-- `HtmlWriter.openPre()` open a pre-formatted context to prevent `\n` from inserting an indent
-  prefix.
-- `HtmlWriter.closePre()` close a pre-formatted context to allow `\n` from inserting an indent
-  prefix. Indentation will resume when the last pre-formatted context is closed.
-
-You can also get a renderer sub-context from the current rendering context and set a different
-html writer and do not renter links settings. There is also a `TextCollectingAppendable` which
-you can pass to the `NodeRendererContext.getSubContext()` method when you need to capture html
-from nodes. TocExtension uses this to get the header text html, but without any possible links.
-
-:exclamation: `withCondLine()` and `withCondIndent()` only work on `tag..()` functions that take
-a `Runnable` argument for handling child node output.
+You can get a renderer sub-context from the current rendering context and set a different html
+writer with a different do not render links settings. Use `TextCollectingAppendable` and pass it
+to the `NodeRendererContext.getSubContext()` method when you need to capture html from nodes.
+TocExtension uses this to get the header text html, but without any links which may be embedded
+in the heading.
 
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content
 [CommonMark]: http://commonmark.org/
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [Markdown]: https://daringfireball.net/projects/markdown/
-[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
 [Semantic Versioning]: http://semver.org/
 [autolink-java]: https://github.com/robinst/autolink-java
 [commonmark.js]: https://github.com/jgm/commonmark.js
