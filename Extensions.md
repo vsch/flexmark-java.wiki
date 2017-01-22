@@ -14,6 +14,7 @@
     - [Footnotes](#footnotes)
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
+    - [Html To Markdown](#html-to-markdown)
     - [Ins](#ins)
     - [Jekyll Tags](#jekyll-tags)
     - [Jira-Converter](#jira-converter)
@@ -448,6 +449,28 @@ Defined in `TaskListExtension` class:
 | ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
 | LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
 | PARAGRAPH_CLASS      | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+
+### Html To Markdown
+
+Not really and extension but useful if you need to convert HTML to Markdown.
+
+Converts HTML to Markdown, assumes all non-application specific extensions are going to be used:
+
+* abbreviations
+* aside
+* block quotes
+* bold, italic, inline code
+* bullet and numbered lists
+* definition
+* fenced code
+* strikethrough
+* subscript
+* superscript
+* tables
+* will also handle conversion for multi-line URL images
+
+Use class `FlexmarkHtmlParser` in artifact `flexmark-html-parser`.
+
 
 ### Ins
 
