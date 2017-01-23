@@ -390,6 +390,8 @@ Defined in `EmojiExtension` class:
 | ATTR_IMAGE_SIZE | `"20"`        | default attributes to use for rendering                                                |
 | ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
 
+emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
+
 ### Footnotes
 
 Allows to create footnote references in the document with footnotes at the bottom of the
@@ -471,6 +473,8 @@ Converts HTML to Markdown, assumes all non-application specific extensions are g
 
 Use class `FlexmarkHtmlParser` in artifact `flexmark-html-parser`.
 
+Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
+[Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)
 
 ### Ins
 
