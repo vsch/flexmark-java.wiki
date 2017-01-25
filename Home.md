@@ -27,6 +27,15 @@ with the following features:
 * Practically all behavior of the core parser can be modified, including disabling and replacing
   core block parsers and default inline processing.
 
+### Wiki Topics
+
+- [[Usage]]
+- [[Pegdown Migration]]
+- [[Extensions]]
+- [[Writing Extensions]]
+- [[Testing]]
+- [[Basic Benchmarks]]
+
 ### Requirements
 
 * Java 7 or above
@@ -77,14 +86,6 @@ pathological input of 10,000 `[` parses in 11ms, 10,000 nested `[` `]` parse in 
 
 pathological input of 17 `[` parses in 650ms, 18 `[` in 1300ms
 
-### Wiki Topics
-
-- [[Usage]]
-- [[Extensions]]
-- [[Writing Extensions]]
-- [[Testing]]
-- [[Basic Benchmarks]]
-
 ### History
 
 The motivation for creating this project was to replace [pegdown] as the parser for
@@ -118,7 +119,6 @@ processor families and individual processor variations:
       - [ ] Jekyll
 - [x] [Markdown.pl][Markdown]
       - [ ] Php Markdown Extra
-- [x]
 
 [CommonMark]: http://commonmark.org/
 [CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
@@ -170,3 +170,4 @@ processor families and individual processor variations:
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
 [vsch/pegdown]: https://github.com/vsch/pegdown/tree/develop
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
+
