@@ -494,6 +494,8 @@ Defined in `TaskListExtension` class:
   `-` in separator column, excluding alignment colons `:`
 * `FlexmarkHtmlParser.MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column
   width, including alignment colons `:`
+* `FlexmarkHtmlParser.MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext
+  heading marker length
 * `FlexmarkHtmlParser.CODE_INDENT`, default 4 spaces, indent to use for indented code
 * `FlexmarkHtmlParser.EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in
   image and link title attribute.
