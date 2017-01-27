@@ -7,6 +7,7 @@
 - [Changes to Extension API from commonmark-java](#changes-to-extension-api-from-commonmark-java)
     - [Parser](#parser)
     - [Renderer](#renderer)
+    - [Formatter](#formatter)
 
 
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
@@ -226,7 +227,7 @@ public class SomeClass {
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
             .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()))
             ;
-    
+
     static final Parser PARSER = Parser.builder(OPTIONS).build();
     static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
 }
@@ -393,6 +394,17 @@ New extension points for the parser:
   the leading `!` as plain text if the custom element does not use it. Footnotes (`[^footnote
   ref]`) and wiki links (`[[]]` or `[[text|link]]`) are examples of such elements.
 
+#### Blank Lines in AST
+
+An option to have blank lines appear as `BlankLine` nodes in the AST requires that any custom
+Block nodes which you want to contain blank lines to implement `BlankLineContainer` interface.
+It has no methods at this time and is only used to identify which blocks can contain blank lines.
+
+Classes inheriting custom nodes from `ListBlock` and `ListItem` will automatically inherit the
+blank line handling except for moving blank lines at the end of block to the parent when the
+block is closed. This should be done by calling the `Node.moveTrailingBlankLines()` method on
+the node.
+
 ### Renderer
 
 Unified options handling added, existing configuration options were kept but now they modify the
@@ -492,6 +504,20 @@ writer with a different do not render links settings. Use `TextCollectingAppenda
 to the `NodeRendererContext.getSubContext()` method when you need to capture html from nodes.
 TocExtension uses this to get the header text html, but without any links which may be embedded
 in the heading.
+
+### Formatter
+
+The `flexmark-formatter` module renders the AST as markdown with various formatting options to
+clean up and make the source consistent. This also comes with an API to allow extensions to
+provide and handle formatting options for custom nodes.
+
+Default rendering for Block nodes will render the children with any prefix/suffix characters
+defined for the node. Non-block nodes will simply render their character content as is.
+
+To provide custom formatting, Implement `FormatterExtension` and register a
+`NodeFormatterFactory` for your node formatter. The behavior and API is similar to
+`NodeRenderer` except markdown is expected and the `FormattingPhase` is adapted to Markdown
+documents instead of HTML.
 
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content

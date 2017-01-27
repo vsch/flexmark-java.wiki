@@ -12,6 +12,7 @@
     - [Definition Lists](#definition-lists)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
+    - [Formatting Module](#formatting-module)
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
     - [Html To Markdown](#html-to-markdown)
@@ -415,6 +416,13 @@ Defined in `FootnoteExtension` class:
 | FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
 | FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
 
+### Formatting Module
+
+Not exactly and extension but a module which renders the AST as markdown with various formatting
+options to clean up and make the source consistent. This also comes with an API to allow
+extensions to provide and handle formatting options for custom nodes. See:
+[[Markdown Formatter]]
+
 ### Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
@@ -427,7 +435,7 @@ rendered as subscript text.
 
 Use class `SubscriptExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
-To enables both subscript and strikethrough:
+To enables both subscript and strike through:
 
 Use class `StrikethroughSubscriptExtension` in artifact `flexmark-ext-gfm-strikethrough`.
 
