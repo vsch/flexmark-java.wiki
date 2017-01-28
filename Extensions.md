@@ -4,6 +4,7 @@
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
 - [Renderer](#renderer)
+- [Formatting Module](#formatting-module)
 - [Available Extensions](#available-extensions)
     - [Abbreviation](#abbreviation)
     - [AnchorLink](#anchorlink)
@@ -12,7 +13,6 @@
     - [Definition Lists](#definition-lists)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
-    - [Formatting Module](#formatting-module)
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
     - [Html To Markdown](#html-to-markdown)
@@ -279,6 +279,13 @@ the non-comment counterpart. If you want to exclude comments from being affected
 or escaping then you need to set the corresponding comment key to `false` and set the
 non-comment key to `true`.
 
+### Formatting Module
+
+Formatter renders the AST as markdown with various formatting options to clean up and make the
+source consistent and possibly convert from one indentation rule set to another. Formatter API
+allows extensions to provide and handle formatting options for custom nodes. See:
+[[Markdown Formatter]]
+
 ## Available Extensions
 
 The following extensions are developed with this library, each in their own artifact.
@@ -296,11 +303,13 @@ The following options are available:
 
 Defined in `AbbreviationExtension` class:
 
-| Static Field       | Default Value    | Description                                          |
-|--------------------|------------------|------------------------------------------------------|
-| ABBREVIATIONS      | new repository   | repository for document's abbreviation definitions   |
-| ABBREVIATIONS_KEEP | `KeepType.FIRST` | which duplicates to keep.                            |
-| USE_LINKS          | `false`          | use `<a>` instead of `<abb>` tags for rendering html |
+| Static Field            | Default Value            | Description                                          |
+|-------------------------|--------------------------|------------------------------------------------------|
+| ABBREVIATIONS           | new repository           | repository for document's abbreviation definitions   |
+| ABBREVIATIONS_KEEP      | `KeepType.FIRST`         | which duplicates to keep.                            |
+| USE_LINKS               | `false`                  | use `<a>` instead of `<abb>` tags for rendering html |
+| ABBREVIATIONS_PLACEMENT | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
+| ABBREVIATIONS_SORT      | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 
 ### AnchorLink
 
@@ -362,11 +371,13 @@ The following options are available:
 
 Defined in `DefinitionExtension` class:
 
-| Static Field  | Default Value | Description                                                                     |
-|---------------|---------------|---------------------------------------------------------------------------------|
-| COLON_MARKER  | `true`        | enable use of `:` as definition item marker                                     |
-| MARKER_SPACES | `1`           | minimum number of spaces after definition item marker for valid definition item |
-| TILDE_MARKER  | `true`        | enable use of `~` as definition item marker                                     |
+| Static Field         | Default Value          | Description                                                                     |
+|----------------------|------------------------|---------------------------------------------------------------------------------|
+| COLON_MARKER         | `true`                 | enable use of `:` as definition item marker                                     |
+| MARKER_SPACES        | `1`                    | minimum number of spaces after definition item marker for valid definition item |
+| TILDE_MARKER         | `true`                 | enable use of `~` as definition item marker                                     |
+| FORMAT_MARKER_SPACES | `3`                    | formatting option see: [[Markdown Formatter]]                                   |
+| FORMAT_MARKER_TYPE   | `DefinitionMarker.ANY` | formatting option see: [[Markdown Formatter]]                                   |
 
 :information_source: this extension uses list parsing and indentation rules and will its best to
 align list item and definition item parsing according to selected options. For non-fixed indent
@@ -406,22 +417,17 @@ The following options are available:
 
 Defined in `FootnoteExtension` class:
 
-| Static Field                 | Default Value        | Description                                                                                    |
-|------------------------------|----------------------|------------------------------------------------------------------------------------------------|
-| FOOTNOTES                    | new repository       | repository for document's footnote definitions                                                 |
-| FOOTNOTES_KEEP               | `KeepType.FIRST`     | which duplicates to keep.                                                                      |
-| FOOTNOTE_REF_PREFIX          | `""`                 | Prefix to use when rendering footnote reference.                                               |
-| FOOTNOTE_REF_SUFFIX          | `""`                 | Suffix to use when rendering footnote reference.                                               |
-| FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`          | String to use for the link text on the footnote back link to text, default: &#8617;            |
-| FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`     | String to use for the class attribute of the link used to render the footnote reference        |
-| FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"` | String to use for the class attribute of the link used to render the link back to the footnote |
-
-### Formatting Module
-
-Not exactly and extension but a module which renders the AST as markdown with various formatting
-options to clean up and make the source consistent. This also comes with an API to allow
-extensions to provide and handle formatting options for custom nodes. See:
-[[Markdown Formatter]]
+| Static Field                 | Default Value            | Description                                                                                    |
+|------------------------------|--------------------------|------------------------------------------------------------------------------------------------|
+| FOOTNOTES                    | new repository           | repository for document's footnote definitions                                                 |
+| FOOTNOTES_KEEP               | `KeepType.FIRST`         | which duplicates to keep.                                                                      |
+| FOOTNOTE_REF_PREFIX          | `""`                     | Prefix to use when rendering footnote reference.                                               |
+| FOOTNOTE_REF_SUFFIX          | `""`                     | Suffix to use when rendering footnote reference.                                               |
+| FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`              | String to use for the link text on the footnote back link to text, default: &#8617;            |
+| FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`         | String to use for the class attribute of the link used to render the footnote reference        |
+| FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"`     | String to use for the class attribute of the link used to render the link back to the footnote |
+| FOOTNOTE_PLACEMENT           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
+| FOOTNOTE_SORT                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 
 ### Gfm-Strikethrough/Subscript
 
@@ -452,13 +458,30 @@ The following options are available:
 
 Defined in `TaskListExtension` class:
 
-| Static Field         | Default Value                                                                                                                                                                                 | Description                                                                         |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ITEM_DONE_MARKER     | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
-| ITEM_NOT_DONE_MARKER | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
-| ITEM_CLASS           | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
-| LOOSE_ITEM_CLASS     | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
-| PARAGRAPH_CLASS      | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+| Static Field               | Default Value                                                                                                                                                                                 | Description                                                                         |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| ITEM_DONE_MARKER           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
+| ITEM_NOT_DONE_MARKER       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
+| ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
+| LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
+| PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+| FORMAT_LIST_ITEM_CASE      | `TaskListItemCase.AS_IS`                                                                                                                                                                      | formatting option see: [[Markdown Formatter]]                                       |
+| FORMAT_LIST_ITEM_PLACEMENT | `TaskListItemPlacement.AS_IS`                                                                                                                                                                 | formatting option see: [[Markdown Formatter]]                                       |
+
+* `TaskListItemCase`
+  *  `AS_IS`: no change
+  *  `LOWERCASE`: change `[X]` to `[x]`
+  *  `UPPERCASE`: change `[x]` to `[X]`
+
+* `TaskListItemPlacement`
+  * `AS_IS`: no change
+  * `INCOMPLETE_FIRST`: sort all lists to put incomplete task items first
+  * `INCOMPLETE_NESTED_FIRST`: sort all lists to put incomplete task items or items with
+    incomplete task sub-items first
+  * `COMPLETE_TO_NON_TASK`: sort all lists to put incomplete task items first and change
+    complete task items to non-task items
+  * `COMPLETE_NESTED_TO_NON_TASK`: sort all lists to put incomplete task items or items with
+    incomplete task sub-items first and change complete task items to non-task items
 
 ### Html To Markdown
 
@@ -594,16 +617,26 @@ The following options are available:
 
 Defined in `TablesExtension` class:
 
-| Static Field                  | Default Value         | Description                                                                                                          |
-|-------------------------------|-----------------------|----------------------------------------------------------------------------------------------------------------------|
-| MIN_HEADER_ROWS               | `0`                   | minimum number of header rows                                                                                        |
-| MAX_HEADER_ROWS               | `Integer.MAX_INTEGER` | maximum number of header rows                                                                                        |
-| HEADER_SEPARATOR_COLUMN_MATCH | `false`               | when true only tables whose header lines contain the same number of columns as the separator line will be recognized |
-| APPEND_MISSING_COLUMNS        | `false`               | whether table body columns should be at least the number or header columns                                           |
-| DISCARD_EXTRA_COLUMNS         | `false`               | whether to discard body columns that are beyond what is defined in the header                                        |
-| COLUMN_SPANS                  | `true`                | treat consecutive pipes at the end of a column as defining spanning column.                                          |
-| WITH_CAPTION                  | `true`                | when true will parse table caption line, line after table with format `[` ... `]`                                    |
-| CLASS_NAME                    | ``                    | class name to use on tables                                                                                          |
+| Static Field                  | Default Value             | Description                                                                                                          |
+|-------------------------------|---------------------------|----------------------------------------------------------------------------------------------------------------------|
+| MIN_HEADER_ROWS               | `0`                       | minimum number of header rows                                                                                        |
+| MAX_HEADER_ROWS               | `Integer.MAX_INTEGER`     | maximum number of header rows                                                                                        |
+| HEADER_SEPARATOR_COLUMN_MATCH | `false`                   | when true only tables whose header lines contain the same number of columns as the separator line will be recognized |
+| APPEND_MISSING_COLUMNS        | `false`                   | whether table body columns should be at least the number or header columns                                           |
+| DISCARD_EXTRA_COLUMNS         | `false`                   | whether to discard body columns that are beyond what is defined in the header                                        |
+| COLUMN_SPANS                  | `true`                    | treat consecutive pipes at the end of a column as defining spanning column.                                          |
+| WITH_CAPTION                  | `true`                    | when true will parse table caption line, line after table with format `[` ... `]`                                    |
+| CLASS_NAME                    | ``                        | class name to use on tables                                                                                          |
+| FORMAT_LEAD_TRAIL_PIPES       | `true`                    | formatting option when enabled adds opening and closing pipes on table rows, see: [[Markdown Formatter]]             |
+| FORMAT_SPACE_AROUND_PIPE      | `true`                    | formatting option when enabled adds space around cell text, see: [[Markdown Formatter]]                              |
+| FORMAT_ADJUST_COLUMN_WIDTH    | `true`                    | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
+| FORMAT_APPLY_COLUMN_ALIGNMENT | `true`                    | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
+| FORMAT_FILL_MISSING_COLUMNS   | `false`                   | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
+| FORMAT_DELETE_EMPTY_COLUMNS   | `false`                   | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
+| FORMAT_DELETE_EMPTY_ROWS      | `false`                   | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
+| FORMAT_TRIM_CELLS             | `false`                   | formatting option when enabled trims cell text, see: [[Markdown Formatter]]                                          |
+| FORMAT_REMOVE_CAPTION         | `false`                   | formatting option when enabled removes table caption, see: [[Markdown Formatter]]                                    |
+| FORMAT_LEFT_ALIGN_MARKER      | `DiscretionaryText.AS_IS` | :x: not implemented, formatting option see: [[Markdown Formatter]]                                                   |
 
 ### Table of Contents
 

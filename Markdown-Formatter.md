@@ -3,7 +3,141 @@ clean up and make the source consistent. This also comes with an API to allow ex
 provide formatting options and and handle rendering of markdown for custom nodes.
 
 The `Formatter` class is a renderer that outputs markdown and formats it to specified options.
-Use it in place of `HtmlRenderer` to get formatted markdown.
+Use it in place of `HtmlRenderer` to get formatted markdown. It can also be used to convert
+indentations from one `ParserEmulationProfile` to another:
+
+```java
+package com.vladsch.flexmark.samples;
+
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.formatter.internal.Formatter;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.profiles.pegdown.Extensions;
+import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.util.options.DataHolder;
+import com.vladsch.flexmark.util.options.MutableDataSet;
+
+public class PegdownToCommonMark {
+    static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
+            Extensions.ALL
+    );
+
+    static final MutableDataSet FORMAT_OPTIONS = new MutableDataSet();
+    static {
+        // copy extensions from Pegdown compatible to Formatting, but leave the rest default
+        FORMAT_OPTIONS.set(Parser.EXTENSIONS, OPTIONS.get(Parser.EXTENSIONS));
+    }
+
+    static final Parser PARSER = Parser.builder(OPTIONS).build();
+    static final Formatter RENDERER = Formatter.builder(FORMAT_OPTIONS).build();
+
+    // use the PARSER to parse pegdown indentation rules and RENDERER to render CommonMark
+
+}
+```
+
+will convert pegdown 4 space indent to CommonMark list item text column indent.
+
+##### Pegdown Input
+
+`````markdown
+#Heading
+-----
+paragraph text 
+lazy continuation
+
+* list item
+    > block quote
+    lazy continuation
+
+~~~info
+        with uneven indent
+           with uneven indent
+     indented code
+~~~ 
+
+        with uneven indent
+           with uneven indent
+     indented code
+1. numbered item 1   
+1. numbered item 2   
+1. numbered item 3   
+    - bullet item 1   
+    - bullet item 2   
+    - bullet item 3   
+        1. numbered sub-item 1   
+        1. numbered sub-item 2   
+        1. numbered sub-item 3   
+    
+    ~~~info
+            with uneven indent
+               with uneven indent
+         indented code
+    ~~~ 
+    
+            with uneven indent
+               with uneven indent
+         indented code
+``````
+
+##### CommonMark Output
+
+Converted to CommonMark indents, ATX heading spaces added, blank lines added, fenced and
+indented code indents minimized:
+
+``````markdown
+# Heading
+
+-----
+
+paragraph text
+lazy continuation
+
+* list item
+
+  > block quote
+  > lazy continuation
+
+~~~info
+   with uneven indent
+      with uneven indent
+indented code
+~~~
+
+       with uneven indent
+          with uneven indent
+    indented code
+
+1. numbered item 1
+2. numbered item 2
+3. numbered item 3
+   - bullet item 1
+   - bullet item 2
+   - bullet item 3
+     1. numbered sub-item 1
+     2. numbered sub-item 2
+     3. numbered sub-item 3
+
+   ~~~info
+      with uneven indent
+         with uneven indent
+   indented code
+   ~~~
+
+          with uneven indent
+             with uneven indent
+       indented code
+
+``````
+
+Get the full sample source [PegdownToCommonMark.java].
+
+## Options
+
+These are options available in the `Formatter` class. Extensions which handle formatting of
+their custom node can and do provide their own formatting options.
+
+These are defined in the `Formatter` class:
 
 * `FORMATTER_EMULATION_PROFILE`: default `Parser.PARSER_EMULATION_PROFILE`, emulation profile to
   use for formatting. Can be used to change indenting rules from the ones used by the parser.
@@ -27,19 +161,21 @@ Use it in place of `HtmlRenderer` to get formatted markdown.
 * `THEMATIC_BREAK`: default `(String)null`, string to use for thematic break. `null` means leave
   as is.
 
-* `BLOCK_QUOTE_MARKERS`: default `BlockQuoteMarker.AS_IS`
+* `BLOCK_QUOTE_BLANK_LINES`: default `true`, add blank lines around block quotes
+
+* `BLOCK_QUOTE_MARKERS`: default `BlockQuoteMarker.ADD_COMPACT_WITH_SPACE`
   * `AS_IS`: no change, first line marker is propagated to full block quote content
   * `ADD_COMPACT`: use `>` and `>>..>>` for nested block quotes
   * `ADD_COMPACT_WITH_SPACE`: use `> ` and `>>..>> ` for nested block quotes
   * `ADD_SPACED`: use `> ` and `> > ..> > ` for nested block quotes
 
-* `INDENTED_CODE_MINIMIZE_INDENT`: default `false`, when true will remove extra indent common to
+* `INDENTED_CODE_MINIMIZE_INDENT`: default `true`, when true will remove extra indent common to
   all content lines
 
-* `FENCED_CODE_MINIMIZE_INDENT`: default `false`, when true will remove extra indent common to
+* `FENCED_CODE_MINIMIZE_INDENT`: default `true`, when true will remove extra indent common to
   all content lines
 
-* `FENCED_CODE_MATCH_CLOSING_MARKER`: default `false`, when true opening marker will be used for
+* `FENCED_CODE_MATCH_CLOSING_MARKER`: default `true`, when true opening marker will be used for
   closing marker
 
 * `FENCED_CODE_SPACE_BEFORE_INFO`: default `false`, when true a space will be added between open
@@ -82,7 +218,8 @@ Use it in place of `HtmlRenderer` to get formatted markdown.
   * `GROUP_WITH_LAST`: group all with last reference
   * `DOCUMENT_BOTTOM`: document bottom
 
-* `REFERENCE_SORT`: default `ElementPlacementSort.AS_IS`,
+* `REFERENCE_SORT`: default `ElementPlacementSort.AS_IS`, only applies if `REFERENCE_PLACEMENT`
+  is not `AS_IS`
   * `AS_IS`: no change
   * `SORT`: sort in alphabetical order by reference text
   * `SORT_UNUSED_LAST`: sort in alphabetical order by reference text, put unreferenced ones last
@@ -92,4 +229,6 @@ Use it in place of `HtmlRenderer` to get formatted markdown.
 
 * `KEEP_EXPLICIT_LINKS_AT_START`: default `false`, when `true` image links will always be
   wrapped to be the first non space on the line
+
+[PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java
 
