@@ -4,7 +4,7 @@
 - [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
 - [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
 - [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
-- [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
+- [Render AST as Markdown with Formatting Options](#render-ast-as-markdown-with-formatting-options)
 
 
 ### Parse and render to HTML
@@ -386,7 +386,7 @@ public class JekyllIncludeFileSample {
 }
 ```
 
-### Include Markdown and HTML File Content
+### Render AST as Markdown with Formatting Options
 
 Source:
 [PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java).
