@@ -32,6 +32,7 @@ with the following features:
 - [[Usage]]
 - [[Pegdown Migration]]
 - [[Extensions]]
+- [[Markdown Formatter]]
 - [[Writing Extensions]]
 - [[Testing]]
 - [[Basic Benchmarks]]
@@ -106,20 +107,19 @@ construct and every extension.
 The end goal is to have a parser that can be easily extended to be compatible with major
 processor families and individual processor variations:
 
-- [x] [CommonMark][] [(spec 0.27)][CommonMark (spec 0.27)]
-      - [x] [GitHub Flavoured Markdown] as used in GitHub Comments (recently changed to
-            CommonMark)
-      - [ ] [League/CommonMark]()
-- [x] FixedIndent
-      - [x] [MultiMarkdown]
-      - [x] [pegdown]
-- [x] [Kramdown]
-      - [x] [GitHub Flavoured Markdown] aka GitHub Document Markdown
-      - [ ] GitHub Docs
-      - [ ] Jekyll
-- [x] [Markdown.pl][Markdown]
-      - [ ] Php Markdown Extra
+- [CommonMark] (spec 0.27)
+  - [ ] [League/CommonMark]
+  - [GitHub] Comments
+- [Kramdown]
+  - [ ] [Jekyll]
+- [Markdown.pl][Markdown]
+  - [ ] [Php Markdown Extra]
+  - [GitHub] Docs
+- FixedIndent
+  - [MultiMarkdown]
+  - [Pegdown]
 
+[Jekyll]: https://jekyllrb.com
 [CommonMark]: http://commonmark.org/
 [CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
@@ -170,4 +170,7 @@ processor families and individual processor variations:
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
 [vsch/pegdown]: https://github.com/vsch/pegdown/tree/develop
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
+[PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
+[Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
+[League/CommonMark]: https://github.com/thephpleague/commonmark
 

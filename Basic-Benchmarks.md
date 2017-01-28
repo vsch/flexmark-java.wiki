@@ -5,44 +5,47 @@ parsers:
 I also added a flexmark-java configured with all extensions, except for auto-links, for an idea
 of how extra extensions affect performance.
 
-| File             | commonmark-java | flexmark-java | flexmark-java-all | intellij-markdown |   pegdown |
-|:-----------------|----------------:|--------------:|------------------:|------------------:|----------:|
-| README-SLOW      |         0.464ms |       0.767ms |           0.795ms |           1.616ms |  14.467ms |
-| VERSION          |         0.785ms |       1.013ms |           1.157ms |           3.537ms |  41.189ms |
-| commonMarkSpec   |        31.755ms |      50.024ms |          52.125ms |         584.271ms | 559.061ms |
-| markdown_example |         8.927ms |       9.509ms |          10.026ms |         206.310ms | 928.091ms |
-| spec             |         4.911ms |       6.149ms |           6.631ms |          33.870ms | 286.549ms |
-| table            |         0.228ms |       0.564ms |           0.595ms |           0.653ms |   3.269ms |
-| table-format     |         1.245ms |       1.934ms |           2.673ms |           3.602ms |  22.231ms |
-| wrap             |         3.298ms |       6.951ms |           7.403ms |          14.687ms |  80.052ms |
+Latest, Jan 28, 2017 flexmark-java 0.13.1, intellij-markdown from EAP 2017, commonmark-java
+0.8.0:
+
+| File             | commonmark-java | flexmark-java | intellij-markdown |   pegdown |
+|:-----------------|----------------:|--------------:|------------------:|----------:|
+| README-SLOW      |         0.420ms |       0.812ms |           2.027ms |  15.483ms |
+| VERSION          |         0.743ms |       1.425ms |           4.057ms |  42.936ms |
+| commonMarkSpec   |        31.025ms |      44.465ms |         600.654ms | 575.131ms |
+| markdown_example |         8.490ms |      10.502ms |         223.593ms | 983.640ms |
+| spec             |         4.719ms |       6.249ms |          35.883ms | 307.176ms |
+| table            |         0.229ms |       0.623ms |           0.800ms |   3.642ms |
+| table-format     |         1.385ms |       2.881ms |           4.150ms |  23.592ms |
+| wrap             |         3.804ms |       4.589ms |          16.609ms |  86.383ms |
 
 Ratios of above:
 
-| File             | commonmark-java | flexmark-java | flexmark-java-all | intellij-markdown |   pegdown |
-|:-----------------|----------------:|--------------:|------------------:|------------------:|----------:|
-| README-SLOW      |            1.00 |          1.65 |              1.71 |              3.48 |     31.20 |
-| VERSION          |            1.00 |          1.29 |              1.47 |              4.50 |     52.46 |
-| commonMarkSpec   |            1.00 |          1.58 |              1.64 |             18.40 |     17.61 |
-| markdown_example |            1.00 |          1.07 |              1.12 |             23.11 |    103.96 |
-| spec             |            1.00 |          1.25 |              1.35 |              6.90 |     58.35 |
-| table            |            1.00 |          2.47 |              2.61 |              2.86 |     14.35 |
-| table-format     |            1.00 |          1.55 |              2.15 |              2.89 |     17.86 |
-| wrap             |            1.00 |          2.11 |              2.24 |              4.45 |     24.27 |
-| -----------      |       --------- |     --------- |         --------- |         --------- | --------- |
-| overall          |            1.00 |          1.49 |              1.58 |             16.44 |     37.49 |
+| File             | commonmark-java | flexmark-java | intellij-markdown |   pegdown |
+|:-----------------|----------------:|--------------:|------------------:|----------:|
+| README-SLOW      |            1.00 |          1.93 |              4.83 |     36.88 |
+| VERSION          |            1.00 |          1.92 |              5.46 |     57.78 |
+| commonMarkSpec   |            1.00 |          1.43 |             19.36 |     18.54 |
+| markdown_example |            1.00 |          1.24 |             26.34 |    115.86 |
+| spec             |            1.00 |          1.32 |              7.60 |     65.09 |
+| table            |            1.00 |          2.72 |              3.49 |     15.90 |
+| table-format     |            1.00 |          2.08 |              3.00 |     17.03 |
+| wrap             |            1.00 |          1.21 |              4.37 |     22.71 |
+| -----------      |       --------- |     --------- |         --------- | --------- |
+| overall          |            1.00 |          1.41 |             17.47 |     40.11 |
 
-| File             | commonmark-java | flexmark-java | flexmark-java-all | intellij-markdown |   pegdown |
-|:-----------------|----------------:|--------------:|------------------:|------------------:|----------:|
-| README-SLOW      |            0.60 |          1.00 |              1.04 |              2.11 |     18.86 |
-| VERSION          |            0.77 |          1.00 |              1.14 |              3.49 |     40.65 |
-| commonMarkSpec   |            0.63 |          1.00 |              1.04 |             11.68 |     11.18 |
-| markdown_example |            0.94 |          1.00 |              1.05 |             21.70 |     97.61 |
-| spec             |            0.80 |          1.00 |              1.08 |              5.51 |     46.60 |
-| table            |            0.40 |          1.00 |              1.06 |              1.16 |      5.80 |
-| table-format     |            0.64 |          1.00 |              1.38 |              1.86 |     11.49 |
-| wrap             |            0.47 |          1.00 |              1.06 |              2.11 |     11.52 |
-| -----------      |       --------- |     --------- |         --------- |         --------- | --------- |
-| overall          |            0.67 |          1.00 |              1.06 |             11.03 |     25.16 |
+| File             | commonmark-java | flexmark-java | intellij-markdown |   pegdown |
+|:-----------------|----------------:|--------------:|------------------:|----------:|
+| README-SLOW      |            0.52 |          1.00 |              2.50 |     19.07 |
+| VERSION          |            0.52 |          1.00 |              2.85 |     30.12 |
+| commonMarkSpec   |            0.70 |          1.00 |             13.51 |     12.93 |
+| markdown_example |            0.81 |          1.00 |             21.29 |     93.66 |
+| spec             |            0.76 |          1.00 |              5.74 |     49.15 |
+| table            |            0.37 |          1.00 |              1.28 |      5.85 |
+| table-format     |            0.48 |          1.00 |              1.44 |      8.19 |
+| wrap             |            0.83 |          1.00 |              3.62 |     18.83 |
+| -----------      |       --------- |     --------- |         --------- | --------- |
+| overall          |            0.71 |          1.00 |             12.41 |     28.48 |
 
 * [VERSION.md] is the version log file I use for Markdown Navigator
 * [commonMarkSpec.md] is a 33k line file used in [intellij-markdown] test suite for performance

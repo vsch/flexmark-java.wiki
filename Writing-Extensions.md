@@ -398,7 +398,8 @@ New extension points for the parser:
 
 An option to have blank lines appear as `BlankLine` nodes in the AST requires that any custom
 Block nodes which you want to contain blank lines to implement `BlankLineContainer` interface.
-It has no methods at this time and is only used to identify which blocks can contain blank lines.
+It has no methods at this time and is only used to identify which blocks can contain blank
+lines.
 
 Classes inheriting custom nodes from `ListBlock` and `ListItem` will automatically inherit the
 blank line handling except for moving blank lines at the end of block to the parent when the
@@ -518,6 +519,16 @@ To provide custom formatting, Implement `FormatterExtension` and register a
 `NodeFormatterFactory` for your node formatter. The behavior and API is similar to
 `NodeRenderer` except markdown is expected and the `FormattingPhase` is adapted to Markdown
 documents instead of HTML.
+
+Best source of sample code is existing extensions that implement custom node formatting and the
+formatter module itself:
+
+* `flexmark-ext-abbreviation`
+* `flexmark-ext-definition`
+* `flexmark-ext-footnotes`
+* `flexmark-ext-jekyll-front-matter`
+* `flexmark-ext-tables`
+* `flexmark-formatter`
 
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content

@@ -78,7 +78,7 @@ lazy continuation
             with uneven indent
                with uneven indent
          indented code
-``````
+`````
 
 ##### CommonMark Output
 
@@ -229,6 +229,18 @@ These are defined in the `Formatter` class:
 
 * `KEEP_EXPLICIT_LINKS_AT_START`: default `false`, when `true` image links will always be
   wrapped to be the first non space on the line
+
+### Source Code Samples
+
+Best source of sample code is existing extensions that implement custom node formatting and the
+formatter module itself:
+
+* `flexmark-ext-abbreviation`
+* `flexmark-ext-definition`
+* `flexmark-ext-footnotes`
+* `flexmark-ext-jekyll-front-matter`
+* `flexmark-ext-tables`
+* `flexmark-formatter`
 
 [PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java
 

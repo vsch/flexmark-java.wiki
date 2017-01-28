@@ -4,6 +4,7 @@
 - [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
 - [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
 - [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
+- [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
 
 
 ### Parse and render to HTML
@@ -385,10 +386,199 @@ public class JekyllIncludeFileSample {
 }
 ```
 
+### Include Markdown and HTML File Content
+
+Source:
+[PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java).
+
+The `flexmark-formatter` module renders the AST as markdown with various formatting options to
+clean up and make the source consistent. This also comes with an API to allow extensions to
+provide formatting options and and handle rendering of markdown for custom nodes.
+
+The `Formatter` class is a renderer that outputs markdown and formats it to specified options.
+Use it in place of `HtmlRenderer` to get formatted markdown. It can also be used to convert
+indentations from one `ParserEmulationProfile` to another:
+
+```java
+package com.vladsch.flexmark.samples;
+
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.formatter.internal.Formatter;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.profiles.pegdown.Extensions;
+import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.util.options.DataHolder;
+import com.vladsch.flexmark.util.options.MutableDataSet;
+
+public class PegdownToCommonMark {
+    static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
+            Extensions.ALL
+    );
+
+    static final MutableDataSet FORMAT_OPTIONS = new MutableDataSet();
+    static {
+        // copy extensions from Pegdown compatible to Formatting
+        FORMAT_OPTIONS.set(Parser.EXTENSIONS, OPTIONS.get(Parser.EXTENSIONS));
+    }
+
+    static final Parser PARSER = Parser.builder(OPTIONS).build();
+    static final Formatter RENDERER = Formatter.builder(FORMAT_OPTIONS).build();
+
+    // use the PARSER to parse and RENDERER to parse pegdown indentation rules and render CommonMark
+
+    public static void main(String[] args) {
+        final String pegdown = "#Heading\n" +
+                "-----\n" +
+                "paragraph text \n" +
+                "lazy continuation\n" +
+                "\n" +
+                "* list item\n" +
+                "    > block quote\n" +
+                "    lazy continuation\n" +
+                "\n" +
+                "~~~info\n" +
+                "        with uneven indent\n" +
+                "           with uneven indent\n" +
+                "     indented code\n" +
+                "~~~ \n" +
+                "\n" +
+                "        with uneven indent\n" +
+                "           with uneven indent\n" +
+                "     indented code\n" +
+                "1. numbered item 1   \n" +
+                "1. numbered item 2   \n" +
+                "1. numbered item 3   \n" +
+                "    - bullet item 1   \n" +
+                "    - bullet item 2   \n" +
+                "    - bullet item 3   \n" +
+                "        1. numbered sub-item 1   \n" +
+                "        1. numbered sub-item 2   \n" +
+                "        1. numbered sub-item 3   \n" +
+                "    \n" +
+                "    ~~~info\n" +
+                "            with uneven indent\n" +
+                "               with uneven indent\n" +
+                "         indented code\n" +
+                "    ~~~ \n" +
+                "    \n" +
+                "            with uneven indent\n" +
+                "               with uneven indent\n" +
+                "         indented code\n" +
+                "";
+        System.out.println("pegdown\n");
+        System.out.println(pegdown);
+
+        Node document = PARSER.parse(pegdown);
+        String commonmark = RENDERER.render(document);
+
+        System.out.println("\n\nCommonMark\n");
+        System.out.println(commonmark);
+    }
+}
+```
+
+will convert pegdown 4 space indent to CommonMark list item text column indent.
+
+##### Pegdown Input
+
+`````markdown
+#Heading
+-----
+paragraph text
+lazy continuation
+
+* list item
+    > block quote
+    lazy continuation
+
+~~~info
+        with uneven indent
+           with uneven indent
+     indented code
+~~~
+
+        with uneven indent
+           with uneven indent
+     indented code
+1. numbered item 1
+1. numbered item 2
+1. numbered item 3
+    - bullet item 1
+    - bullet item 2
+    - bullet item 3
+        1. numbered sub-item 1
+        1. numbered sub-item 2
+        1. numbered sub-item 3
+
+    ~~~info
+            with uneven indent
+               with uneven indent
+         indented code
+    ~~~
+
+            with uneven indent
+               with uneven indent
+         indented code
+`````
+
+##### CommonMark Output
+
+Converted to CommonMark indents, ATX heading spaces added, blank lines added, fenced and
+indented code indents minimized:
+
+``````markdown
+# Heading
+
+-----
+
+paragraph text
+lazy continuation
+
+* list item
+
+  > block quote
+  > lazy continuation
+
+~~~info
+   with uneven indent
+      with uneven indent
+indented code
+~~~
+
+       with uneven indent
+          with uneven indent
+    indented code
+
+1. numbered item 1
+2. numbered item 2
+3. numbered item 3
+   - bullet item 1
+   - bullet item 2
+   - bullet item 3
+     1. numbered sub-item 1
+     2. numbered sub-item 2
+     3. numbered sub-item 3
+
+   ~~~info
+      with uneven indent
+         with uneven indent
+   indented code
+   ~~~
+
+          with uneven indent
+             with uneven indent
+       indented code
+
+``````
+
+
+
 <!--
 ### API documentation
 
 Javadocs are not available online <!--on
 [javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).-->
  -->
+
+
 
