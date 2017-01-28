@@ -2,6 +2,8 @@ The `flexmark-formatter` module renders the AST as markdown with various formatt
 clean up and make the source consistent. This also comes with an API to allow extensions to
 provide formatting options and and handle rendering of markdown for custom nodes.
 
+The `Formatter` class is a renderer that outputs markdown and formats it to specified options:
+
 * `FORMATTER_EMULATION_PROFILE`: default `Parser.PARSER_EMULATION_PROFILE`, emulation profile to
   use for formatting. Can be used to change indenting rules from the ones used by the parser.
 
@@ -34,7 +36,7 @@ provide formatting options and and handle rendering of markdown for custom nodes
   all content lines
 
 * `FENCED_CODE_MINIMIZE_INDENT`: default `false`, when true will remove extra indent common to
-                                                    all content lines
+  all content lines
 
 * `FENCED_CODE_MATCH_CLOSING_MARKER`: default `false`, when true opening marker will be used for
   closing marker
@@ -84,7 +86,9 @@ provide formatting options and and handle rendering of markdown for custom nodes
   * `SORT`: sort in alphabetical order by reference text
   * `SORT_UNUSED_LAST`: sort in alphabetical order by reference text, put unreferenced ones last
 
-* `KEEP_IMAGE_LINKS_AT_START`: default `KeepAtStartOfLine.JEKYLL`,
+* `KEEP_IMAGE_LINKS_AT_START`: default `false`, when `true` image links will always be wrapped
+  to be the first non space on the line
 
-* `KEEP_EXPLICIT_LINKS_AT_START`: default `KeepAtStartOfLine.JEKYLL`,
+* `KEEP_EXPLICIT_LINKS_AT_START`: default `false`, when `true` image links will always be
+  wrapped to be the first non space on the line
 
