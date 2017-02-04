@@ -152,7 +152,7 @@ Defined in `Parser` class:
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
 - `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
-  ![](someURL?
+  ![](http://someURL?
   ......
   )
   as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)`
@@ -679,34 +679,34 @@ The simulated TOC tag has the following format: `[TOC style]: # "Title"`
 
 1. `style` consists of space separated list of options:
 
-   - `levels=levelList` where level list is a comma separated list of levels or ranges. Default
+   * `levels=levelList` where level list is a comma separated list of levels or ranges. Default
      is to include heading levels 2 and 3. Examples:
-     - `levels=4` include levels 2,3 and 4
-     - `levels=2-4` include levels 2,3 and 4. same as `levels=4`
-     - `levels=2-4,5` include levels 2,3,4 and 5
-     - `levels=1,3` include levels 1 and 3
+     * `levels=4` include levels 2,3 and 4
+     * `levels=2-4` include levels 2,3 and 4. same as `levels=4`
+     * `levels=2-4,5` include levels 2,3,4 and 5
+     * `levels=1,3` include levels 1 and 3
 
-   - `html` simulated TOC only, generate HTML version of the TOC content
+   * `html` simulated TOC only, generate HTML version of the TOC content
 
-   - `markdown` simulated TOC only, generate Markdown version of the TOC content
+   * `markdown` simulated TOC only, generate Markdown version of the TOC content
 
-   - `text` to only include the text of the heading
+   * `text` to only include the text of the heading
 
-   - `formatted` to include text and inline formatting
+   * `formatted` to include text and inline formatting
 
-   - `bullet` to use a bullet list for the TOC items
+   * `bullet` to use a bullet list for the TOC items
 
-   - `numbered` to use a numbered list for TOC items
+   * `numbered` to use a numbered list for TOC items
 
-   - `hierarchy`: hierarchical list of headings
+   * `hierarchy`: hierarchical list of headings
 
-   - `flat`: flat list of headings
+   * `flat`: flat list of headings
 
-   - `reversed`: flat reversed list of headings
+   * `reversed`: flat reversed list of headings
 
-   - `increasing`: flat, alphabetically increasing by heading text
+   * `increasing`: flat, alphabetically increasing by heading text
 
-   - `decreasing`: flat, alphabetically decreasing by heading text
+   * `decreasing`: flat, alphabetically decreasing by heading text
 
 2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
    heading will be generated for the table of contents. `#` prefix in the title will specify the
@@ -804,10 +804,6 @@ literal values 2
 document starts here
 ```
 
-<!-- @formatter:off -->
-[commonmark.js]: https://github.com/jgm/commonmark.js
-<!-- @formatter:on -->
-
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
 
@@ -820,12 +816,13 @@ Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`
 No options are defined. Extensions that do no support YouTrack formatting will not generate any
 output for their corresponding nodes.
 
+[autolink-java]: https://github.com/robinst/autolink-java
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
+[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
-[autolink-java]: https://github.com/robinst/autolink-java
-[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [CommonMark]: http://commonmark.org/
+[commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: http://semver.org/
 

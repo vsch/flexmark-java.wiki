@@ -217,7 +217,7 @@ requires markdown conversion to HTML or should be included as is.
 
 Markdown include sample is effectively:
 
-- Included File `test.md`
+* Included File `test.md`
 
   ```markdown
   ## Included Heading
@@ -227,7 +227,7 @@ Markdown include sample is effectively:
   [ref]: http://example.com
   ```
 
-- Main Document
+* Main Document
 
   ```markdown
   http://github.com/vsch/flexmark-java
@@ -237,7 +237,7 @@ Markdown include sample is effectively:
   {% include test.md %}
   ```
 
-- Rendered Html
+* Rendered Html
 
   ```html
   <p><a href="http://github.com/vsch/flexmark-java">http://github.com/vsch/flexmark-java</a></p>
@@ -248,13 +248,13 @@ Markdown include sample is effectively:
 
 Raw content include sample is effectively:
 
-- Included File `test.html`
+* Included File `test.html`
 
   ```html
   <p>some text</p>
   ```
 
-- Main Document
+* Main Document
 
   ```markdown
   http://github.com/vsch/flexmark-java
@@ -264,7 +264,7 @@ Raw content include sample is effectively:
   {% include test.html %}
   ```
 
-- Rendered Html
+* Rendered Html
 
   ```html
   <p><a href="http://github.com/vsch/flexmark-java">http://github.com/vsch/flexmark-java</a></p>
@@ -566,13 +566,10 @@ indented code indents minimized:
                  with uneven indent
            indented code
 
-
 <!--
 ### API documentation
 
 Javadocs are not available online <!--on
 [javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).-->
- -->
-
-
+-->
 

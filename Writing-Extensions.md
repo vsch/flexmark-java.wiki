@@ -269,25 +269,25 @@ For Option data keys for the `HtmlRenderer` see [[Extensions: Renderer|Extension
    `PhasedNodeRenderer` allows an extension to generate HTML for various parts of the HTML
    document. These phases are listed in the order of their occurrence during document rendering:
 
-   - `HEAD_TOP`
+   * `HEAD_TOP`
 
-   - `HEAD`
+   * `HEAD`
 
-   - `HEAD_CSS`
+   * `HEAD_CSS`
 
-   - `HEAD_SCRIPTS`
+   * `HEAD_SCRIPTS`
 
-   - `HEAD_BOTTOM`
+   * `HEAD_BOTTOM`
 
-   - `BODY_TOP`
+   * `BODY_TOP`
 
-   - `BODY`
+   * `BODY`
 
-   - `BODY_BOTTOM`
+   * `BODY_BOTTOM`
 
-   - `BODY_LOAD_SCRIPTS`
+   * `BODY_LOAD_SCRIPTS`
 
-   - `BODY_SCRIPTS`
+   * `BODY_SCRIPTS`
 
    `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node ast)`
    method. It is called for every node in the document.
@@ -380,16 +380,16 @@ properties.
 
 New extension points for the parser:
 
-- `ParagraphPreProcessor` is used by the `ParagraphBlock` to extract reference definitions from
+* `ParagraphPreProcessor` is used by the `ParagraphBlock` to extract reference definitions from
   the beginning of the paragraph, but can be used by any other block for the same purpose. Any
   custom block pre-processors will be called first, in order of their registration. Multiple
   calls may result since removal of some text can expose text for another pre-processor. Block
   pre-processors are called until no changes to the block are made.
 
-- `InlineParserFactory` is used to override the default inline parser. Only one custom inline
+* `InlineParserFactory` is used to override the default inline parser. Only one custom inline
   parser factory can be set. If none are set then the default will be used.
 
-- `LinkRefProcessor` is used to create custom elements that syntactically derive from link refs:
+* `LinkRefProcessor` is used to create custom elements that syntactically derive from link refs:
   `[]` or `![]`. This will work correctly for nested `[]` in the element and allows for treating
   the leading `!` as plain text if the custom element does not use it. Footnotes (`[^footnote
   ref]`) and wiki links (`[[]]` or `[[text|link]]`) are examples of such elements.
@@ -453,10 +453,10 @@ class CustomNodeRenderer implements NodeRenderer {
 
 For the pentalty of increased stack use the added benefits are:
 
-- indenting child tags
-- attributes are easier to handle since they only require setting the attributes with `.attr()`
+* indenting child tags
+* attributes are easier to handle since they only require setting the attributes with `.attr()`
   and using `.withAttr()` call before the `tag...()` method
-- tag is automatically close The previous behavior of using explicit attribute parameter is
+* tag is automatically close The previous behavior of using explicit attribute parameter is
   still preserved.
 
 The indentation useful for testing because it is easier to visually validate and correlate:
@@ -532,11 +532,11 @@ formatter module itself:
 
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content
+[autolink-java]: https://github.com/robinst/autolink-java
 [CommonMark]: http://commonmark.org/
+[commonmark.js]: https://github.com/jgm/commonmark.js
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
+[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: http://semver.org/
-[autolink-java]: https://github.com/robinst/autolink-java
-[commonmark.js]: https://github.com/jgm/commonmark.js
-[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 

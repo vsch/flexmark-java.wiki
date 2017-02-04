@@ -21,9 +21,8 @@ Defined in `DefinitionExtension` class:
 | MARKER_SPACES | `1`           | minimum number of spaces after definition item marker for valid definition item |
 | TILDE_MARKER  | `true`        | enable use of `~` as definition item marker                                     |
 
-:information_source: this extension uses list parsing and indentation rules and will its best to align list
-item and definition item parsing according to selected options.
-
+:information_source: this extension uses list parsing and indentation rules and will its best to
+align list item and definition item parsing according to selected options.
 
 ### Syntax
 
@@ -119,6 +118,5 @@ Will result in the following HTML:
 </dl>
 ```
 
-
-
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
+

@@ -29,13 +29,13 @@ with the following features:
 
 ### Wiki Topics
 
-- [[Usage]]
-- [[Pegdown Migration]]
-- [[Extensions]]
-- [[Markdown Formatter]]
-- [[Writing Extensions]]
-- [[Testing]]
-- [[Basic Benchmarks]]
+* [[Usage]]
+* [[Pegdown Migration]]
+* [[Extensions]]
+* [[Markdown Formatter]]
+* [[Writing Extensions]]
+* [[Testing]]
+* [[Basic Benchmarks]]
 
 ### Requirements
 
@@ -44,10 +44,10 @@ with the following features:
 
 ### Changes from commonmark-java project
 
-- The project is on [![Maven Central status]][flexmark-java on Maven]
-- Java compatibility now 1.7
-- Android compatibility to be added
-- No attempt is made to keep API backward compatibility to the original project.
+* The project is on [![Maven Central status]][flexmark-java on Maven]
+* Java compatibility now 1.7
+* Android compatibility to be added
+* No attempt is made to keep API backward compatibility to the original project.
 
   API is changing and will continue to evolve before 1.0 release.
 
@@ -107,70 +107,70 @@ construct and every extension.
 The end goal is to have a parser that can be easily extended to be compatible with major
 processor families and individual processor variations:
 
-- [CommonMark] (spec 0.27)
-  - [ ] [League/CommonMark]
-  - [GitHub] Comments
-- [Kramdown]
-  - [ ] [Jekyll]
-- [Markdown.pl][Markdown]
-  - [ ] [Php Markdown Extra]
-  - [GitHub] Docs
-- FixedIndent
-  - [MultiMarkdown]
-  - [Pegdown]
+* [CommonMark] (spec 0.27)
+  * [ ] &nbsp;[League/CommonMark]
+  * [GitHub] Comments
+* [Kramdown]
+  * [ ] &nbsp;[Jekyll]
+* [Markdown.pl][Markdown]
+  * [ ] &nbsp;[Php Markdown Extra]
+  * [GitHub] Docs
+* FixedIndent
+  * [MultiMarkdown]
+  * [Pegdown]
 
-[Jekyll]: https://jekyllrb.com
 [CommonMark]: http://commonmark.org/
-[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
-[GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
+[commonmark-java]: https://github.com/atlassian/commonmark-java
+[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
+[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
+[GitHub]: https://github.com/vsch/laravel-translation-manager
+[intellij-markdown]: https://github.com/valich/intellij-markdown
+[Jekyll]: https://jekyllrb.com
 [JetBrains]: https://plugins.jetbrains.com
 [Kramdown]: http://kramdown.gettalong.org/
+[League/CommonMark]: https://github.com/thephpleague/commonmark
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 [Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
-[commonmark-java]: https://github.com/atlassian/commonmark-java
-[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
-[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
-[intellij-markdown]: https://github.com/valich/intellij-markdown
 [pegdown]: http://pegdown.org
+[PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
 [.gitignore]: http://hsz.mobi
 [Android Studio]: http://developer.android.com/sdk/installing/studio.html
 [AppCode]: http://www.jetbrains.com/objc
+[autolink-java]: https://github.com/robinst/autolink-java
 [CLion]: https://www.jetbrains.com/clion
+[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
+[commonmark.js]: https://github.com/jgm/commonmark.js
+[commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
 [Craig's List]: http://montreal.en.craigslist.ca/
 [DataGrip]: https://www.jetbrains.com/datagrip
-[GitHub]: https://github.com/vsch/laravel-translation-manager
+[flexmark-java]: https://github.com/vsch/flexmark-java
+[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
+[GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
 [GitHub Issues page]: issues
+[hang-pegdown.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown.md
+[hang-pegdown2.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown2.md
+[idea-markdown]: https://github.com/nicoulaj/idea-markdown
 [IntelliJ IDEA]: http://www.jetbrains.com/idea
 [JetBrains plugin comment and rate page]: https://plugins.jetbrains.com/plugin/writeComment?pr=&pluginId=7896
 [JetBrains plugin page]: https://plugins.jetbrains.com/plugin?pr=&pluginId=7896
 [Kotlin]: http://kotlinlang.org
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
+[nicoulaj]: https://github.com/nicoulaj
+[nicoulaj/idea-markdown plugin]: https://github.com/nicoulaj/idea-markdown
+[Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
 [PhpExtra]: https://michelf.ca/projects/php-markdown/extra/
 [PhpStorm]: http://www.jetbrains.com/phpstorm
 [Pipe Table Formatter]: https://github.com/anton-dev-ua/PipeTableFormatter
 [PyCharm]: http://www.jetbrains.com/pycharm
 [RubyMine]: http://www.jetbrains.com/ruby
 [Semantic Versioning]: http://semver.org/
-[VERSION.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/VERSION.md
-[WebStorm]: http://www.jetbrains.com/webstorm
-[autolink-java]: https://github.com/robinst/autolink-java
-[commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
-[commonmark.js]: https://github.com/jgm/commonmark.js
-[flexmark-java]: https://github.com/vsch/flexmark-java
-[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
-[hang-pegdown.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown.md
-[hang-pegdown2.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown2.md
-[idea-markdown]: https://github.com/nicoulaj/idea-markdown
-[nicoulaj]: https://github.com/nicoulaj
-[nicoulaj/idea-markdown plugin]: https://github.com/nicoulaj/idea-markdown
 [sirthias]: https://github.com/sirthias
 [spec.txt]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/spec.md
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
+[VERSION.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/VERSION.md
 [vsch/pegdown]: https://github.com/vsch/pegdown/tree/develop
+[WebStorm]: http://www.jetbrains.com/webstorm
 [wrap.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/wrap.md
-[PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
-[Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
-[League/CommonMark]: https://github.com/thephpleague/commonmark
 
