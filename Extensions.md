@@ -23,6 +23,7 @@
     - [Superscript](#superscript)
     - [Tables](#tables)
     - [Table of Contents](#table-of-contents)
+    - [Typographic](#typographic)
     - [WikiLinks](#wikilinks)
     - [XWiki Macro Extension](#xwiki-macro-extension)
     - [YAML front matter](#yaml-front-matter)
@@ -743,6 +744,34 @@ Defined in `SimTocExtension` class:
 
 \* :warning: These keys are references to the keys in the TocExtension. The two sets refer to
 the same data points in the data set.
+
+### Typographic
+
+Converts plain text to typographic characters for:
+
+Use class `TypographicExtension` in artifact `flexmark-ext-typographic`.
+
+The following options are available:
+
+Defined in `TypographicExtension` class:
+
+| Static Field           | Default Value | Description                                                                      |
+|------------------------|---------------|----------------------------------------------------------------------------------|
+| ENABLE_QUOTES          | `true`        | process quotes `"`, `'`, `<<`, `>>`                                              |
+| ENABLE_SMARTS          | `true`        | process smarts: `'`, `...`, `. . .`, `--`, `---`                                 |
+| ANGLE_QUOTE_CLOSE      | `"&raquo;"`   | what to use for corresponding typographic sequence                               |
+| ANGLE_QUOTE_OPEN       | `"&laquo;"`   | what to use for corresponding typographic sequence                               |
+| ANGLE_QUOTE_UNMATCHED  | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
+| DOUBLE_QUOTE_CLOSE     | `"&rdquo;"`   | what to use for corresponding typographic sequence                               |
+| DOUBLE_QUOTE_OPEN      | `"&ldquo;"`   | what to use for corresponding typographic sequence                               |
+| DOUBLE_QUOTE_UNMATCHED | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
+| ELLIPSIS               | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
+| ELLIPSIS_SPACED        | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
+| EM_DASH                | `"&mdash;"`   | what to use for corresponding typographic sequence                               |
+| EN_DASH                | `"&ndash;"`   | what to use for corresponding typographic sequence                               |
+| SINGLE_QUOTE_CLOSE     | `"&rsquo;"`   | what to use for corresponding typographic sequence                               |
+| SINGLE_QUOTE_OPEN      | `"&lsquo;"`   | what to use for corresponding typographic sequence                               |
+| SINGLE_QUOTE_UNMATCHED | `"&rsquo;"`   | what to use when neither opening nor closing sequence or null if to leave as is. |
 
 ### WikiLinks
 

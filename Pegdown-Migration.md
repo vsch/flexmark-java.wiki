@@ -34,10 +34,9 @@ public class PegdownOptions {
 [pegdown] in addition to extensions available in pegdown 1.6.0, the following extensions are
 available:
 
-* `SMARTS`: :warning: Not Implemented. Beautifies `...` `. . .`, `--` and `---` to `…`, `…`, `–`
-  and `—` respectively.
-* `QUOTES`: :warning: Not Implemented. Beautifies single quotes `'`, `"`, `<<` and `>>` to `‘`
-  `’` `‛`, `“` `”` `‟`, `«` and `»`
+* `SMARTS`: Beautifies `...` `. . .`, `--` and `---` to `…`, `…`, `–` and `—` respectively.
+* `QUOTES`: Beautifies single quotes `'`, `"`, `<<` and `>>` to `‘` `’` `‛`, `“` `”` `‟`, `«`
+  and `»`
 * `SMARTYPANTS`: Convenience extension enabling both, `SMARTS` and `QUOTES`, at once.
 * `ABBREVIATIONS`: Abbreviations in the way of [PHP Markdown Extra].
 * `ANCHORLINKS`: Generate anchor links for headers by taking the first range of alphanumerics
@@ -153,13 +152,13 @@ available:
     </div>
 </div>
 
-[Extensions.java]: ../blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/Extensions.java
+[Extensions.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/Extensions.java
 [flexmark-java]: https://github.com/vsch/flexmark-java
 [Github-flavoured-Markdown]: http://github.github.com/github-flavored-markdown/
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
 [Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
 [pegdown]: http://pegdown.org
-[PegdownOptionsAdapter.java]: ../blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/PegdownOptionsAdapter.java
+[PegdownOptionsAdapter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/PegdownOptionsAdapter.java
 [PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
 [PHP Markdown Extra: definition list]: http://michelf.com/projects/php-markdown/extra/#def-list
 [PHP Markdown Extra: fenced code]: http://michelf.com/projects/php-markdown/extra/#fenced-code-blocks
