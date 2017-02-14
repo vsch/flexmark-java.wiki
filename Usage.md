@@ -5,6 +5,7 @@
 - [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
 - [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
 - [Render AST as Markdown with Formatting Options](#render-ast-as-markdown-with-formatting-options)
+- [Render HTML to PDF](#render-html-to-pdf)
 
 
 ### Parse and render to HTML
@@ -485,17 +486,17 @@ will convert pegdown 4 space indent to CommonMark list item text column indent.
     -----
     paragraph text
     lazy continuation
-    
+
     * list item
         > block quote
         lazy continuation
-    
+
     ~~~info
             with uneven indent
                with uneven indent
          indented code
     ~~~
-    
+
             with uneven indent
                with uneven indent
          indented code
@@ -508,13 +509,13 @@ will convert pegdown 4 space indent to CommonMark list item text column indent.
             1. numbered sub-item 1
             1. numbered sub-item 2
             1. numbered sub-item 3
-    
+
         ~~~info
                 with uneven indent
                    with uneven indent
              indented code
         ~~~
-    
+
                 with uneven indent
                    with uneven indent
              indented code
@@ -525,27 +526,27 @@ Converted to CommonMark indents, ATX heading spaces added, blank lines added, fe
 indented code indents minimized:
 
     # Heading
-    
+
     -----
-    
+
     paragraph text
     lazy continuation
-    
+
     * list item
-    
+
       > block quote
       > lazy continuation
-    
+
     ~~~info
        with uneven indent
           with uneven indent
     indented code
     ~~~
-    
+
            with uneven indent
               with uneven indent
         indented code
-    
+
     1. numbered item 1
     2. numbered item 2
     3. numbered item 3
@@ -555,16 +556,160 @@ indented code indents minimized:
          1. numbered sub-item 1
          2. numbered sub-item 2
          3. numbered sub-item 3
-    
+
        ~~~info
           with uneven indent
              with uneven indent
        indented code
        ~~~
-    
+
               with uneven indent
                  with uneven indent
            indented code
+
+### Render HTML to PDF
+
+Source:
+[PdfConverter.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PdfConverter.java).
+
+The `flexmark-pdf-converter` module renders HTML to PDF using
+[Open HTML To PDF](https://github.com/danfickle/openhtmltopdf)
+
+```java
+package com.vladsch.flexmark.samples;
+
+import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.pdf.converter.PdfConverterExtension;
+import com.vladsch.flexmark.profiles.pegdown.Extensions;
+import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.util.options.MutableDataHolder;
+import org.apache.commons.io.IOUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.StringWriter;
+
+public class PdfConverter {
+    static final MutableDataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
+            Extensions.ALL & ~(Extensions.ANCHORLINKS | Extensions.EXTANCHORLINKS_WRAP)
+    ).toMutable();
+
+    static String getResourceFileContent(String resourcePath) {
+        StringWriter writer = new StringWriter();
+        getResourceFileContent(writer, resourcePath);
+        return writer.toString();
+    }
+
+    private static void getResourceFileContent(final StringWriter writer, final String resourcePath) {
+        InputStream inputStream = PdfConverter.class.getResourceAsStream(resourcePath);
+        try {
+            IOUtils.copy(inputStream, writer, "UTF-8");
+            inputStream.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        final String pegdown = "#Heading\n" +
+                "-----\n" +
+                "paragraph text \n" +
+                "lazy continuation\n" +
+                "\n" +
+                "* list item\n" +
+                "    > block quote\n" +
+                "    lazy continuation\n" +
+                "\n" +
+                "~~~info\n" +
+                "   with uneven indent\n" +
+                "      with uneven indent\n" +
+                "indented code\n" +
+                "~~~ \n" +
+                "\n" +
+                "       with uneven indent\n" +
+                "          with uneven indent\n" +
+                "    indented code\n" +
+                "1. numbered item 1   \n" +
+                "1. numbered item 2   \n" +
+                "1. numbered item 3   \n" +
+                "    - bullet item 1   \n" +
+                "    - bullet item 2   \n" +
+                "    - bullet item 3   \n" +
+                "        1. numbered sub-item 1   \n" +
+                "        1. numbered sub-item 2   \n" +
+                "        1. numbered sub-item 3   \n" +
+                "    \n" +
+                "    ~~~info\n" +
+                "       with uneven indent\n" +
+                "          with uneven indent\n" +
+                "    indented code\n" +
+                "    ~~~ \n" +
+                "    \n" +
+                "           with uneven indent\n" +
+                "              with uneven indent\n" +
+                "        indented code\n" +
+                "";
+        System.out.println("pegdown\n");
+        System.out.println(pegdown);
+
+        final Parser PARSER = Parser.builder(OPTIONS).build();
+        final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
+
+        Node document = PARSER.parse(pegdown);
+        String html = RENDERER.render(document);
+
+        PdfConverterExtension.exportToPdf("~/flexmark-java.pdf", html,"", OPTIONS);
+    }
+}
+```
+
+##### Pegdown Markdown Input
+
+    #Heading
+    -----
+    paragraph text
+    lazy continuation
+
+    * list item
+        > block quote
+        lazy continuation
+
+    ~~~info
+       with uneven indent
+          with uneven indent
+    indented code
+    ~~~
+
+           with uneven indent
+              with uneven indent
+        indented code
+    1. numbered item 1
+    1. numbered item 2
+    1. numbered item 3
+        - bullet item 1
+        - bullet item 2
+        - bullet item 3
+            1. numbered sub-item 1
+            1. numbered sub-item 2
+            1. numbered sub-item 3
+
+        ~~~info
+           with uneven indent
+              with uneven indent
+        indented code
+        ~~~
+
+               with uneven indent
+                  with uneven indent
+            indented code
+
+##### PDF output
+
+[flexmark-java.pdf](resources/flexmark-java.pdf) 
+
+![flexmark-java-pdf image](resources/flexmark-java-pdf.png) 
 
 <!--
 ### API documentation

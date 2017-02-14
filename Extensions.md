@@ -5,6 +5,7 @@
 - [Parser](#parser)
 - [Renderer](#renderer)
 - [Formatting Module](#formatting-module)
+- [PDF Output Module](#pdf-output-module)
 - [Available Extensions](#available-extensions)
     - [Abbreviation](#abbreviation)
     - [AnchorLink](#anchorlink)
@@ -286,6 +287,13 @@ Formatter renders the AST as markdown with various formatting options to clean u
 source consistent and possibly convert from one indentation rule set to another. Formatter API
 allows extensions to provide and handle formatting options for custom nodes. See:
 [[Markdown Formatter]]
+
+### PDF Output Module
+
+HTML to PDF conversion is done using [Open HTML To PDF] library by `PdfConverterExtension` in
+`flexmark-pdf-converter` module.
+
+[[Usage PDF Output|Usage#pdf-output]]
 
 ## Available Extensions
 
@@ -646,9 +654,9 @@ When used with `Formatter` renderer with default options will convert:
 ```markdown
 day|time|spent
 :---|:---:|--:
-nov. 2. tue|10:00|4h 40m 
+nov. 2. tue|10:00|4h 40m
 nov. 3. thu|11:00|4h
-nov. 7. mon|10:20|4h 20m 
+nov. 7. mon|10:20|4h 20m
 total:|| **13h**
 ```
 
@@ -849,6 +857,7 @@ output for their corresponding nodes.
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+[Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [CommonMark]: http://commonmark.org/
 [commonmark.js]: https://github.com/jgm/commonmark.js
