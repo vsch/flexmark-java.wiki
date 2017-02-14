@@ -715,6 +715,6 @@ public class PdfConverter {
 ### API documentation
 
 Javadocs are not available online <!--on
-[javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).-->
+[javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).
 -->
 
