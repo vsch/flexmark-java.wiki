@@ -1,5 +1,12 @@
 [TOC levels=2-4]: # " "
 
+- [Parse and render to HTML](#parse-and-render-to-html)
+- [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
+- [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
+- [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
+- [Render AST as Markdown with Formatting Options](#render-ast-as-markdown-with-formatting-options)
+- [Render HTML to PDF](#render-html-to-pdf)
+
 
 
 ### Parse and render to HTML
@@ -26,8 +33,15 @@ public class BasicSample {
     }
 
     void kramdown() {
-        MutableDataHolder options = new MutableDataSet();
+        MutableDataSet options = new MutableDataSet();
         options.setFrom(ParserEmulationProfile.KRAMDOWN);
+        options.set(Parser.EXTENSIONS, Arrays.asList(
+                AbbreviationExtension.create(),
+                DefinitionExtension.create(),
+                FootnoteExtension.create(),
+                TablesExtension.create(),
+                TypographicExtension.create()
+        ));
 
         Parser parser = Parser.builder(options).build();
         HtmlRenderer renderer = HtmlRenderer.builder(options).build();
