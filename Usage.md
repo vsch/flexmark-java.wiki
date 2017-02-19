@@ -1,11 +1,5 @@
 [TOC levels=2-4]: # " "
 
-- [Parse and render to HTML](#parse-and-render-to-html)
-- [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
-- [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
-- [Include Markdown and HTML File Content](#include-markdown-and-html-file-content)
-- [Render AST as Markdown with Formatting Options](#render-ast-as-markdown-with-formatting-options)
-- [Render HTML to PDF](#render-html-to-pdf)
 
 
 ### Parse and render to HTML
@@ -581,7 +575,7 @@ package com.vladsch.flexmark.samples;
 import com.vladsch.flexmark.ast.Node;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.pdf.converter.PdfConverterExtension;
+import com.vladsch.flexmark.parent.PdfConverterExtension;
 import com.vladsch.flexmark.profiles.pegdown.Extensions;
 import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.options.MutableDataHolder;
@@ -707,9 +701,9 @@ public class PdfConverter {
 
 ##### PDF output
 
-[flexmark-java.pdf](resources/flexmark-java.pdf) 
+[flexmark-java.pdf](resources/flexmark-java.pdf)
 
-![flexmark-java-pdf image](resources/flexmark-java-pdf.png) 
+![flexmark-java-pdf image](resources/flexmark-java-pdf.png)
 
 <!--
 ### API documentation
