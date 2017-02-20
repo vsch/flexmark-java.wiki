@@ -42,7 +42,7 @@ your prefer. First, add an additional dependency (see [Maven Central] for others
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-ext-tables</artifactId>
-    <version>0.11.0</version>
+    <version>0.15.2</version>
 </dependency>
 ```
 
@@ -60,7 +60,17 @@ class SomeClass {
 }
 ```
 
-To configure another extension in the above example, just add it to the list.
+To configure another extension in the above example, just add it to the list or you can add
+core, all extensions and converters use:
+
+```xml
+<dependency>
+    <groupId>com.vladsch.flexmark</groupId>
+    <artifactId>flexmark-all</artifactId>
+    <classifier>lib</classifier>
+    <version>0.15.2</version>
+</dependency>
+```
 
 ### Configuring Options
 
