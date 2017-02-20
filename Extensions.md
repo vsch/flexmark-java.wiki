@@ -42,7 +42,7 @@ your prefer. First, add an additional dependency (see [Maven Central] for others
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-ext-tables</artifactId>
-    <version>0.15.2</version>
+    <version>0.15.3</version>
 </dependency>
 ```
 
@@ -68,7 +68,7 @@ core, all extensions and converters use:
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
     <classifier>lib</classifier>
-    <version>0.15.2</version>
+    <version>0.15.3</version>
 </dependency>
 ```
 
@@ -267,7 +267,8 @@ Defined in `HtmlRenderer` class:
 | GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link. |
 | HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                                                                |
 | INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                                                            |
-| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `language-`                     | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty                                                  |
+| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `"language-"`                   | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty                                                  |
+| FENCED_CODE_NO_LANGUAGE_CLASS     | `""`                            | `<code>` class for `<code>` tag of indented code or fenced code block without info (language) specification                                            |
 | PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                                                                    |
 | RECHECK_UNDEFINED_REFERENCES      | `false`                         | Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing    |
 | RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                                                                        |
