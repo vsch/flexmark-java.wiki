@@ -224,6 +224,10 @@ There are a few ways to configure the list parsing options:
 
 <!-- @formatter:on -->
 
+:warning: If both `LISTS_ITEM_TYPE_MISMATCH_TO_NEW_LIST` and
+`LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST` are set to true then a new list will be created if the
+item had a blank line, otherwise a sub-list is created.
+
 ##### List Item Paragraph Interruption Options
 
 <!-- @formatter:off -->

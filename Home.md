@@ -56,7 +56,7 @@ with the following features:
 | Feature                                                                          | flexmark-java                                                    | commmonmark-java                                                  | pegdown                                                              |
 |----------------------------------------------------------------------------------|:-----------------------------------------------------------------|:------------------------------------------------------------------|:---------------------------------------------------------------------|
 | Relative parse time (less is better)                                             | :heavy_check_mark: 1x                                            | :heavy_check_mark: 0.6x to 0.7x                                   | :x: 25x average, 20,000x to ∞ for pathological input [(2)](#2)       |
-| All source elements in the AST                                                   | :heavy_check_mark:                                               | :x:                                                               | :heavy_check_mark:                                                   |
+| All source elements in the AST                                                   | :heavy_check_mark:                                               | :heavy_check_mark:                                                | :heavy_check_mark:                                                   |
 | AST elements with source position                                                | :heavy_check_mark:                                               | :x:                                                               | :heavy_check_mark: with some errors and idiosyncrasies               |
 | AST can be easily manipulated                                                    | :heavy_check_mark: AST post processing is an extension mechanism | :heavy_check_mark: AST post processing is an extension mechanism  | :x: not an option. No node's parent information, children as List<>. |
 | AST elements have detailed source position for all parts                         | :heavy_check_mark:                                               | :x:                                                               | :x: only node start/end                                              |
@@ -134,7 +134,7 @@ features available in the parser that you want to emulate.
 
 [CommonMark]: http://commonmark.org/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
-[flexmark icon logo]: raw/master/assets/images/flexmark-icon-logo.png
+[flexmark icon logo]: https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo.png
 [flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
 [GitHub]: https://github.com/vsch/laravel-translation-manager
 [intellij-markdown]: https://github.com/valich/intellij-markdown
