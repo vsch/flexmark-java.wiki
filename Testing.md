@@ -117,7 +117,7 @@ return value which will be used to run the example for which this option was pro
 
 ```java
 public class ComboCustomSpecTest extends ComboSpecTestCase {
-    private static final Map<String, DataHolder> optionsMap = new HashMap<>();
+    private static final Map<String, DataHolder> optionsMap = new HashMap<String, DataHolder>();
     static {
         optionsMap.put("option", new MutableDataSet()
                 .set(CustomExtension.USE_CUSTOM_OPTION, true)
