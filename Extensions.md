@@ -174,6 +174,12 @@ Defined in `Parser` class:
 - `THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks
 - `THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line
 - `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters
+- `STRONG_EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
 
@@ -472,6 +478,19 @@ Use class `StrikethroughSubscriptExtension` in artifact `flexmark-ext-gfm-strike
 :warning: Only one of these extensions can be included in the extension list. If you want both
 strikethrough and subscript use the `StrikethroughSubscriptExtension`.
 
+The following options are available:
+
+Defined in `StrikethroughSubscriptExtension` class:
+
+* `STRIKETHROUGH_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping
+  style, if null then no override
+* `STRIKETHROUGH_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping
+  style, if null then no override
+* `SUBSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style,
+  if null then no override
+* `SUBSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style,
+  if null then no override
+
 ### Gfm-TaskList
 
 Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
@@ -567,6 +586,15 @@ be rendered as inserted text.
 
 Use class `InsExtension` in artifact `flexmark-ext-ins`.
 
+The following options are available:
+
+Defined in `InsExtension` class:
+
+* `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if
+  null then no override
+* `INS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if
+  null then no override
+
 ### Jekyll Tags
 
 Allows rendering of Jekyll `{% tag %}` with and without parameters.
@@ -628,6 +656,15 @@ Enables ins tagging of text by enclosing it in `^`. For example, in `hey ^you^`,
 rendered as superscript text.
 
 Use class `SuperscriptExtension` in artifact `flexmark-ext-superscript`.
+
+The following options are available:
+
+Defined in `SuperscriptExtension` class:
+
+* `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping
+  style, if null then no override
+* `SUPERSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping
+  style, if null then no override
 
 ### Tables
 
