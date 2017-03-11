@@ -575,6 +575,11 @@ Defined in `TaskListExtension` class:
   image and link title attribute.
 * `FlexmarkHtmlParser.NBSP_TEXT`, default `" "`, string to use in place of non-break-space
 * `FlexmarkHtmlParser.THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
+* `FlexmarkHtmlParser.RENDER_COMMENTS`, default `false`. When set to true HTML comments will be
+  rendered in the Markdown.
+* `FlexmarkHtmlParser.DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing
+  parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list.
+  Otherwise parenthesis delimited list will be converted to dot `.`.
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)
