@@ -21,7 +21,7 @@ source and tests to suit the new extension.
 
 Parsing proceeds in distinct steps with ability add custom processing at each step.
 
-![Flexmark Parsing](../raw/master/assets/images/flexmark-parsing.png)
+![Flexmark Parsing](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-parsing.png)
 
 1. Text in the source is broken up into Block nodes. Block parsers decide whether the current
    line begins a block they recognize as one they create. Any lines not claimed by some block
@@ -451,7 +451,7 @@ class CustomNodeRenderer implements NodeRenderer {
 }
 ```
 
-For the pentalty of increased stack use the added benefits are:
+For the penalty of increased stack use the added benefits are:
 
 * indenting child tags
 * attributes are easier to handle since they only require setting the attributes with `.attr()`
