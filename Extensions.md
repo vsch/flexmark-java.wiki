@@ -164,10 +164,7 @@ Defined in `Parser` class:
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
 - `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
-  ![](http://someURL?
-  ......
-  )
-  as part of a single paragraph. **No blank lines** between the url terminating `?` and the closing `)` is allowed, title in quotes is allowed before the closing `)`
+- `SPACE_IN_LINK_URLS` : default `false` will accept spaces in link address as long as they are not followed by `"`
 - `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
 - `REFERENCES` : default new repository repository for document's reference definitions
 - `REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep.
