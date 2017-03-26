@@ -36,13 +36,13 @@ builder objects can be configured with a list of extensions. Because extensions 
 they live in separate artifacts, so additional dependencies need to be added as well.
 
 Let's look at how to enable tables from GitHub Flavored Markdown or MultiMarkdown, which ever
-your prefer. First, add an additional dependency (see [Maven Central] for others):
+your prefer. First, add all modules as a dependency (see [Maven Central] for individual modules):
 
 ```xml
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
-    <artifactId>flexmark-ext-tables</artifactId>
-    <version>0.15.3</version>
+    <artifactId>flexmark-all</artifactId>
+    <version>0.18.5</version>
 </dependency>
 ```
 
@@ -58,18 +58,6 @@ class SomeClass {
     Parser parser = Parser.builder(options).build();
     HtmlRenderer renderer = HtmlRenderer.builder(options).build();
 }
-```
-
-To configure another extension in the above example, just add it to the list or you can add
-core, all extensions and converters use:
-
-```xml
-<dependency>
-    <groupId>com.vladsch.flexmark</groupId>
-    <artifactId>flexmark-all</artifactId>
-    <classifier>lib</classifier>
-    <version>0.15.3</version>
-</dependency>
 ```
 
 ### Configuring Options

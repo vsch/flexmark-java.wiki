@@ -12,7 +12,7 @@
 ### Parse and render to HTML
 
 Source:
-[BasicSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/BasicSample.java)
+[ProfileEmulationFamilySamples.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/ProfileEmulationFamilySamples.java)
 
 ```java
 package com.vladsch.flexmark.samples;
