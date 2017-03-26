@@ -40,16 +40,11 @@ with the following features:
 ### Requirements
 
 * Java 7 or above
+* Android compatibility to be added
+* The project is on Maven: `com.vladsch.flexmark`
 * The core has no dependencies; for extensions, see below
 
-### Changes from commonmark-java project
-
-* The project is on [![Maven Central status]][flexmark-java on Maven]
-* Java compatibility now 1.7
-* Android compatibility to be added
-* No attempt is made to keep API backward compatibility to the original project.
-
-  API is changing and will continue to evolve before 1.0 release.
+  The API is still evolving to accommodate new extensions and functionality.
 
 ### Feature Comparison
 
@@ -135,7 +130,6 @@ features available in the parser that you want to emulate.
 [CommonMark]: http://commonmark.org/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
 [flexmark icon logo]: https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo.png
-[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
 [GitHub]: https://github.com/vsch/laravel-translation-manager
 [intellij-markdown]: https://github.com/valich/intellij-markdown
 [Jekyll]: https://jekyllrb.com
@@ -144,7 +138,6 @@ features available in the parser that you want to emulate.
 [League/CommonMark]: https://github.com/thephpleague/commonmark
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
-[Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
 [pegdown]: http://pegdown.org
 [PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
@@ -159,6 +152,7 @@ features available in the parser that you want to emulate.
 [Craig's List]: http://montreal.en.craigslist.ca/
 [DataGrip]: https://www.jetbrains.com/datagrip
 [flexmark-java]: https://github.com/vsch/flexmark-java
+[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
 [GitHub Issues page]: issues
@@ -170,6 +164,7 @@ features available in the parser that you want to emulate.
 [JetBrains plugin page]: https://plugins.jetbrains.com/plugin?pr=&pluginId=7896
 [Kotlin]: http://kotlinlang.org
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
+[Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
 [nicoulaj]: https://github.com/nicoulaj
 [nicoulaj/idea-markdown plugin]: https://github.com/nicoulaj/idea-markdown
 [Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
