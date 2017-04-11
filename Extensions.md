@@ -389,13 +389,14 @@ The following options are available:
 
 Defined in `DefinitionExtension` class:
 
-| Static Field         | Default Value          | Description                                                                     |
-|----------------------|------------------------|---------------------------------------------------------------------------------|
-| COLON_MARKER         | `true`                 | enable use of `:` as definition item marker                                     |
-| MARKER_SPACES        | `1`                    | minimum number of spaces after definition item marker for valid definition item |
-| TILDE_MARKER         | `true`                 | enable use of `~` as definition item marker                                     |
-| FORMAT_MARKER_SPACES | `3`                    | formatting option see: [[Markdown Formatter]]                                   |
-| FORMAT_MARKER_TYPE   | `DefinitionMarker.ANY` | formatting option see: [[Markdown Formatter]]                                   |
+| Static Field                  | Default Value          | Description                                                                                               |
+|-------------------------------|------------------------|-----------------------------------------------------------------------------------------------------------|
+| COLON_MARKER                  | `true`                 | enable use of `:` as definition item marker                                                               |
+| MARKER_SPACES                 | `1`                    | minimum number of spaces after definition item marker for valid definition item                           |
+| TILDE_MARKER                  | `true`                 | enable use of `~` as definition item marker                                                               |
+| DOUBLE_BLANK_LINE_BREAKS_LIST | `false`                | When true double blank line between definition item and next definition term will break a definition list |
+| FORMAT_MARKER_SPACES          | `3`                    | formatting option see: [[Markdown Formatter]]                                                             |
+| FORMAT_MARKER_TYPE            | `DefinitionMarker.ANY` | formatting option see: [[Markdown Formatter]]                                                             |
 
 :information_source: this extension uses list parsing and indentation rules and will its best to
 align list item and definition item parsing according to selected options. For non-fixed indent
