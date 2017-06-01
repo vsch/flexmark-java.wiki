@@ -832,6 +832,10 @@ Defined in `TypographicExtension` class:
 
 Enables wiki links `[[page reference]]` and optionally wiki images `![[image reference]]`
 
+To properly resolve wiki link to URL you will most likely need to implement a custom link
+resolver to handle the logic of your project. Please see:
+[PegdownCustomLinkResolverOptions](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownCustomLinkResolverOptions.java)
+
 Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
 The following options are available:
