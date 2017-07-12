@@ -42,7 +42,7 @@ your prefer. First, add all modules as a dependency (see [Maven Central] for ind
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.21.0</version>
+    <version>0.22.0</version>
 </dependency>
 ```
 
@@ -144,6 +144,11 @@ Defined in `Parser` class:
 - `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `HEADING_PARSER` : default `true` enable parsing of headings
 - `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
+- `HTML_BLOCK_DEEP_PARSER` default `false` - enable deep HTML block parsing
+- `HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default 'true', parse non-block tags inside HTML blocks
+- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when true Blank line interrupts HTML block when not in raw tag, otherwise only when closed
+- `HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default false, when true Other markdown elements can interrupt a closed HTML block without an intervening blank line
+- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default true, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
 - `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
 - `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
 - `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
