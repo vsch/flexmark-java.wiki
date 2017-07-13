@@ -28,6 +28,32 @@ public class PegdownOptions {
 }
 ```
 
+Default flexmark-java pegdown emulation uses less strict HTML block parsing which interrupts an
+HTML block on a blank line. Pegdown only interrupts an HTML block on a blank line if all tags in
+the HTML block are closed.
+
+To get closer to original pegdown HTML block parsing behavior use the method which takes a
+`boolean strictHtml` argument:
+
+```java
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.profiles.pegdown.Extensions;
+import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.util.options.DataHolder;
+
+public class PegdownOptions {
+    static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(true,
+            Extensions.ALL
+    );
+
+    static final Parser PARSER = Parser.builder(OPTIONS).build();
+    static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
+
+    // use the PARSER to parse and RENDERER to render with pegdown compatibility
+}
+```
+
 ### Available Extensions via PegdownOptionsAdapter
 
 :information_source: [flexmark-java] has many more extensions and configuration options than
