@@ -1,5 +1,7 @@
 [TOC levels=2-4]: # " "
 
+- [Building via Gradle](#building-via-gradle)
+- [Building with Android Studio](#building-with-android-studio)
 - [Parse and render to HTML](#parse-and-render-to-html)
 - [Use a visitor to process parsed nodes](#use-a-visitor-to-process-parsed-nodes)
 - [Customize HTML attributes via Attribute Provider](#customize-html-attributes-via-attribute-provider)
@@ -8,6 +10,34 @@
 - [Render HTML to PDF](#render-html-to-pdf)
 
 
+For Maven, add `flexmark-all` as a dependency which includes core and all modules to the
+following sample:
+
+```xml
+<dependency>
+    <groupId>com.vladsch.flexmark</groupId>
+    <artifactId>flexmark-all</artifactId>
+    <version>0.22.4</version>
+</dependency>
+```
+
+#### Building via Gradle
+
+```shell
+compile 'com.vladsch.flexmark:flexmark-all:0.22.4'
+```
+
+#### Building with Android Studio
+
+Additional settings due to duplicate files:
+
+```
+packagingOptions {
+    exclude 'META-INF/LICENSE-LGPL-2.1.txt'
+    exclude 'META-INF/LICENSE-LGPL-3.txt'
+    exclude 'META-INF/LICENSE-W3C-TEST'
+}
+```
 
 ### Parse and render to HTML
 

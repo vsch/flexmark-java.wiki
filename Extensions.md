@@ -150,6 +150,7 @@ Defined in `Parser` class:
 - `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when true Blank line interrupts HTML block when not in raw tag, otherwise only when closed
 - `HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default false, when true Other markdown elements can interrupt a closed HTML block without an intervening blank line
 - `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default true, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
+- `HTML_BLOCK_DEEP_PARSE_INDENTED_CODE_INTERRUPTS` default `false`, when `true` Indented code can interrupt HTML block without a preceding blank line.
 - `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
 - `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
 - `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
