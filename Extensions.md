@@ -14,8 +14,10 @@
     - [Definition Lists](#definition-lists)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
+    - [Gfm-Issues](#gfm-issues)
     - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
     - [Gfm-TaskList](#gfm-tasklist)
+    - [Gfm-Users](#gfm-users)
     - [Html To Markdown](#html-to-markdown)
     - [Ins](#ins)
     - [Jekyll Tags](#jekyll-tags)
@@ -42,7 +44,7 @@ your prefer. First, add all modules as a dependency (see [Maven Central] for ind
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.22.4</version>
+    <version>0.22.12</version>
 </dependency>
 ```
 
@@ -456,6 +458,26 @@ Defined in `FootnoteExtension` class:
 | FOOTNOTE_PLACEMENT           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 | FOOTNOTE_SORT                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 
+### Gfm-Issues
+
+Enables Gfm issue reference parsing in the form of `#123`
+
+Use class `GfmIssuesExtension` in artifact `flexmark-ext-gfm-issues`.
+
+The following options are available:
+
+Defined in `GfmIssuesExtension` class:
+
+<!-- @formatter:off -->
+
+* `GIT_HUB_ISSUES_URL_ROOT` : default `"issues"` override root used for generating the URL
+* `GIT_HUB_ISSUE_URL_PREFIX` : default `"/"` override prefix used for appending the issue number to URL
+* `GIT_HUB_ISSUE_URL_SUFFIX` : default `""` override suffix used for appending the issue number to URL
+* `GIT_HUB_ISSUE_HTML_PREFIX` : default `""` override HTML to use as prefix for the issue text
+* `GIT_HUB_ISSUE_HTML_SUFFIX` : default `""` override HTML to use as suffix for the issue text
+
+<!-- @formatter:on -->
+
 ### Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
@@ -522,6 +544,26 @@ Defined in `TaskListExtension` class:
     complete task items to non-task items
   * `COMPLETE_NESTED_TO_NON_TASK`: sort all lists to put incomplete task items or items with
     incomplete task sub-items first and change complete task items to non-task items
+
+### Gfm-Users
+
+Enables Gfm user reference parsing in the form of `#123`
+
+Use class `GfmUsersExtension` in artifact `flexmark-ext-gfm-users`.
+
+The following options are available:
+
+Defined in `GfmUsersExtension` class:
+
+<!-- @formatter:off -->
+
+* `GIT_HUB_USERS_URL_ROOT` : default `"https://github.com"` override root used for generating the URL
+* `GIT_HUB_USER_URL_PREFIX` : default `"/"` override prefix used for appending the user name to URL
+* `GIT_HUB_USER_URL_SUFFIX` : default `""` override suffix used for appending the user name to URL
+* `GIT_HUB_USER_HTML_PREFIX` : default `"<strong>"` override HTML to use as prefix for the user name text
+* `GIT_HUB_USER_HTML_SUFFIX` : default `"</strong>"` override HTML to use as suffix for the user name text
+
+<!-- @formatter:on -->
 
 ### Html To Markdown
 
