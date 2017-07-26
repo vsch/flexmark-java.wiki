@@ -44,7 +44,7 @@ your prefer. First, add all modules as a dependency (see [Maven Central] for ind
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.22.14</version>
+    <version>0.22.16</version>
 </dependency>
 ```
 
@@ -130,52 +130,60 @@ Defined in `Parser` class:
 <!-- @formatter:off -->
 
 - `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
+- `BLANK_LINES_IN_AST` default `false`, set to `true` to include blank line nodes in the AST.
+- `BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
 - `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`, when `true` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
+- `BLOCK_QUOTE_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes can interrupt list item text, else need blank line before to be included in list items
+- `BLOCK_QUOTE_INTERRUPTS_PARAGRAPH` : default `true`, when `true` block quote can interrupt a paragraph, else needs blank line before
 - `BLOCK_QUOTE_PARSER` : default `true`, when `true` parsing of block quotes is enabled
 - `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
-- `BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
-- `BLOCK_QUOTE_INTERRUPTS_PARAGRAPH` : default `true`, when `true` block quote can interrupt a paragraph, else needs blank line before
-- `BLOCK_QUOTE_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes can interrupt list item text, else need blank line before to be included in list items
 - `BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
+- `CODE_SOFT_LINE_BREAKS` : default `false`, set to `true` to include soft line break nodes in code blocks
+- `CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `EXTENSIONS` : default empty list list of extension to use for builders. Can use this option instead of passing extensions to parser builder and renderer builder.
 - `FENCED_CODE_BLOCK_PARSER` : default `true` enable parsing of fenced code blocks
 - `FENCED_CODE_CONTENT_BLOCK` : default `false` add `CodeBlock` as child to contain the code of a fenced block. Otherwise the code is contained in a `Text` node.
 - `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used.
 - `HEADING_CAN_INTERRUPT_ITEM_PARAGRAPH` : default `true` allow headings to interrupt list item paragraphs
 - `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true
+- `HEADING_NO_EMPTY_HEADING_WITHOUT_SPACE` default `false`, set to `true` to not recognize empty headings without a space following `#` 
 - `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `HEADING_PARSER` : default `true` enable parsing of headings
 - `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
 - `HTML_BLOCK_DEEP_PARSER` default `false` - enable deep HTML block parsing
-- `HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default `true`, parse non-block tags inside HTML blocks
+- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default `true`, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
+- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when `true` Blank line interrupts HTML block when not in raw tag, otherwise only when closed
 - `HTML_BLOCK_DEEP_PARSE_FIRST_OPEN_TAG_ON_ONE_LINE` default `false`, when `true` do not parse open tags unless they are contained on one line.
-- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when true Blank line interrupts HTML block when not in raw tag, otherwise only when closed
-- `HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default false, when true Other markdown elements can interrupt a closed HTML block without an intervening blank line
-- `HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default true, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
 - `HTML_BLOCK_DEEP_PARSE_INDENTED_CODE_INTERRUPTS` default `false`, when `true` Indented code can interrupt HTML block without a preceding blank line.
+- `HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default `false`, when `true` Other markdown elements can interrupt a closed HTML block without an intervening blank line
+- `HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default `true`, parse non-block tags inside HTML blocks
 - `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
 - `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
 - `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
 - `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks
+- `INLINE_DELIMITER_DIRECTIONAL_PUNCTUATIONS` default `false`, set to `true` to use delimiter parsing rules that take bracket open/close into account
 - `INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker
 - `LIST_BLOCK_PARSER` : default `true` enable parsing of lists
 - `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
-- `PARSE_INNER_HTML_COMMENTS` : default `false` when true will parse inner HTML comments in HTML blocks
+- `PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values 
+- `PARSE_INNER_HTML_COMMENTS` : default `false` when `true` will parse inner HTML comments in HTML blocks
+- `PARSE_JEKYLL_MACROS_IN_URLS` default `false`, set to `true` to allow any characters to appear between `{{` and `}}` in URLs, including spaces, pipes and backslashes
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
-- `SPACE_IN_LINK_URLS` : default `false` will accept spaces in link address as long as they are not followed by `"`
-- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
-- `REFERENCES` : default new repository repository for document's reference definitions
 - `REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep.
+- `REFERENCES` : default new repository repository for document's reference definitions
+- `REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
+- `SPACE_IN_LINK_ELEMENTS` default `false`, set to `true` to allow whitespace between `![]` or `[]` and `()` of links or images.
+- `SPACE_IN_LINK_URLS` : default `false` will accept spaces in link address as long as they are not followed by `"`
+- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `STRONG_EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks
 - `THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line
+- `TRACK_DOCUMENT_LINES` default `false`. When `true` document lines are tracked in the document's `lineSegments` list and offset to line method can be used to get the 0-based line number for the given offset. When `false` these functions compute the line number by counting EOL sequences before the offset.
 - `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters
-- `STRONG_EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
-- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
-- `EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
-- `EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
-- `CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
-- `CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
 
@@ -262,36 +270,53 @@ hierarchical tags. Same as setting `HtmlRenderer.INDENT_SIZE` data key in option
 
 Defined in `HtmlRenderer` class:
 
-| Static Field                      | Default Value                   | Description                                                                                                                                            |
-|-----------------------------------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| DO_NOT_RENDER_LINKS               | `false`                         | Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled.                                             |
-| ESCAPE_HTML                       | `false`                         | escape all html found in the document                                                                                                                  |
-| ESCAPE_HTML_BLOCKS                | value of `ESCAPE_HTML`          | escape html blocks found in the document                                                                                                               |
-| ESCAPE_HTML_COMMENT_BLOCKS        | value of `ESCAPE_HTML_BLOCKS`   | escape html comment blocks found in the document.                                                                                                      |
-| ESCAPE_INLINE_HTML                | value of `ESCAPE_HTML`          | escape inline html found in the document                                                                                                               |
-| ESCAPE_INLINE_HTML_COMMENTS       | value of `ESCAPE_HTML_BLOCKS`   | escape inline html found in the document                                                                                                               |
-| GENERATE_HEADER_ID                | `false`                         | Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link. |
-| HARD_BREAK                        | `"<br />\n"`                    | string to use for rendering hard breaks                                                                                                                |
-| HTML_BLOCK_OPEN_TAG_EOL           | `true`                          | When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.                                         |
-| HTML_BLOCK_CLOSE_TAG_EOL          | `true`                          | When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.                                          |
-| INDENT_SIZE                       | `0`                             | how many spaces to use for each indent level of nested tags                                                                                            |
-| FENCED_CODE_LANGUAGE_CLASS_PREFIX | `"language-"`                   | prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty                                                  |
-| FENCED_CODE_NO_LANGUAGE_CLASS     | `""`                            | `<code>` class for `<code>` tag of indented code or fenced code block without info (language) specification                                            |
-| PERCENT_ENCODE_URLS               | `false`                         | percent encode urls                                                                                                                                    |
-| RECHECK_UNDEFINED_REFERENCES      | `false`                         | Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing    |
-| RENDER_HEADER_ID                  | `false`                         | Render a header id attribute for headers using the configured `HtmlIdGenerator`                                                                        |
-| SOFT_BREAK                        | `"\n"`                          | string to use for rendering soft breaks                                                                                                                |
-| SOURCE_POSITION_ATTRIBUTE         | `""`                            | name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset`                                             |
-| SOURCE_POSITION_PARAGRAPH_LINES   | `false`                         | if true enables wrapping individual paragraph source lines in `span` with source position attribute set                                                |
-| SOURCE_WRAP_HTML                  | `false`                         | if generating source position attribute, then wrap HTML with source position                                                                           |
-| SOURCE_WRAP_HTML_BLOCKS           | value of SOURCE_WRAP_HTML       | if generating source position attribute, then wrap HTML blocks in `div` with source position                                                           |
-| SUPPRESS_HTML                     | `false`                         | suppress html output for all html                                                                                                                      |
-| SUPPRESS_HTML_BLOCKS              | value of `SUPPRESS_HTML`        | suppress html output for html blocks                                                                                                                   |
-| SUPPRESS_HTML_COMMENT_BLOCKS      | value of `SUPPRESS_HTML_BLOCKS` | suppress html output for html comment blocks                                                                                                           |
-| SUPPRESS_INLINE_HTML              | value of `SUPPRESS_HTML`        | suppress html output for inline html                                                                                                                   |
-| SUPPRESS_INLINE_HTML_COMMENTS     | value of `SUPPRESS_INLINE_HTML` | suppress html output for inline html comments                                                                                                          |
-| TYPE                              | `"HTML"`                        | renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`                                                     |
-| UNESCAPE_HTML_ENTITIES            | `true`                          | When `false` will leave HTML entities as is in the rendered HTML.                                                                                      |
+<!-- @formatter:off -->
+
+- `CODE_STYLE_HTML_CLOSE` default ``(String) null, custom inline code close HTML 
+- `CODE_STYLE_HTML_OPEN` default `(String) null`, custom inline code open HTML 
+- `DO_NOT_RENDER_LINKS` default `false`, Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled.
+- `EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom emphasis close HTML 
+- `EMPHASIS_STYLE_HTML_OPEN` default `(String) null`, custom emphasis open HTML 
+- `ESCAPE_HTML_BLOCKS` default value of `ESCAPE_HTML`, escape html blocks found in the document
+- `ESCAPE_HTML_COMMENT_BLOCKS` default value of `ESCAPE_HTML_BLOCKS`, escape html comment blocks found in the document.
+- `ESCAPE_HTML` default `false`, escape all html found in the document
+- `ESCAPE_INLINE_HTML_COMMENTS` default value of `ESCAPE_HTML_BLOCKS`, escape inline html found in the document
+- `ESCAPE_INLINE_HTML` default value of `ESCAPE_HTML`, escape inline html found in the document
+- `FENCED_CODE_LANGUAGE_CLASS_PREFIX` default `"language-"`, prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty
+- `FENCED_CODE_NO_LANGUAGE_CLASS` default `""`                            `,<code>` class for `<code>` tag of indented code or fenced code block without info (language) specification
+- `FORMAT_FLAGS` default `0`, Flags used for `FormattingAppendable` used for rendering HTML 
+- `GENERATE_HEADER_ID` default `false`, Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link.
+- `HARD_BREAK` default `"<br />\n"`, string to use for rendering hard breaks
+- `HEADER_ID_GENERATOR_NO_DUPED_DASHES` default `false`, When `true` duplicate `-` in id will be replaced by a single `-`
+- `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
+- `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed 
+- `HTML_BLOCK_CLOSE_TAG_EOL` default `true`, When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.
+- `HTML_BLOCK_OPEN_TAG_EOL` default `true`, When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.
+- `INDENT_SIZE` default `0`, how many spaces to use for each indent level of nested tags
+- `INLINE_CODE_SPLICE_CLASS` default `(String) null`, used for splitting and splicing inline code spans for source line tracking 
+- `MAX_TRAILING_BLANK_LINES` default `1`, Maximum allowed trailing blank lines for rendered HTML 
+- `OBFUSCATE_EMAIL_RANDOM` default `true`, When `false` will not use random number generator for obfuscation. Used for tests 
+- `OBFUSCATE_EMAIL` default `false`, When `true` will obfuscate `mailto` links
+- `PERCENT_ENCODE_URLS` default `false`, percent encode urls
+- `RECHECK_UNDEFINED_REFERENCES` default `false`, Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing
+- `RENDER_HEADER_ID` default `false`, Render a header id attribute for headers using the configured `HtmlIdGenerator`
+- `SOFT_BREAK` default `"\n"`, string to use for rendering soft breaks
+- `SOURCE_POSITION_ATTRIBUTE` default `""`, name of the source position HTML attribute, source position is assigned as `startOffset + '-' + endOffset`
+- `SOURCE_POSITION_PARAGRAPH_LINES` default `false`, if true enables wrapping individual paragraph source lines in `span` with source position attribute set
+- `SOURCE_WRAP_HTML_BLOCKS` default value of SOURCE_WRAP_HTML, if generating source position attribute, then wrap HTML blocks in `div` with source position
+- `SOURCE_WRAP_HTML` default `false`, if generating source position attribute, then wrap HTML with source position
+- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom strong emphasis close HTML 
+- `STRONG_EMPHASIS_STYLE_HTML_OPEN` default `(String) null`, custom strong emphasis open HTML
+- `SUPPRESS_HTML_BLOCKS` default value of `SUPPRESS_HTML`, suppress html output for html blocks
+- `SUPPRESS_HTML_COMMENT_BLOCKS` default value of `SUPPRESS_HTML_BLOCKS`, suppress html output for html comment blocks
+- `SUPPRESS_HTML` default `false`, suppress html output for all html
+- `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
+- `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
+- `TYPE` default `"HTML"`, renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`
+- `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
+
+<!-- @formatter:on -->
+
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
@@ -501,14 +526,14 @@ The following options are available:
 
 Defined in `StrikethroughSubscriptExtension` class:
 
-* `STRIKETHROUGH_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping
-  style, if null then no override
-* `STRIKETHROUGH_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping
-  style, if null then no override
-* `SUBSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style,
-  if null then no override
-* `SUBSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style,
-  if null then no override
+<!-- @formatter:off -->
+
+* `STRIKETHROUGH_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `STRIKETHROUGH_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `SUBSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `SUBSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+
+<!-- @formatter:on -->
 
 ### Gfm-TaskList
 
@@ -590,35 +615,27 @@ Use class `FlexmarkHtmlParser` in artifact `flexmark-html-parser`.
 options for output control, pass via `DataHolder` taking method `parse()` method. The following
 options are available:
 
-Defined in `TaskListExtension` class:
+Defined in `FlexmarkHtmlParser` class:
 
-* `FlexmarkHtmlParser.LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and
-  definitions indent to content column otherwise 4 spaces
-* `FlexmarkHtmlParser.SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1
-  and h2
-* `FlexmarkHtmlParser.OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be
-  output, otherwise they are ignored
-* `FlexmarkHtmlParser.ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
-* `FlexmarkHtmlParser.UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list
-  items
-* `FlexmarkHtmlParser.DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for
-  definitions
-* `FlexmarkHtmlParser.MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of
-  `-` in separator column, excluding alignment colons `:`
-* `FlexmarkHtmlParser.MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column
-  width, including alignment colons `:`
-* `FlexmarkHtmlParser.MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext
-  heading marker length
-* `FlexmarkHtmlParser.CODE_INDENT`, default 4 spaces, indent to use for indented code
-* `FlexmarkHtmlParser.EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in
-  image and link title attribute.
-* `FlexmarkHtmlParser.NBSP_TEXT`, default `" "`, string to use in place of non-break-space
-* `FlexmarkHtmlParser.THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
-* `FlexmarkHtmlParser.RENDER_COMMENTS`, default `false`. When set to true HTML comments will be
-  rendered in the Markdown.
-* `FlexmarkHtmlParser.DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing
-  parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list.
-  Otherwise parenthesis delimited list will be converted to dot `.`.
+<!-- @formatter:off -->
+
+* `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent to content column otherwise 4 spaces
+* `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
+* `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise they are ignored
+* `ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
+* `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
+* `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
+* `MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of `-` in separator column, excluding alignment colons `:`
+* `MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column width, including alignment colons `:`
+* `MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext heading marker length
+* `CODE_INDENT`, default 4 spaces, indent to use for indented code
+* `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
+* `NBSP_TEXT`, default `" "`, string to use in place of non-break-space
+* `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
+* `RENDER_COMMENTS`, default `false`. When set to true HTML comments will be rendered in the Markdown.
+* `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
+
+<!-- @formatter:on -->
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)
@@ -634,10 +651,12 @@ The following options are available:
 
 Defined in `InsExtension` class:
 
-* `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if
-  null then no override
-* `INS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if
-  null then no override
+<!-- @formatter:off -->
+
+* `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `INS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+
+<!-- @formatter:on -->
 
 ### Jekyll Tags
 
@@ -705,10 +724,12 @@ The following options are available:
 
 Defined in `SuperscriptExtension` class:
 
-* `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping
-  style, if null then no override
-* `SUPERSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping
-  style, if null then no override
+<!-- @formatter:off -->
+
+* `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `SUPERSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+
+<!-- @formatter:on -->
 
 ### Tables
 
