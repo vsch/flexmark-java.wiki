@@ -44,7 +44,7 @@ your prefer. First, add all modules as a dependency (see [Maven Central] for ind
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.22.16</version>
+    <version>0.22.18</version>
 </dependency>
 ```
 
@@ -138,6 +138,7 @@ Defined in `Parser` class:
 - `BLOCK_QUOTE_PARSER` : default `true`, when `true` parsing of block quotes is enabled
 - `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
 - `BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
+- `CODE_BLOCK_INDENT` defaults to value of `LISTS_ITEM_INDENT`, allows for separate control of indented block setting from list item settings.
 - `CODE_SOFT_LINE_BREAKS` : default `false`, set to `true` to include soft line break nodes in code blocks
 - `CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
