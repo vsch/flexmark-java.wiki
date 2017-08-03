@@ -620,21 +620,22 @@ Defined in `FlexmarkHtmlParser` class:
 
 <!-- @formatter:off -->
 
-* `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent to content column otherwise 4 spaces
-* `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
-* `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise they are ignored
-* `ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
-* `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
+* `CODE_INDENT`, default 4 spaces, indent to use for indented code
 * `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
+* `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
+* `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
+* `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are separated by double blank line, otherwise by an empty HTML comment line.
+* `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent to content column otherwise 4 spaces
+* `MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext heading marker length
 * `MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of `-` in separator column, excluding alignment colons `:`
 * `MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column width, including alignment colons `:`
-* `MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext heading marker length
-* `CODE_INDENT`, default 4 spaces, indent to use for indented code
-* `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
 * `NBSP_TEXT`, default `" "`, string to use in place of non-break-space
-* `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
+* `ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
+* `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise they are ignored
 * `RENDER_COMMENTS`, default `false`. When set to true HTML comments will be rendered in the Markdown.
-* `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
+* `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
+* `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
+* `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
 
 <!-- @formatter:on -->
 
@@ -654,8 +655,8 @@ Defined in `InsExtension` class:
 
 <!-- @formatter:off -->
 
-* `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 * `INS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
 
@@ -727,8 +728,8 @@ Defined in `SuperscriptExtension` class:
 
 <!-- @formatter:off -->
 
-* `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 * `SUPERSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
+* `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
 
