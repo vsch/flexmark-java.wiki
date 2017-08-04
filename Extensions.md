@@ -44,7 +44,7 @@ your prefer. First, add all modules as a dependency (see [Maven Central] for ind
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.22.22</version>
+    <version>0.22.24</version>
 </dependency>
 ```
 
