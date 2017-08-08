@@ -102,8 +102,10 @@ construct and every extension.
 The end goal is to have a parser that can be easily extended to be compatible with major
 processor families and individual processor variations:
 
-* [CommonMark] (spec 0.27)
+* [CommonMark] for latest implemented spec, currently [CommonMark (spec 0.28)]
   * [ ] &nbsp;[League/CommonMark]
+  * [CommonMark (spec 0.27)] for specific version compatibility
+  * [CommonMark (spec 0.28)] for specific version compatibility
   * [GitHub] Comments
 * [Kramdown]
   * [ ] &nbsp;[Jekyll]
@@ -128,6 +130,8 @@ you have to adjust the parser and configure the flexmark extensions that provide
 features available in the parser that you want to emulate.
 
 [CommonMark]: http://commonmark.org/
+[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
+[CommonMark (spec 0.28)]: http://spec.commonmark.org/0.28/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
 [flexmark icon logo]: https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo.png
 [GitHub]: https://github.com/vsch/laravel-translation-manager
@@ -146,7 +150,6 @@ features available in the parser that you want to emulate.
 [AppCode]: http://www.jetbrains.com/objc
 [autolink-java]: https://github.com/robinst/autolink-java
 [CLion]: https://www.jetbrains.com/clion
-[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
 [Craig's List]: http://montreal.en.craigslist.ca/
