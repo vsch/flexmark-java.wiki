@@ -1,6 +1,6 @@
 [TOC]: #
 
-### Table of Contents
+### Contents
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
 - [Renderer](#renderer)
