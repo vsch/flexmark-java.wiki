@@ -1,4 +1,4 @@
-[TOC]: #
+[TOC]: # "Contents"
 
 ### Contents
 - [Configuring Options](#configuring-options)
