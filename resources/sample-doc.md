@@ -69,13 +69,13 @@ code
 ```
 
 
-| Combined _header_                                ||||
-| Default       | Left **Align** | Center | Right ++Align++ |
-|---------------|:-----------|:------:|------------:|
-| Data 1 `Longer` | Data 2     | Data 3 |      Data 4 |
-| Combined **data**             || Data 5 |      Data 6 |
-| Data 7        | Combined _Data_      ||      Data 8 |
-| Data 9        | Data 10    |    Combined ^Data^    ||
-| Combined ~~Data~~                     |||      Data 7 |
-| Data 8        | Combined ~Data~                   |||
+| Combined _header_                                        ||||
+| Default         | Left **Align** | Center | Right ++Align++ |
+|-----------------|:---------------|:------:|----------------:|
+| Data 1 `Longer` | Data 2         | Data 3 |          Data 4 |
+| Combined **data**               || Data 5 |          Data 6 |
+| Data 7          | Combined _Data_        ||          Data 8 |
+| Data 9          | Data 10        |     Combined ^Data^     ||
+| Combined ~~Data~~                       |||          Data 7 |
+| Data 8          | Combined ~Data~                         |||
 
