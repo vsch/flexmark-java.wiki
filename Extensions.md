@@ -3,35 +3,36 @@
 ### Contents
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
+    - [List Parsing Options](#list-parsing-options)
 - [Renderer](#renderer)
 - [Formatting Module](#formatting-module)
 - [PDF Output Module](#pdf-output-module)
 - [Available Extensions](#available-extensions)
-    - [Abbreviation](#abbreviation)
-    - [AnchorLink](#anchorlink)
-    - [Aside](#aside)
-    - [Autolink](#autolink)
-    - [Definition Lists](#definition-lists)
-    - [Docx Converter](#docx-converter)
-    - [Emoji](#emoji)
-    - [Footnotes](#footnotes)
-    - [Gfm-Issues](#gfm-issues)
-    - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
-    - [Gfm-TaskList](#gfm-tasklist)
-    - [Gfm-Users](#gfm-users)
-    - [Html To Markdown](#html-to-markdown)
-    - [Ins](#ins)
-    - [Jekyll Tags](#jekyll-tags)
-    - [Jira-Converter](#jira-converter)
-    - [Spec Example](#spec-example)
-    - [Superscript](#superscript)
-    - [Tables](#tables)
-    - [Table of Contents](#table-of-contents)
-    - [Typographic](#typographic)
-    - [WikiLinks](#wikilinks)
-    - [XWiki Macro Extension](#xwiki-macro-extension)
-    - [YAML front matter](#yaml-front-matter)
-    - [YouTrack-Converter](#youtrack-converter)
+- [Abbreviation](#abbreviation)
+- [AnchorLink](#anchorlink)
+- [Aside](#aside)
+- [Autolink](#autolink)
+- [Definition Lists](#definition-lists)
+- [Docx Converter](#docx-converter)
+- [Emoji](#emoji)
+- [Footnotes](#footnotes)
+- [Gfm-Issues](#gfm-issues)
+- [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
+- [Gfm-TaskList](#gfm-tasklist)
+- [Gfm-Users](#gfm-users)
+- [Html To Markdown](#html-to-markdown)
+- [Ins](#ins)
+- [Jekyll Tags](#jekyll-tags)
+- [Jira-Converter](#jira-converter)
+- [Spec Example](#spec-example)
+- [Superscript](#superscript)
+- [Tables](#tables)
+- [Table of Contents](#table-of-contents)
+- [Typographic](#typographic)
+- [WikiLinks](#wikilinks)
+- [XWiki Macro Extension](#xwiki-macro-extension)
+- [YAML front matter](#yaml-front-matter)
+- [YouTrack-Converter](#youtrack-converter)
 
 
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
@@ -65,7 +66,7 @@ class SomeClass {
 }
 ```
 
-### Configuring Options
+## Configuring Options
 
 A generic options API was added to allow easy configuration of the parser, renderer and
 extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
@@ -119,7 +120,7 @@ By convention, data keys are defined in the extension class and in the case of t
 Data keys are described in their respective extension classes and in `Parser` and
 `HtmlRenderer`.
 
-### Parser
+## Parser
 
 Unified options handling added which are also used to selectively disable loading of core
 parsers and processors.
@@ -190,7 +191,7 @@ Defined in `Parser` class:
 
 <!-- @formatter:on -->
 
-#### List Parsing Options
+### List Parsing Options
 
 Because list parsing is the greatest discrepancy between Markdown parser implementations. Before
 CommonMark there was no hard specification for parsing lists and every implementation took
@@ -212,7 +213,7 @@ There are a few ways to configure the list parsing options:
    `MutableDataHolder.setFrom(MutableDataSetter)`
 4. first via individual keys
 
-##### List Item Options
+#### List Item Options
 
 <!-- @formatter:off -->
 
@@ -242,7 +243,7 @@ There are a few ways to configure the list parsing options:
 `LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST` are set to true then a new list will be created if the
 item had a blank line, otherwise a sub-list is created.
 
-##### List Item Paragraph Interruption Options
+#### List Item Paragraph Interruption Options
 
 <!-- @formatter:off -->
 
@@ -264,7 +265,7 @@ item had a blank line, otherwise a sub-list is created.
 
 <!-- @formatter:on -->
 
-### Renderer
+## Renderer
 
 Unified options handling added, existing configuration options were kept but now they modify the
 corresponding unified option.
@@ -328,14 +329,14 @@ the non-comment counterpart. If you want to exclude comments from being affected
 or escaping then you need to set the corresponding comment key to `false` and set the
 non-comment key to `true`.
 
-### Formatting Module
+## Formatting Module
 
 Formatter renders the AST as markdown with various formatting options to clean up and make the
 source consistent and possibly convert from one indentation rule set to another. Formatter API
 allows extensions to provide and handle formatting options for custom nodes. See:
 [[Markdown Formatter]]
 
-### PDF Output Module
+## PDF Output Module
 
 HTML to PDF conversion is done using [Open HTML To PDF] library by `PdfConverterExtension` in
 `flexmark-pdf-converter` module.
@@ -348,7 +349,7 @@ The following extensions are developed with this library, each in their own arti
 
 Extension options are defined in their extension class.
 
-### Abbreviation
+## Abbreviation
 
 Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
 optionally into `<a></a>` with titles for the abbreviation expansion.
@@ -367,7 +368,7 @@ Defined in `AbbreviationExtension` class:
 | ABBREVIATIONS_PLACEMENT | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 | ABBREVIATIONS_SORT      | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 
-### AnchorLink
+## AnchorLink
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
 
@@ -390,7 +391,7 @@ Defined in `AnchorLinkExtension` class:
 | ANCHORLINKS_TEXT_SUFFIX  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
 | ANCHORLINKS_ANCHOR_CLASS | `""`          | class for the `a` tag                                            |
 
-### Aside
+## Aside
 
 Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible
 with the table extension, aside block lines cannot have `|` as the last character of the line,
@@ -406,7 +407,7 @@ Defined in `AsideExtension` class:
 | IGNORE_BLANK_LINE    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
 | EXTEND_TO_BLANK_LINE | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
 
-### Autolink
+## Autolink
 
 Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
 
@@ -414,7 +415,7 @@ Turns plain links such as URLs and email addresses into links (based on [autolin
 
 Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
 
-### Definition Lists
+## Definition Lists
 
 Converts definition syntax of [Php Markdown Extra Definition List] to `<dl></dl>` HTML and
 corresponding AST nodes.
@@ -443,7 +444,7 @@ uses the `Parser.LISTS_ITEM_INDENT` value for sub-items.
 
 Wiki: [[Definition List Extension]]
 
-### Docx Converter
+## Docx Converter
 
 Renders the parsed Markdown AST to docx format using the [docx4j] library.
 
@@ -458,15 +459,15 @@ Defined in `DocxRenderer` class:
 <!-- @formatter:off -->
 
 - `STYLES_XML` default `getResourceString("/styles.xml")` , default styles section if missing in wordprocessing package
-- `NUMBERING_XML`               default `getResourceString("/numbering.xml")` , default numbering section if missing in wordprocessing package                          
+- `NUMBERING_XML`               default `getResourceString("/numbering.xml")` , default numbering section if missing in wordprocessing package
 - `RENDER_BODY_ONLY`            default `false`                               , when rendering to string will only output the body of the document part. Used for tests.
-- `MAX_IMAGE_WIDTH`             default `0`                                   , max image width, 0 no max                                                               
-- `DEFAULT_LINK_RESOLVER`       default `true`                                , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options 
-- `DOC_RELATIVE_URL`            default `""`                                  , the prefix to use for all relative URLs: not starting with protocol or `/`              
-- `DOC_ROOT_URL`                default `""`                                  , the prefix to use for all absolute URLs: ones starting with `/`                         
-- `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx                                    
-- `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id               
-- `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table                                                             
+- `MAX_IMAGE_WIDTH`             default `0`                                   , max image width, 0 no max
+- `DEFAULT_LINK_RESOLVER`       default `true`                                , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options
+- `DOC_RELATIVE_URL`            default `""`                                  , the prefix to use for all relative URLs: not starting with protocol or `/`
+- `DOC_ROOT_URL`                default `""`                                  , the prefix to use for all absolute URLs: ones starting with `/`
+- `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx
+- `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id
+- `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
 
 <!-- @formatter:on -->
 
@@ -494,7 +495,7 @@ will be rendered as a line break.
 
 <!-- @formatter:on -->
 
-### Emoji
+## Emoji
 
 Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
 
@@ -512,7 +513,7 @@ Defined in `EmojiExtension` class:
 
 emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
 
-### Footnotes
+## Footnotes
 
 Allows to create footnote references in the document with footnotes at the bottom of the
 document with links from footnote references to footnotes and reverse.
@@ -537,7 +538,7 @@ Defined in `FootnoteExtension` class:
 | FOOTNOTE_PLACEMENT           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 | FOOTNOTE_SORT                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 
-### Gfm-Issues
+## Gfm-Issues
 
 Enables Gfm issue reference parsing in the form of `#123`
 
@@ -557,7 +558,7 @@ Defined in `GfmIssuesExtension` class:
 
 <!-- @formatter:on -->
 
-### Gfm-Strikethrough/Subscript
+## Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
 be rendered as strikethrough text.
@@ -589,7 +590,7 @@ Defined in `StrikethroughSubscriptExtension` class:
 
 <!-- @formatter:on -->
 
-### Gfm-TaskList
+## Gfm-TaskList
 
 Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
 
@@ -624,7 +625,7 @@ Defined in `TaskListExtension` class:
   * `COMPLETE_NESTED_TO_NON_TASK`: sort all lists to put incomplete task items or items with
     incomplete task sub-items first and change complete task items to non-task items
 
-### Gfm-Users
+## Gfm-Users
 
 Enables Gfm user reference parsing in the form of `#123`
 
@@ -644,7 +645,7 @@ Defined in `GfmUsersExtension` class:
 
 <!-- @formatter:on -->
 
-### Html To Markdown
+## Html To Markdown
 
 Not really and extension but useful if you need to convert HTML to Markdown.
 
@@ -695,7 +696,7 @@ Defined in `FlexmarkHtmlParser` class:
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)
 
-### Ins
+## Ins
 
 Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you++`, `you` will
 be rendered as inserted text.
@@ -713,7 +714,7 @@ Defined in `InsExtension` class:
 
 <!-- @formatter:on -->
 
-### Jekyll Tags
+## Jekyll Tags
 
 Allows rendering of Jekyll `{% tag %}` with and without parameters.
 
@@ -738,7 +739,7 @@ Defined in `JekyllTagExtension` class:
 | LIST_INCLUDES_ONLY | `true`                       | only add include tags to TAG_LIST if true, else add all tags                                           |
 | TAG_LIST           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
 
-### Jira-Converter
+## Jira-Converter
 
 Allows rendering of the markdown AST as JIRA formatted text
 
@@ -747,7 +748,7 @@ Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
 
-### Spec Example
+## Spec Example
 
 Parses the flexmark extended spec examples into example nodes with particulars broken and many
 rendering options. Otherwise these parse as fenced code.
@@ -768,7 +769,7 @@ Defined in `SpecExampleExtension` class:
 | SPEC_TYPE_BREAK                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
 | SPEC_OPTION_NODES                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
 
-### Superscript
+## Superscript
 
 Enables ins tagging of text by enclosing it in `^`. For example, in `hey ^you^`, `you` will be
 rendered as superscript text.
@@ -786,7 +787,7 @@ Defined in `SuperscriptExtension` class:
 
 <!-- @formatter:on -->
 
-### Tables
+## Tables
 
 Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
 handle column span syntax, ability to have more than one header row, disparate column numbers
@@ -844,7 +845,7 @@ to
 
 ```
 
-### Table of Contents
+## Table of Contents
 
 Table of contents extension is really two extensions in one: `[TOC]` element which renders a
 table of contents and a simulated `[TOC]:#` element which also renders a table of contents but
@@ -925,7 +926,7 @@ Defined in `SimTocExtension` class:
 \* :warning: These keys are references to the keys in the TocExtension. The two sets refer to
 the same data points in the data set.
 
-### Typographic
+## Typographic
 
 Converts plain text to typographic characters for:
 
@@ -953,7 +954,7 @@ Defined in `TypographicExtension` class:
 | SINGLE_QUOTE_OPEN      | `"&lsquo;"`   | what to use for corresponding typographic sequence                               |
 | SINGLE_QUOTE_UNMATCHED | `"&rsquo;"`   | what to use when neither opening nor closing sequence or null if to leave as is. |
 
-### WikiLinks
+## WikiLinks
 
 Enables wiki links `[[page reference]]` and optionally wiki images `![[image reference]]`
 
@@ -978,7 +979,7 @@ Defined in `WikiLinkExtension` class:
 | LINK_PREFIX          | `""`          | Prefix to add to the to generated link URL                                                                                                              |
 | LINK_FILE_EXTENSION  | `""`          | Extension to append to generated link URL                                                                                                               |
 
-### XWiki Macro Extension
+## XWiki Macro Extension
 
 Application provided macros of the form `{{macroName}}content{{/macroName}}` or the block macro
 form:
@@ -1001,7 +1002,7 @@ Defined in `MacroExtension` class:
 | ENABLE_BLOCK_MACROS  | `true`        | enable block macro processing           |
 | ENABLE_RENDERING     | `false`       | enable rendering of macro nodes as text |
 
-### YAML front matter
+## YAML front matter
 
 Adds support for metadata through a YAML front matter block. This extension only supports a
 subset of YAML syntax. Here's an example of what's supported:
@@ -1020,7 +1021,7 @@ document starts here
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
 
-### YouTrack-Converter
+## YouTrack-Converter
 
 Allows rendering of the markdown AST as YouTrack formatted text
 
