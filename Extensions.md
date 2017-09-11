@@ -455,18 +455,20 @@ The following options are available:
 
 Defined in `DocxRenderer` class:
 
-| Static Field                | Default Value                         | Description                                                                              |
-|-----------------------------|---------------------------------------|------------------------------------------------------------------------------------------|
-| STYLES_XML                  | `getResourceString("/styles.xml")`    | default styles section if missing in wordprocessing package                              |
-| NUMBERING_XML               | `getResourceString("/numbering.xml")` | default numbering section if missing in wordprocessing package                           |
-| RENDER_BODY_ONLY            | `false`                               | when rendering to string will only output the body of the document part. Used for tests. |
-| MAX_IMAGE_WIDTH             | `0`                                   | max image width, 0 no max                                                                |
-| DEFAULT_LINK_RESOLVER       | `true`                                | use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options  |
-| DOC_RELATIVE_URL            | `""`                                  | the prefix to use for all relative URLs: not starting with protocol or `/`               |
-| DOC_ROOT_URL                | `""`                                  | the prefix to use for all absolute URLs: ones starting with `/`                          |
-| LINEBREAK_ON_INLINE_HTML_BR | `true`                                | convert inline HTML `<br>` to line break in the docx                                     |
-| TABLE_CAPTION_TO_PARAGRAPH  | `true`                                | convert table captions to paragraphs, styled with `TableCaption` style id                |
-| TABLE_CAPTION_BEFORE_TABLE  | `false`                               | insert caption before table                                                              |
+<!-- @formatter:off -->
+
+- `STYLES_XML` default `getResourceString("/styles.xml")` , default styles section if missing in wordprocessing package
+- `NUMBERING_XML`               default `getResourceString("/numbering.xml")` , default numbering section if missing in wordprocessing package                          
+- `RENDER_BODY_ONLY`            default `false`                               , when rendering to string will only output the body of the document part. Used for tests.
+- `MAX_IMAGE_WIDTH`             default `0`                                   , max image width, 0 no max                                                               
+- `DEFAULT_LINK_RESOLVER`       default `true`                                , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options 
+- `DOC_RELATIVE_URL`            default `""`                                  , the prefix to use for all relative URLs: not starting with protocol or `/`              
+- `DOC_ROOT_URL`                default `""`                                  , the prefix to use for all absolute URLs: ones starting with `/`                         
+- `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx                                    
+- `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id               
+- `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table                                                             
+
+<!-- @formatter:on -->
 
 These are equivalent to `Renderer` properties of the same name. Included in `DocxRenderer` for
 convenience.
