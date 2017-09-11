@@ -12,6 +12,7 @@
     - [Aside](#aside)
     - [Autolink](#autolink)
     - [Definition Lists](#definition-lists)
+    - [Docx Converter](#docx-converter)
     - [Emoji](#emoji)
     - [Footnotes](#footnotes)
     - [Gfm-Issues](#gfm-issues)
@@ -38,13 +39,14 @@ builder objects can be configured with a list of extensions. Because extensions 
 they live in separate artifacts, so additional dependencies need to be added as well.
 
 Let's look at how to enable tables from GitHub Flavored Markdown or MultiMarkdown, which ever
-your prefer. First, add all modules as a dependency (see [Maven Central] for individual modules):
+your prefer. First, add all modules as a dependency (see [Maven Central] for individual
+modules):
 
 ```xml
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.26.4</version>
+    <version>0.27.0</version>
 </dependency>
 ```
 
@@ -150,7 +152,7 @@ Defined in `Parser` class:
 - `HARD_LINE_BREAK_LIMIT` : default `false` only treat the last 2 spaces of a hard line break in the HardLineBreak node if set to true. Otherwise all spaces are used.
 - `HEADING_CAN_INTERRUPT_ITEM_PARAGRAPH` : default `true` allow headings to interrupt list item paragraphs
 - `HEADING_NO_ATX_SPACE` : default `false` allow headers without a space between `#` and the header text if true
-- `HEADING_NO_EMPTY_HEADING_WITHOUT_SPACE` default `false`, set to `true` to not recognize empty headings without a space following `#` 
+- `HEADING_NO_EMPTY_HEADING_WITHOUT_SPACE` default `false`, set to `true` to not recognize empty headings without a space following `#`
 - `HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `HEADING_PARSER` : default `true` enable parsing of headings
 - `HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
@@ -170,7 +172,7 @@ Defined in `Parser` class:
 - `LIST_BLOCK_PARSER` : default `true` enable parsing of lists
 - `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
-- `PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values 
+- `PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values
 - `PARSE_INNER_HTML_COMMENTS` : default `false` when `true` will parse inner HTML comments in HTML blocks
 - `PARSE_JEKYLL_MACROS_IN_URLS` default `false`, set to `true` to allow any characters to appear between `{{` and `}}` in URLs, including spaces, pipes and backslashes
 - `PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
@@ -232,6 +234,7 @@ There are a few ways to configure the list parsing options:
 - auto loose list setting `Parser.LISTS_AUTO_LOOSE` only applies to simple 1 level lists: `Parser.LISTS_AUTO_LOOSE_ONE_LEVEL_LISTS`, `ListOptions.autoLooseOneLevelLists`
 - list item marker suffixes, content indent computed after suffix: `Parser.LISTS_ITEM_MARKER_SUFFIXES`, `ListOptions.itemMarkerSuffixes`
 - list item marker suffixes apply to numbered items: `Parser.LISTS_NUMBERED_ITEM_MARKER_SUFFIXED`, `ListOptions.numberedItemMarkerSuffixed`
+- list item marker suffixes are not used to affect indent offset for child items: `Parser.LISTS_ITEM_CONTENT_AFTER_SUFFIX`, default `false`, set to `true` to treat the item suffix as part of the list item marker after which the content begins for indentation purposes. Gfm Task List uses the default setting.
 
 <!-- @formatter:on -->
 
@@ -273,11 +276,11 @@ Defined in `HtmlRenderer` class:
 
 <!-- @formatter:off -->
 
-- `CODE_STYLE_HTML_CLOSE` default ``(String) null, custom inline code close HTML 
-- `CODE_STYLE_HTML_OPEN` default `(String) null`, custom inline code open HTML 
+- `CODE_STYLE_HTML_CLOSE` default ``(String) null, custom inline code close HTML
+- `CODE_STYLE_HTML_OPEN` default `(String) null`, custom inline code open HTML
 - `DO_NOT_RENDER_LINKS` default `false`, Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled.
-- `EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom emphasis close HTML 
-- `EMPHASIS_STYLE_HTML_OPEN` default `(String) null`, custom emphasis open HTML 
+- `EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom emphasis close HTML
+- `EMPHASIS_STYLE_HTML_OPEN` default `(String) null`, custom emphasis open HTML
 - `ESCAPE_HTML_BLOCKS` default value of `ESCAPE_HTML`, escape html blocks found in the document
 - `ESCAPE_HTML_COMMENT_BLOCKS` default value of `ESCAPE_HTML_BLOCKS`, escape html comment blocks found in the document.
 - `ESCAPE_HTML` default `false`, escape all html found in the document
@@ -285,18 +288,18 @@ Defined in `HtmlRenderer` class:
 - `ESCAPE_INLINE_HTML` default value of `ESCAPE_HTML`, escape inline html found in the document
 - `FENCED_CODE_LANGUAGE_CLASS_PREFIX` default `"language-"`, prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty
 - `FENCED_CODE_NO_LANGUAGE_CLASS` default `""`                            `,<code>` class for `<code>` tag of indented code or fenced code block without info (language) specification
-- `FORMAT_FLAGS` default `0`, Flags used for `FormattingAppendable` used for rendering HTML 
+- `FORMAT_FLAGS` default `0`, Flags used for `FormattingAppendable` used for rendering HTML
 - `GENERATE_HEADER_ID` default `false`, Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link.
 - `HARD_BREAK` default `"<br />\n"`, string to use for rendering hard breaks
 - `HEADER_ID_GENERATOR_NO_DUPED_DASHES` default `false`, When `true` duplicate `-` in id will be replaced by a single `-`
 - `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
-- `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed 
+- `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
 - `HTML_BLOCK_CLOSE_TAG_EOL` default `true`, When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.
 - `HTML_BLOCK_OPEN_TAG_EOL` default `true`, When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.
 - `INDENT_SIZE` default `0`, how many spaces to use for each indent level of nested tags
-- `INLINE_CODE_SPLICE_CLASS` default `(String) null`, used for splitting and splicing inline code spans for source line tracking 
-- `MAX_TRAILING_BLANK_LINES` default `1`, Maximum allowed trailing blank lines for rendered HTML 
-- `OBFUSCATE_EMAIL_RANDOM` default `true`, When `false` will not use random number generator for obfuscation. Used for tests 
+- `INLINE_CODE_SPLICE_CLASS` default `(String) null`, used for splitting and splicing inline code spans for source line tracking
+- `MAX_TRAILING_BLANK_LINES` default `1`, Maximum allowed trailing blank lines for rendered HTML
+- `OBFUSCATE_EMAIL_RANDOM` default `true`, When `false` will not use random number generator for obfuscation. Used for tests
 - `OBFUSCATE_EMAIL` default `false`, When `true` will obfuscate `mailto` links
 - `PERCENT_ENCODE_URLS` default `false`, percent encode urls
 - `RECHECK_UNDEFINED_REFERENCES` default `false`, Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing
@@ -306,7 +309,7 @@ Defined in `HtmlRenderer` class:
 - `SOURCE_POSITION_PARAGRAPH_LINES` default `false`, if true enables wrapping individual paragraph source lines in `span` with source position attribute set
 - `SOURCE_WRAP_HTML_BLOCKS` default value of SOURCE_WRAP_HTML, if generating source position attribute, then wrap HTML blocks in `div` with source position
 - `SOURCE_WRAP_HTML` default `false`, if generating source position attribute, then wrap HTML with source position
-- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom strong emphasis close HTML 
+- `STRONG_EMPHASIS_STYLE_HTML_CLOSE` default `(String) null`, custom strong emphasis close HTML
 - `STRONG_EMPHASIS_STYLE_HTML_OPEN` default `(String) null`, custom strong emphasis open HTML
 - `SUPPRESS_HTML_BLOCKS` default value of `SUPPRESS_HTML`, suppress html output for html blocks
 - `SUPPRESS_HTML_COMMENT_BLOCKS` default value of `SUPPRESS_HTML_BLOCKS`, suppress html output for html comment blocks
@@ -317,7 +320,6 @@ Defined in `HtmlRenderer` class:
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
 
 <!-- @formatter:on -->
-
 
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
@@ -440,6 +442,55 @@ family of parsers will use the definition item content indent column for sub-ite
 uses the `Parser.LISTS_ITEM_INDENT` value for sub-items.
 
 Wiki: [[Definition List Extension]]
+
+### Docx Converter
+
+Renders the parsed Markdown AST to docx format using the [docx4j] library.
+
+artifact: `flexmark-docx-converter`
+
+See the [DocxConverter Sample]
+
+The following options are available:
+
+Defined in `DocxRenderer` class:
+
+| Static Field                | Default Value                         | Description                                                                              |
+|-----------------------------|---------------------------------------|------------------------------------------------------------------------------------------|
+| STYLES_XML                  | `getResourceString("/styles.xml")`    | default styles section if missing in wordprocessing package                              |
+| NUMBERING_XML               | `getResourceString("/numbering.xml")` | default numbering section if missing in wordprocessing package                           |
+| RENDER_BODY_ONLY            | `false`                               | when rendering to string will only output the body of the document part. Used for tests. |
+| MAX_IMAGE_WIDTH             | `0`                                   | max image width, 0 no max                                                                |
+| DEFAULT_LINK_RESOLVER       | `true`                                | use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options  |
+| DOC_RELATIVE_URL            | `""`                                  | the prefix to use for all relative URLs: not starting with protocol or `/`               |
+| DOC_ROOT_URL                | `""`                                  | the prefix to use for all absolute URLs: ones starting with `/`                          |
+| LINEBREAK_ON_INLINE_HTML_BR | `true`                                | convert inline HTML `<br>` to line break in the docx                                     |
+| TABLE_CAPTION_TO_PARAGRAPH  | `true`                                | convert table captions to paragraphs, styled with `TableCaption` style id                |
+| TABLE_CAPTION_BEFORE_TABLE  | `false`                               | insert caption before table                                                              |
+
+These are equivalent to `Renderer` properties of the same name. Included in `DocxRenderer` for
+convenience.
+
+NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
+it will render into the document as text. The exception is for the `<br>` tag which if enabled
+will be rendered as a line break.
+
+<!-- @formatter:off -->
+
+- `ESCAPE_HTML_BLOCKS` default value of `ESCAPE_HTML`, escape html blocks found in the document
+- `ESCAPE_HTML_COMMENT_BLOCKS` default value of `ESCAPE_HTML_BLOCKS`, escape html comment blocks found in the document.
+- `ESCAPE_HTML` default `false`, escape all html found in the document
+- `ESCAPE_INLINE_HTML_COMMENTS` default value of `ESCAPE_HTML_BLOCKS`, escape inline html found in the document
+- `ESCAPE_INLINE_HTML` default value of `ESCAPE_HTML`, escape inline html found in the document
+- `PERCENT_ENCODE_URLS` default `false`, percent encode urls
+- `RECHECK_UNDEFINED_REFERENCES` default `false`, Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing
+- `SUPPRESS_HTML_BLOCKS` default value of `SUPPRESS_HTML`, suppress html output for html blocks
+- `SUPPRESS_HTML_COMMENT_BLOCKS` default value of `SUPPRESS_HTML_BLOCKS`, suppress html output for html comment blocks
+- `SUPPRESS_HTML` default `false`, suppress html output for all html
+- `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
+- `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
+
+<!-- @formatter:on -->
 
 ### Emoji
 
@@ -977,6 +1028,8 @@ No options are defined. Extensions that do no support YouTrack formatting will n
 output for their corresponding nodes.
 
 [autolink-java]: https://github.com/robinst/autolink-java
+[docx4j]: https://www.docx4java.org/trac/docx4j
+[DocxConverter Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverter.java
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
