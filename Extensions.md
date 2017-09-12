@@ -446,11 +446,14 @@ Wiki: [[Definition List Extension]]
 
 ## Docx Converter
 
-Renders the parsed Markdown AST to docx format using the [docx4j] library.
+Renders the parsed Markdown AST to docx format using the [docx4j] library. 
+
 
 artifact: `flexmark-docx-converter`
 
-See the [DocxConverter Sample]
+
+See the [DocxConverter Sample] for code and [[Customizing Docx Rendering]] for an overview and
+information on customizing the styles.
 
 The following options are available:
 
