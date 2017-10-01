@@ -165,6 +165,7 @@ Defined in `Parser` class:
 - `HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default `false`, when `true` Other markdown elements can interrupt a closed HTML block without an intervening blank line
 - `HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default `true`, parse non-block tags inside HTML blocks
 - `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
+- `HTML_BLOCK_START_ONLY_ON_BLOCK_TAGS`, default for deep html parser is `true` and regular parser `false`, but you can set your desired specific value and override the default. When `true` will not start an HTML block on a non-block tag, when `false` any tag will start an HTML block.
 - `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
 - `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
 - `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks
@@ -677,8 +678,11 @@ Defined in `FlexmarkHtmlParser` class:
 
 <!-- @formatter:off -->
 
+* `BR_AS_EXTRA_BLANK_LINES` default `true`, when true `<br>` encountered after a blank line is already in output or current output ends in `<br>` then will insert an inline HTML `<br>` into output to create extra blank lines in rendered result.
+* `BR_AS_PARA_BREAKS` default `true`, when true `<br>` encountered at the beginning of a new line will be treated as a paragraph break
 * `CODE_INDENT`, default 4 spaces, indent to use for indented code
 * `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
+* `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was `<p>` wrapped by adding a blank line after the text. 
 * `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
 * `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
 * `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are separated by double blank line, otherwise by an empty HTML comment line.
