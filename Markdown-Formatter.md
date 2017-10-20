@@ -1,6 +1,6 @@
 The `flexmark-formatter` module renders the AST as markdown with various formatting options to
 clean up and make the source consistent. This also comes with an API to allow extensions to
-provide formatting options and and handle rendering of markdown for custom nodes.
+provide formatting options and handle rendering of markdown for custom nodes.
 
 The `Formatter` class is a renderer that outputs markdown and formats it to specified options.
 Use it in place of `HtmlRenderer` to get formatted markdown. It can also be used to convert
