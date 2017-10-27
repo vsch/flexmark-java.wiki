@@ -28,6 +28,8 @@ public class PegdownOptions {
 }
 ```
 
+## Strict pegdown HTML parsing Mode 
+
 Default flexmark-java pegdown emulation uses less strict HTML block parsing which interrupts an
 HTML block on a blank line. Pegdown only interrupts an HTML block on a blank line if all tags in
 the HTML block are closed.
