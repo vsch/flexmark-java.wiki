@@ -470,6 +470,7 @@ Defined in `DocxRenderer` class:
 - `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx
 - `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id
 - `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
+- `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
 - `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
 
 <!-- @formatter:on -->
