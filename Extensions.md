@@ -478,13 +478,13 @@ Defined in `DocxRenderer` class:
 These are equivalent to `Renderer` properties of the same name. Included in `DocxRenderer` for
 convenience.
 
-NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
-it will render into the document as text. The exception is for the `<br>` tag which if enabled
-will be rendered as a line break.
-
 For the `TOC_INSTRUCTION` string see
 [Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
 under the heading `TOC Content Control`
+
+NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
+it will render into the document as text. The exception is for the `<br>` tag which if enabled
+will be rendered as a line break.
 
 <!-- @formatter:off -->
 
