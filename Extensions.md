@@ -47,7 +47,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.4</version>
+    <version>0.28.6</version>
 </dependency>
 ```
 
@@ -447,11 +447,9 @@ Wiki: [[Definition List Extension]]
 
 ## Docx Converter
 
-Renders the parsed Markdown AST to docx format using the [docx4j] library. 
-
+Renders the parsed Markdown AST to docx format using the [docx4j] library.
 
 artifact: `flexmark-docx-converter`
-
 
 See the [DocxConverter Sample] for code and [[Customizing Docx Rendering]] for an overview and
 information on customizing the styles.
@@ -472,6 +470,7 @@ Defined in `DocxRenderer` class:
 - `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx
 - `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id
 - `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
+- `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
 
 <!-- @formatter:on -->
 
@@ -481,6 +480,10 @@ convenience.
 NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
 it will render into the document as text. The exception is for the `<br>` tag which if enabled
 will be rendered as a line break.
+
+For the `TOC_INSTRUCTION` string see
+[Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
+under the heading `TOC Content Control`
 
 <!-- @formatter:off -->
 
