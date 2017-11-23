@@ -33,6 +33,7 @@
 - [XWiki Macro Extension](#xwiki-macro-extension)
 - [YAML front matter](#yaml-front-matter)
 - [YouTrack-Converter](#youtrack-converter)
+- [YouTube Embedded Link Transformer](#youtube-embedded-link-transformer)
 
 
 Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
@@ -47,7 +48,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.6</version>
+    <version>0.28.8</version>
 </dependency>
 ```
 
@@ -451,8 +452,10 @@ Renders the parsed Markdown AST to docx format using the [docx4j] library.
 
 artifact: `flexmark-docx-converter`
 
-See the [DocxConverter Sample] for code and [[Customizing Docx Rendering]] for an overview and
+See the [DocxConverterCommonMark Sample] for code and [[Customizing Docx Rendering]] for an overview and
 information on customizing the styles.
+
+Pegdown version can be found in [DocxConverterPegdown Sample]
 
 The following options are available:
 
@@ -686,7 +689,7 @@ Defined in `FlexmarkHtmlParser` class:
 * `BR_AS_PARA_BREAKS` default `true`, when true `<br>` encountered at the beginning of a new line will be treated as a paragraph break
 * `CODE_INDENT`, default 4 spaces, indent to use for indented code
 * `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
-* `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was `<p>` wrapped by adding a blank line after the text. 
+* `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was `<p>` wrapped by adding a blank line after the text.
 * `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
 * `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
 * `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are separated by double blank line, otherwise by an empty HTML comment line.
@@ -1041,9 +1044,21 @@ Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`
 No options are defined. Extensions that do no support YouTrack formatting will not generate any
 output for their corresponding nodes.
 
+## YouTube Embedded Link Transformer
+
+YouTube link transformer extension courtesy Vyacheslav N. Boyko (GitHub @bvn13) transforms simple
+links to youtube videos to embedded video iframe.
+
+Use class `YouTubeLinkExtension` in artifact `flexmark-ext-youtube-embedded`.
+
+No options are defined.
+
+Converts simple links to youtube videos to embedded video HTML code.
+
 [autolink-java]: https://github.com/robinst/autolink-java
 [docx4j]: https://www.docx4java.org/trac/docx4j
-[DocxConverter Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverter.java
+[DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
+[DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
