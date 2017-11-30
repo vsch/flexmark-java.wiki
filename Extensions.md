@@ -134,7 +134,6 @@ Defined in `Parser` class:
 <!-- @formatter:off -->
 
 - `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
-- `AUTOLINK_WWW_PREFIX` : default `"http://"` prefix to add to autolink if it starts with `www.`
 - `BLANK_LINES_IN_AST` default `false`, set to `true` to include blank line nodes in the AST.
 - `BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
 - `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`, when `true` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
@@ -280,6 +279,7 @@ Defined in `HtmlRenderer` class:
 
 <!-- @formatter:off -->
 
+- `AUTOLINK_WWW_PREFIX` : default `"http://"` prefix to add to autolink if it starts with `www.`
 - `CODE_STYLE_HTML_CLOSE` default ``(String) null, custom inline code close HTML
 - `CODE_STYLE_HTML_OPEN` default `(String) null`, custom inline code open HTML
 - `DO_NOT_RENDER_LINKS` default `false`, Disable link rendering in the document. This will cause sub-contexts to also have link rendering disabled.
