@@ -48,7 +48,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.12</version>
+    <version>0.28.14</version>
 </dependency>
 ```
 
@@ -134,6 +134,7 @@ Defined in `Parser` class:
 <!-- @formatter:off -->
 
 - `ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
+- `AUTOLINK_WWW_PREFIX` : default `"http://"` prefix to add to autolink if it starts with `www.`
 - `BLANK_LINES_IN_AST` default `false`, set to `true` to include blank line nodes in the AST.
 - `BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
 - `BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`, when `true` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
