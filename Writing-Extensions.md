@@ -30,7 +30,7 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    A block parser can claim lines currently accumulated by the paragraph parser with the ability
    to replace it as the currently active parser.
 
-2. Paragraph blocks are processed to remove leading **lines** that are should not be processed
+2. Paragraph blocks are processed to remove leading **lines** that should not be processed
    as text. For example link references are processed and removed from the paragraphs. **Only
    full lines** should be processed at this step. Partial removal of text should be done at the
    next step.
