@@ -561,20 +561,23 @@ emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
 
 ## Enumerated Reference
 
-Converts `[@type:reference]` to enumerated reference link based on type pattern defined in enumerated
-reference definition.
+Converts `[@type:reference]` to enumerated reference link based on type pattern defined in
+enumerated reference format definition.
 
-Converts `[#type:reference]` to enumerated reference text based on type pattern defined in enumerated
-reference definition.
+Converts `[#type:reference]` to enumerated reference text based on type pattern defined in
+enumerated reference format definition.
 
-Enumerated reference definition defines the text to be used by an enumerated reference.
+Enumerated reference format definition defines the text to be used by an enumerated reference.
 
+```
 [@type]: Type content [#]
+```
 
-Where [#] is replaced by the ordinal for the actual reference in the document. [@] is equivalent
-to [@] when there is no id. It is treated as a placeholder for the ordinal number for the given
-type. Outside of a enumerated reference definition it will render `0`
 
+Where `[#]` is replaced by the ordinal for the actual reference in the document in order of
+appearance of this reference in an id attribute value. `[@]` is equivalent to `[@]` when
+there is no id. It is treated as a placeholder for the ordinal number for the given type.
+Outside of a enumerated reference definition it will render `0`
 
 For example:
 
@@ -1096,6 +1099,8 @@ Defined in `WikiLinkExtension` class:
 | LINK_FIRST_SYNTAX    | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
 | LINK_PREFIX          | `""`          | Prefix to add to the to generated link URL                                                                                                              |
 | LINK_FILE_EXTENSION  | `""`          | Extension to append to generated link URL                                                                                                               |
+| LINK_ESCAPE_CHARS    | `" +/<>"`     | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
+| LINK_REPLACE_CHARS   | `"-----"`     | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
 
 ## XWiki Macro Extension
 
