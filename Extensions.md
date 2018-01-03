@@ -439,8 +439,9 @@ AttributesNode which start with `#` such as `#id-string` are equivalent to `id="
 **NOTE:** class values are accumulated as a space separated list. Other attributes override any
 previously set values.
 
-**NOTE:** will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `true` if it is not already set in options
-so that paragraph attributes will be rendered for tight items by setting them in the span tag.
+**NOTE:** will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `true` if it is not already set in
+options so that paragraph attributes will be rendered for tight items by setting them in the
+span tag.
 
 Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
@@ -487,8 +488,8 @@ Renders the parsed Markdown AST to docx format using the [docx4j] library.
 
 artifact: `flexmark-docx-converter`
 
-See the [DocxConverterCommonMark Sample] for code and [[Customizing Docx Rendering]] for an overview and
-information on customizing the styles.
+See the [DocxConverterCommonMark Sample] for code and [[Customizing Docx Rendering]] for an
+overview and information on customizing the styles.
 
 Pegdown version can be found in [DocxConverterPegdown Sample]
 
@@ -573,11 +574,10 @@ Enumerated reference format definition defines the text to be used by an enumera
 [@type]: Type content [#]
 ```
 
-
 Where `[#]` is replaced by the ordinal for the actual reference in the document in order of
-appearance of this reference in an id attribute value. `[@]` is equivalent to `[@]` when
-there is no id. It is treated as a placeholder for the ordinal number for the given type.
-Outside of a enumerated reference definition it will render `0`
+appearance of this reference in an id attribute value. `[@]` is equivalent to `[@]` when there
+is no id. It is treated as a placeholder for the ordinal number for the given type. Outside of a
+enumerated reference definition it will render `0`
 
 For example:
 
@@ -606,6 +606,30 @@ See [@tbl:test]
 [@tbl]: Table [#].
 ```
 
+is equivalent to the following without having to manually keep track of numbering of individual
+elements:
+
+```
+![Fig](http://example.com/test.png){#fig:test}
+Figure 1.
+
+![Fig](http://example.com/test.png){#fig:test2}
+Figure 2.
+
+| table |
+|-------|
+| data  |
+[Table 1. caption]
+{#tbl:test}
+
+See [Figure 2.](#fig:test2)
+
+See [Figure 1.](#fig:test)
+
+See [Table 1.](#tbl:test)
+
+```
+
 Will render as:
 
 ```
@@ -628,8 +652,10 @@ Will render as:
 <p>See <a href="#tbl:test"><span>Table 1.</span></a></p>
 ```
 
-
 Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-reference`.
+
+:exclamation: Note that attributes extension is needed in order for the references to be
+properly resolved for rendering.
 
 ## Footnotes
 
@@ -1155,8 +1181,8 @@ output for their corresponding nodes.
 
 ## YouTube Embedded Link Transformer
 
-YouTube link transformer extension courtesy Vyacheslav N. Boyko (GitHub @bvn13) transforms simple
-links to youtube videos to embedded video iframe.
+YouTube link transformer extension courtesy Vyacheslav N. Boyko (GitHub @bvn13) transforms
+simple links to youtube videos to embedded video iframe.
 
 Use class `YouTubeLinkExtension` in artifact `flexmark-ext-youtube-embedded`.
 
