@@ -50,7 +50,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.24</version>
+    <version>0.28.30</version>
 </dependency>
 ```
 
@@ -511,6 +511,8 @@ Defined in `DocxRenderer` class:
 - `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
 - `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
 - `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
+- `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
+- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true
 
 <!-- @formatter:on -->
 
@@ -520,6 +522,9 @@ convenience.
 For the `TOC_INSTRUCTION` string see
 [Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
 under the heading `TOC Content Control`
+
+NOTE: `CODE_HIGHLIGHT_SHADING` when set to `"shade"` then will use the closest named color taken
+from the `SourceText` shade fill color if available.
 
 NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
 it will render into the document as text. The exception is for the `<br>` tag which if enabled
