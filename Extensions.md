@@ -50,7 +50,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.30</version>
+    <version>0.28.32</version>
 </dependency>
 ```
 
@@ -1120,18 +1120,20 @@ The following options are available:
 
 Defined in `WikiLinkExtension` class:
 
-| Static Field         | Default Value | Description                                                                                                                                             |
-|----------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ALLOW_INLINES        | `false`       | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
-| DISABLE_RENDERING    | `false`       | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
-| IMAGE_LINKS          | `false`       | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
-| IMAGE_PREFIX         | `""`          | Prefix to add to the to generated link URL                                                                                                              |
-| IMAGE_FILE_EXTENSION | `""`          | Extension to append to generated link URL                                                                                                               |
-| LINK_FIRST_SYNTAX    | `false`       | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
-| LINK_PREFIX          | `""`          | Prefix to add to the to generated link URL                                                                                                              |
-| LINK_FILE_EXTENSION  | `""`          | Extension to append to generated link URL                                                                                                               |
-| LINK_ESCAPE_CHARS    | `" +/<>"`     | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
-| LINK_REPLACE_CHARS   | `"-----"`     | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
+| Static Field          | Default Value           | Description                                                                                                                                             |
+|-----------------------|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ALLOW_INLINES         | `false`                 | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
+| DISABLE_RENDERING     | `false`                 | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
+| IMAGE_LINKS           | `false`                 | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
+| IMAGE_PREFIX          | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
+| IMAGE_PREFIX_ABSOLUTE | value of `IMAGE_PREFIX` | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
+| IMAGE_FILE_EXTENSION  | `""`                    | Extension to append to generated link URL                                                                                                               |
+| LINK_FIRST_SYNTAX     | `false`                 | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
+| LINK_PREFIX           | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
+| LINK_PREFIX_ABSOLUTE  | value of `LINK_PREFIX`  | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
+| LINK_FILE_EXTENSION   | `""`                    | Extension to append to generated link URL                                                                                                               |
+| LINK_ESCAPE_CHARS     | `" +/<>"`               | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
+| LINK_REPLACE_CHARS    | `"-----"`               | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
 
 ## XWiki Macro Extension
 
