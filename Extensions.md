@@ -50,7 +50,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.28.32</version>
+    <version>0.28.34</version>
 </dependency>
 ```
 
@@ -169,6 +169,7 @@ Defined in `Parser` class:
 - `HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default `true`, parse non-block tags inside HTML blocks
 - `HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
 - `HTML_BLOCK_START_ONLY_ON_BLOCK_TAGS`, default for deep html parser is `true` and regular parser `false`, but you can set your desired specific value and override the default. When `true` will not start an HTML block on a non-block tag, when `false` any tag will start an HTML block.
+- `HTML_BLOCK_TAGS`, default list: `address`, `article`, `aside`, `base`, `basefont`, `blockquote`, `body`, `caption`, `center`, `col`, `colgroup`, `dd`, `details`, `dialog`, `dir`, `div`, `dl`, `dt`, `fieldset`, `figcaption`, `figure`, `footer`, `form`, `frame`, `frameset`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `head`, `header`, `hr`, `html`, `iframe`, `legend`, `li`, `link`, `main`, `math`, `menu`, `menuitem`, `meta`, `nav`, `noframes`, `ol`, `optgroup`, `option`, `p`, `param`, `section`, `source`, `summary`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `title`, `tr`, `track`, `ul`, sets the HTML block tags
 - `HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
 - `INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
 - `INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks
