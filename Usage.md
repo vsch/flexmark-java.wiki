@@ -39,6 +39,10 @@ packagingOptions {
 }
 ```
 
+Please use the code listed here with the understanding that it is probably a bit out of date.
+Use the links to get the most current version.
+
+
 ### Parse and render to HTML
 
 Source:
