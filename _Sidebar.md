@@ -1,4 +1,4 @@
-**[Markdown Navigator](http://vladsch.com/product/markdown-navigator)**
+**Used by: [Markdown Navigator](http://vladsch.com/product/markdown-navigator)**
 
 [[Extensions]]                            
 
