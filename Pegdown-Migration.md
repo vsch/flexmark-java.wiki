@@ -56,6 +56,8 @@ public class PegdownOptions {
 }
 ```
 
+You can find more [Java Samples] are available.
+
 ### Available Extensions via PegdownOptionsAdapter
 
 :information_source: [flexmark-java] has many more extensions and configuration options than
@@ -191,4 +193,5 @@ available:
 [PHP Markdown Extra: definition list]: http://michelf.com/projects/php-markdown/extra/#def-list
 [PHP Markdown Extra: fenced code]: http://michelf.com/projects/php-markdown/extra/#fenced-code-blocks
 [PHP Markdown Extra: tables]: http://michelf.com/projects/php-markdown/extra/#table
+[Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples
 

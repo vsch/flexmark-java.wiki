@@ -1,15 +1,13 @@
 **Places to Start**
 
-[[Extensions]]
+[Java Sample Files](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples)
 
-[[Writing Extensions]]                    
+[[Pegdown Migration]]
 
-[[Pegdown Migration]]                     
+[[Using Extensions|Extensions]]
 
-[[Markdown Formatter]]                    
+[[Writing Extensions]]
 
-[Java Samples](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples)
-
-**Used by:  
+**Used by:
 [Markdown Navigator](http://vladsch.com/product/markdown-navigator)**
 
