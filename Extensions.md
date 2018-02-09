@@ -326,7 +326,6 @@ Defined in `HtmlRenderer` class:
 - `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
 - `TYPE` default `"HTML"`, renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
-- `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` default `false`, When `true` will wrap tight paragraph text in a span.
 
 <!-- @formatter:on -->
 
@@ -422,13 +421,13 @@ set attributes for immediately preceding node sibling node during HTML rendering
 
 If the preceding sibling node is `Text` then the attributes are applied to the parent node.
 
-* Default Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `false`
+* Backward compatible with `ASSIGN_TEXT_ATTRIBUTES` option is `false`
 
   If the attributes node is the first node of a paragraph then the attributes will be applied to
   the paragraph's parent node. Effectively putting attributes element first in a paragraph
   allows you to set the attributes of list items, block quotes or other paragraph containers.
 
-* Extended Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `true`
+* Default Extended Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `true`
 
   If an attribute element is spaced from the previous plain text element `some text
   {attributes}` then attributes are for the parent of the text. If they are attached to the text
@@ -452,20 +451,26 @@ The attributes is a space separated list of attribute syntax of one of the follo
 AttributesNode which start with `#` such as `#id-string` are equivalent to `id="id-string"` and
 `.class-name` are equivalent to `class="class-name"`
 
-**NOTE:** class values are accumulated as a space separated list. Other attributes override any
-previously set values.
+**NOTE**: Handling of multiple value assignment for attributes depends on its name:
+* `class` values are accumulated as a space (` `) separated list.
+* `style` values are accumulated as a semicolon (`;`) separated list.
+* all others override any previous values of the same name.
 
-**NOTE:** When `ASSIGN_TEXT_ATTRIBUTES` is `false` will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN`
-to `true` if it is not already set in options so that paragraph attributes will be rendered for
-tight items by setting them in a span tag.
+<!-- 
+**NOTE:** This extension will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `false` if it is not
+already set.
+ -->
 
 Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 
-* `AttributesExtension.ASSIGN_TEXT_ATTRIBUTES`, default `false`. When `true` attribute
-  assignment rules to nodes are changed to allow text elements to get attributes.
+* `AttributesExtension.ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute
+  assignment rules to nodes are changed not to allow text elements to get attributes.
 
 Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
+Full spec:
+[ext_attributes_ast_spec](../blob/master/flexmark-ext-attributes/src/test/resources/ext_attributes_ast_spec.md)
+  
 ## Autolink
 
 Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
