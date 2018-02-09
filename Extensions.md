@@ -422,9 +422,24 @@ set attributes for immediately preceding node sibling node during HTML rendering
 
 If the preceding sibling node is `Text` then the attributes are applied to the parent node.
 
-If the attributes node is the first node of a paragraph then the attributes will be applied to
-the paragraph's parent node. Effectively putting attributes element first in a paragraph allows
-you to set the attributes of list items, block quotes or other paragraph containers.
+* Default Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `false`
+
+  If the attributes node is the first node of a paragraph then the attributes will be applied to
+  the paragraph's parent node. Effectively putting attributes element first in a paragraph
+  allows you to set the attributes of list items, block quotes or other paragraph containers.
+
+* Extended Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `true`
+
+  If an attribute element is spaced from the previous plain text element `some text
+  {attributes}` then attributes are for the parent of the text. If they are attached to the text
+  element `some text{attributes}` then they are assigned to the immediately preceding plain text
+  span. Within an inline element same rules apply: `**bold text {attr}**` are for the strong
+  emphasis span, while `**bold text{attr}**` will wrap the text between the strong emphasis
+  tags, in a span with given attributes.
+
+  If a plain text span is interrupted by an HTML comment then it is considered as two separate
+  plain text spans. ie. `some <!---->text{attr}` will result in `some <!----><span
+  attr>text</span>` rendering.
 
 The attributes is a space separated list of attribute syntax of one of the following:
 
@@ -440,9 +455,14 @@ AttributesNode which start with `#` such as `#id-string` are equivalent to `id="
 **NOTE:** class values are accumulated as a space separated list. Other attributes override any
 previously set values.
 
-**NOTE:** will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `true` if it is not already set in
-options so that paragraph attributes will be rendered for tight items by setting them in the
-span tag.
+**NOTE:** When `ASSIGN_TEXT_ATTRIBUTES` is `false` will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN`
+to `true` if it is not already set in options so that paragraph attributes will be rendered for
+tight items by setting them in a span tag.
+
+Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
+
+* `AttributesExtension.ASSIGN_TEXT_ATTRIBUTES`, default `false`. When `true` attribute
+  assignment rules to nodes are changed to allow text elements to get attributes.
 
 Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
@@ -513,7 +533,50 @@ Defined in `DocxRenderer` class:
 - `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
 - `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
 - `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
-- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true
+- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [note on highlight on colors] colors. 
+- `DOC_EMOJI_IMAGE_VERT_OFFSET` default `-0.10` , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
+- `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion. 
+- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [note on highlight on colors] colors.
+- `LOCAL_HYPERLINK_MISSING_FORMAT`      default `"Missing target id: #%s"`   , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
+- `LOCAL_HYPERLINK_SUFFIX` default `""` , appends this suffix to in document hyperlink anchor
+  reference. Needed in some cases for post processing.
+
+##### NOTE on Highlight Colors
+ 
+Docx format requires a named color. Any color provided that does not match a named color will be
+converted to the closest named color.
+
+When `CODE_HIGHLIGHT_SHADING` is set to `"shade"` then will use the closest named color taken
+from the `SourceText` shade fill color if available.
+
+##### Style Names used for rendering various markdown elements
+
+Block element styles:
+
+- `DEFAULT_STYLE`      default `"Normal"`, style to use for the markdown element
+- `LOOSE_PARAGRAPH_STYLE`      default `"ParagraphTextBody"`, style to use for loose list type items
+- `TIGHT_PARAGRAPH_STYLE`      default `"BodyText"`, style to use for tight list type items
+- `PREFORMATTED_TEXT_STYLE`      default `"PreformattedText"`, style to use for fenced code and indented code
+- `BLOCK_QUOTE_STYLE`      default `"Quotations"`, style to use for block quotes
+- `ASIDE_BLOCK_STYLE`      default `"AsideBlock"`, style to use for aside blocks
+- `HORIZONTAL_LINE_STYLE`      default `"HorizontalLine"`, style to use for thematic breaks
+- `TABLE_CAPTION`      default `"TableCaption"`, style to use for table captions
+- `TABLE_CONTENTS`      default `"TableContents"`, style to use for table bodies
+- `TABLE_HEADING`      default `"TableHeading"`, style to use for table headings
+- `FOOTNOTE_STYLE`      default `"Footnote"`, style to use for footnote text
+
+Inline element styles:
+
+- `BOLD_STYLE`      default `"StrongEmphasis"`, style to use for hte markdown element
+- `ITALIC_STYLE`      default `"Emphasis"`, style to use for hte markdown element
+- `STRIKE_THROUGH_STYLE`      default `"Strikethrough"`, style to use for hte markdown element
+- `SUBSCRIPT_STYLE`      default `"Subscript"`, style to use for hte markdown element
+- `SUPERSCRIPT_STYLE`      default `"Superscript"`, style to use for hte markdown element
+- `INS_STYLE`      default `"Underlined"`, style to use for hte markdown element
+- `INLINE_CODE_STYLE`      default `"SourceText"`, style to use for hte markdown element
+- `HYPERLINK_STYLE`      default `"Hyperlink"`, style to use for hte markdown element
+- `FOOTNOTE_ANCHOR_STYLE`      default `"FootnoteReference"`, style to use for hte markdown element
+<!-- - `ENDNOTE_ANCHOR_STYLE`      default `"EndnoteReference"`, style to use for hte markdown element -->
 
 <!-- @formatter:on -->
 
@@ -523,9 +586,6 @@ convenience.
 For the `TOC_INSTRUCTION` string see
 [Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
 under the heading `TOC Content Control`
-
-NOTE: `CODE_HIGHLIGHT_SHADING` when set to `"shade"` then will use the closest named color taken
-from the `SourceText` shade fill color if available.
 
 NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
 it will render into the document as text. The exception is for the `<br>` tag which if enabled
@@ -551,6 +611,8 @@ will be rendered as a line break.
 ## Emoji
 
 Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
+and optionally to replace with its unicode equivalent character with mapping by Mark Wunsch
+found at [mwunsch/rumoji](https://github.com/mwunsch/rumoji)
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
@@ -558,13 +620,28 @@ The following options are available:
 
 Defined in `EmojiExtension` class:
 
-| Static Field    | Default Value | Description                                                                            |
-|-----------------|---------------|----------------------------------------------------------------------------------------|
-| ATTR_ALIGN      | `"absmiddle"` | default attributes to use for rendering                                                |
-| ATTR_IMAGE_SIZE | `"20"`        | default attributes to use for rendering                                                |
-| ROOT_IMAGE_PATH | `"/img/"`     | root path for emoji image files. See <https://github.com/arvida/emoji-cheat-sheet.com> |
-
-emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
+* `ATTR_ALIGN`, default `"absmiddle"`, attributes to use for rendering in the absence of
+  attribute provider overrides
+* `ATTR_IMAGE_SIZE`, default `"20"` , attributes to use for rendering in the absence of
+  attribute provider overrides
+* `ROOT_IMAGE_PATH`, default `"/img/"` , root path for emoji image files. See
+  <https://github.com/arvida/emoji-cheat-sheet.com>
+* `USE_SHORTCUT_TYPE`, default `EmojiShortcutType.EMOJI_CHEAT_SHEET`, select type of shortcuts:
+  * `EmojiShortcutType.EMOJI_CHEAT_SHEET`
+  * `EmojiShortcutType.GITHUB`
+  * `EmojiShortcutType.ANY_EMOJI_CHEAT_SHEET_PREFERRED` use any shortcut from any source. If
+    image type options is not `UNICODE_ONLY`, will generate links to Emoji Cheat Sheet files or
+    GitHub URL, with preference given to Emoji Cheat Sheet files.
+  * `EmojiShortcutType.ANY_GITHUB_PREFERRED` - use any shortcut from any source. If image type
+    options is not `UNICODE_ONLY`, will generate links to Emoji Cheat Sheet files or GitHub URL,
+    with preference given to GitHub URL.
+* `USE_IMAGE_TYPE`, default `EmojiImageType.IMAGE_ONLY`, to select what type of images are
+  allowed.
+  * `EmojiImageType.IMAGE_ONLY`, only use image link
+  * `EmojiImageType.UNICODE_ONLY` convert to unicode and if there is no unicode treat as invalid
+    emoji shortcut
+  * `EmojiImageType.UNICODE_FALLBACK_TO_IMAGE` convert to unicode and if no unicode use image.
+    emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
 
 ## Enumerated Reference
 
@@ -854,6 +931,8 @@ Defined in `FlexmarkHtmlParser` class:
 * `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
 * `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
 * `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
+* `OUTPUT_ATTRIBUTES_ID` is `true`, default `true`, id attribute will be rendered in [Attributes Extension](#attributes) syntax
+* `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes extension syntax for attribute names that are matched by the regex.
 
 <!-- @formatter:on -->
 
@@ -1222,4 +1301,5 @@ Converts simple links to youtube videos to embedded video HTML code.
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: http://semver.org/
+[note on highlight on colors]: #note-on-highlight-colors
 

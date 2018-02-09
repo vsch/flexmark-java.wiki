@@ -15,30 +15,9 @@ A default empty document in XML form is included in the module and you can simpl
 
 There are other convenience methods to read in a template from a stream or a resource.
 
-The styles in the package are expected to have fixed IDs which will be associated with various
-markdown elements being rendered an are defined in the `BlockFormatProvider` class:
-
-    String DEFAULT_STYLE = "Normal";
-    String LOOSE_PARAGRAPH_STYLE = "ParagraphTextBody";
-    String TIGHT_PARAGRAPH_STYLE = "TextBody";
-    String PREFORMATTED_TEXT_STYLE = "PreformattedText";
-    String BLOCK_QUOTE_STYLE = "Quotations";
-    String HORIZONTAL_LINE_STYLE = "HorizontalLine";
-    String TABLE_CAPTION = "TableCaption";
-    String TABLE_CONTENTS = "TableContents";
-    String TABLE_HEADING = "TableHeading";
-
-Similarly, inline elements are formatted using `character` styles in the document, the constants
-for the style names are defined in `RunFormatProvider` class:
-
-    String BOLD_STYLE = "StrongEmphasis";
-    String ITALIC_STYLE = "Emphasis";
-    String STRIKE_THROUGH_STYLE = "Strikethrough";
-    String SUBSCRIPT_STYLE = "Subscript";
-    String SUPERSCRIPT_STYLE = "Superscript";
-    String INS_STYLE = "Underlined";
-    String INLINE_CODE_STYLE = "SourceText";
-    String HYPERLINK_STYLE = "Hyperlink";
+The styles in the package are expected to have IDs which will be associated with various
+markdown elements being rendered. The default values are used in the `empty.xml` document
+template used by default.
 
 The renderer will read the styles from the package and do its best to propagate them to nested
 markdown elements.
@@ -47,6 +26,9 @@ For convenience there is also a `DocxContextImpl` class that can be used to crea
 via code. It is used by the renderer but also by the `ComboDocxConverterSpecTest` test file
 which appends the status of all tests, markdown source and resulting docx conversion into a
 single document. It is a good source for sample code should you need it.
+
+[DocxConverter CommonMark Sample] and [DocxConverter Pegdown Sample] files shows how to use this
+module.
 
 ## Customizing the Styles
 
@@ -58,16 +40,32 @@ can make a copy of it and modify for your use. Thereafter, passing either the st
 stream to `DocxRenderer.getDefaultTemplate()` with that content. When passing a stream then the
 data is not limited to XML and can be a docx document stream.
 
+Unless you are very comfortable with manipulating Docx format and don't mind debugging wrong
+style assignments it is recommended that the default style names be used and only the style
+definitions be changed to reflect your desired style instead.
+
 Another way to make it work is to open the `empty.xml` package in a word processor that supports
 it (Libre Office, Word) and modify the styles and save the document as XML or docx.
 
+Modifying styles with MS Word is also possible but for that you will need to start with a docx
+document that already contains all the needed styles. In the root directory of the distribution
+jar file you will find the [flexmark-empty-template.docx] file. This file contains all the
+markdown elements and styles used in the conversion that you can modify. It also contains the
+instructions on the best way to do this with success.
+
+The file was produced by running the docx conversion on the [empty.md] file, also found in the
+jar, with the default template.
+
+If you do create your own styles template document, it is highly recommended to run the
+`empty.md` through the conversion, using your modified template document to make sure all styles
+are present and nothing got messed up in the process.
 
 ## Image Embedding
 
 The renderer uses the `DocxLinkResolver` for basic link resolution for document relative and
 site relative URLs. For this to work you will need to provide a `DocxRenderer.DOC_RELATIVE_URL`
 and `DocxRenderer.DOC_ROOT_URL` so that your links can be properly mapped to files or http://
-resources. 
+resources.
 
 The renderer will embed any images linked through image or image refs in the document. Resolved
 links can be http: or file: protocol. In either case the renderer will load the file and embed
@@ -109,5 +107,8 @@ of their internal documentation in markdown to the docx format preferred by user
 The module uses the [docx4j] library for handling all docx manipulations.
 
 [docx4j]: https://www.docx4java.org/trac/docx4j
-[DocxConverter Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverter.java
+[DocxConverter CommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
+[DocxConverter Pegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
+[empty.md]: https://github.com/vsch/flexmark-java/blob/master/flexmark-docx-converter/src/main/resources/empty.md
+[flexmark-empty-template.docx]: https://github.com/vsch/flexmark-java/blob/master/flexmark-docx-converter/src/main/resources/flexmark-empty-template.docx
 
