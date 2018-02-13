@@ -50,7 +50,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.30.0</version>
+    <version>0.32.0</version>
 </dependency>
 ```
 
@@ -456,7 +456,7 @@ AttributesNode which start with `#` such as `#id-string` are equivalent to `id="
 * `style` values are accumulated as a semicolon (`;`) separated list.
 * all others override any previous values of the same name.
 
-<!-- 
+<!--
 **NOTE:** This extension will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `false` if it is not
 already set.
  -->
@@ -470,7 +470,7 @@ Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
 Full spec:
 [ext_attributes_ast_spec](../blob/master/flexmark-ext-attributes/src/test/resources/ext_attributes_ast_spec.md)
-  
+
 ## Autolink
 
 Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
@@ -538,16 +538,16 @@ Defined in `DocxRenderer` class:
 - `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
 - `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
 - `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
-- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [note on highlight on colors] colors. 
+- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [note on highlight on colors] colors.
 - `DOC_EMOJI_IMAGE_VERT_OFFSET` default `-0.10` , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
-- `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion. 
+- `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion.
 - `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [note on highlight on colors] colors.
 - `LOCAL_HYPERLINK_MISSING_FORMAT`      default `"Missing target id: #%s"`   , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
 - `LOCAL_HYPERLINK_SUFFIX` default `""` , appends this suffix to in document hyperlink anchor
   reference. Needed in some cases for post processing.
 
 ##### NOTE on Highlight Colors
- 
+
 Docx format requires a named color. Any color provided that does not match a named color will be
 converted to the closest named color.
 
@@ -629,6 +629,8 @@ Defined in `EmojiExtension` class:
   attribute provider overrides
 * `ATTR_IMAGE_SIZE`, default `"20"` , attributes to use for rendering in the absence of
   attribute provider overrides
+* `ATTR_IMAGE_CLASS`, default `""`, if not empty will set the image tag class attribute to this
+  value.
 * `ROOT_IMAGE_PATH`, default `"/img/"` , root path for emoji image files. See
   <https://github.com/arvida/emoji-cheat-sheet.com>
 * `USE_SHORTCUT_TYPE`, default `EmojiShortcutType.EMOJI_CHEAT_SHEET`, select type of shortcuts:
