@@ -186,6 +186,8 @@ Defined in `AdmonitionExtension` class:
 * Default type to SVG map
 
   Provides the SVG icon to use for the given type. Default types provided:
+  
+  ![adm-abstract.svg](https://github.com/vsch/flexmark-java/raw/master/flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg)
 
   * abstract: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg"
     alt="adm-abstract.svg" width="24" align="absmiddle" />
