@@ -368,13 +368,13 @@ The following options are available:
 
 Defined in `AbbreviationExtension` class:
 
-| Static Field            | Default Value            | Description                                          |
-|:------------------------|:-------------------------|:-----------------------------------------------------|
-| ABBREVIATIONS           | new repository           | repository for document's abbreviation definitions   |
-| ABBREVIATIONS_KEEP      | `KeepType.FIRST`         | which duplicates to keep.                            |
-| USE_LINKS               | `false`                  | use `<a>` instead of `<abb>` tags for rendering html |
-| ABBREVIATIONS_PLACEMENT | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
-| ABBREVIATIONS_SORT      | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
+| Static Field              | Default Value            | Description                                          |
+|:--------------------------|:-------------------------|:-----------------------------------------------------|
+| `ABBREVIATIONS`           | new repository           | repository for document's abbreviation definitions   |
+| `ABBREVIATIONS_KEEP`      | `KeepType.FIRST`         | which duplicates to keep.                            |
+| `USE_LINKS`               | `false`                  | use `<a>` instead of `<abb>` tags for rendering html |
+| `ABBREVIATIONS_PLACEMENT` | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
+| `ABBREVIATIONS_SORT`      | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 
 ## Admonition
 
@@ -411,14 +411,14 @@ The following options are available:
 
 Defined in `AnchorLinkExtension` class:
 
-| Static Field             | Default Value | Description                                                      |
-|:-------------------------|:--------------|:-----------------------------------------------------------------|
-| ANCHORLINKS_SET_ID       | `true`        | whether to set the id attribute to the header id, if true        |
-| ANCHORLINKS_SET_NAME     | `false`       | whether to set the name attribute to the header id, if true      |
-| ANCHORLINKS_WRAP_TEXT    | `true`        | whether to wrap the heading text in the anchor, if true          |
-| ANCHORLINKS_TEXT_PREFIX  | `""`          | raw html prefix. Added before heading text, wrapped or unwrapped |
-| ANCHORLINKS_TEXT_SUFFIX  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
-| ANCHORLINKS_ANCHOR_CLASS | `""`          | class for the `a` tag                                            |
+| Static Field               | Default Value | Description                                                      |
+|:---------------------------|:--------------|:-----------------------------------------------------------------|
+| `ANCHORLINKS_SET_ID`       | `true`        | whether to set the id attribute to the header id, if true        |
+| `ANCHORLINKS_SET_NAME`     | `false`       | whether to set the name attribute to the header id, if true      |
+| `ANCHORLINKS_WRAP_TEXT`    | `true`        | whether to wrap the heading text in the anchor, if true          |
+| `ANCHORLINKS_TEXT_PREFIX`  | `""`          | raw html prefix. Added before heading text, wrapped or unwrapped |
+| `ANCHORLINKS_TEXT_SUFFIX`  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
+| `ANCHORLINKS_ANCHOR_CLASS` | `""`          | class for the `a` tag                                            |
 
 ## Aside
 
@@ -431,10 +431,10 @@ Use class `AsideExtension` from artifact `flexmark-ext-aside`.
 
 Defined in `AsideExtension` class:
 
-| Static Field         | Default Value | Description                                                                                                                                |
-|:---------------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
-| IGNORE_BLANK_LINE    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
-| EXTEND_TO_BLANK_LINE | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
+| Static Field           | Default Value | Description                                                                                                                                |
+|:-----------------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
+| `IGNORE_BLANK_LINE`    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
+| `EXTEND_TO_BLANK_LINE` | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
 
 ## Attributes
 
@@ -473,14 +473,14 @@ The following options are available:
 
 Defined in `DefinitionExtension` class:
 
-| Static Field                  | Default Value          | Description                                                                                               |
-|:------------------------------|:-----------------------|:----------------------------------------------------------------------------------------------------------|
-| COLON_MARKER                  | `true`                 | enable use of `:` as definition item marker                                                               |
-| MARKER_SPACES                 | `1`                    | minimum number of spaces after definition item marker for valid definition item                           |
-| TILDE_MARKER                  | `true`                 | enable use of `~` as definition item marker                                                               |
-| DOUBLE_BLANK_LINE_BREAKS_LIST | `false`                | When true double blank line between definition item and next definition term will break a definition list |
-| FORMAT_MARKER_SPACES          | `3`                    | formatting option see: [[Markdown Formatter]]                                                             |
-| FORMAT_MARKER_TYPE            | `DefinitionMarker.ANY` | formatting option see: [[Markdown Formatter]]                                                             |
+| Static Field                    | Default Value          | Description                                                                                               |
+|:--------------------------------|:-----------------------|:----------------------------------------------------------------------------------------------------------|
+| `COLON_MARKER`                  | `true`                 | enable use of `:` as definition item marker                                                               |
+| `MARKER_SPACES`                 | `1`                    | minimum number of spaces after definition item marker for valid definition item                           |
+| `TILDE_MARKER`                  | `true`                 | enable use of `~` as definition item marker                                                               |
+| `DOUBLE_BLANK_LINE_BREAKS_LIST` | `false`                | When true double blank line between definition item and next definition term will break a definition list |
+| `FORMAT_MARKER_SPACES`          | `3`                    | formatting option see: [[Markdown Formatter]]                                                             |
+| `FORMAT_MARKER_TYPE`            | `DefinitionMarker.ANY` | formatting option see: [[Markdown Formatter]]                                                             |
 
 :information_source: this extension uses list parsing and indentation rules and will its best to
 align list item and definition item parsing according to selected options. For non-fixed indent
@@ -562,17 +562,17 @@ The following options are available:
 
 Defined in `FootnoteExtension` class:
 
-| Static Field                 | Default Value            | Description                                                                                    |
-|:-----------------------------|:-------------------------|:-----------------------------------------------------------------------------------------------|
-| FOOTNOTES                    | new repository           | repository for document's footnote definitions                                                 |
-| FOOTNOTES_KEEP               | `KeepType.FIRST`         | which duplicates to keep.                                                                      |
-| FOOTNOTE_REF_PREFIX          | `""`                     | Prefix to use when rendering footnote reference.                                               |
-| FOOTNOTE_REF_SUFFIX          | `""`                     | Suffix to use when rendering footnote reference.                                               |
-| FOOTNOTE_BACK_REF_STRING     | `"&#8617;"`              | String to use for the link text on the footnote back link to text, default: &#8617;            |
-| FOOTNOTE_LINK_REF_CLASS      | `"footnote-ref"`         | String to use for the class attribute of the link used to render the footnote reference        |
-| FOOTNOTE_BACK_LINK_REF_CLASS | `"footnote-backref"`     | String to use for the class attribute of the link used to render the link back to the footnote |
-| FOOTNOTE_PLACEMENT           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
-| FOOTNOTE_SORT                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
+| Static Field                   | Default Value            | Description                                                                                    |
+|:-------------------------------|:-------------------------|:-----------------------------------------------------------------------------------------------|
+| `FOOTNOTES`                    | new repository           | repository for document's footnote definitions                                                 |
+| `FOOTNOTES_KEEP`               | `KeepType.FIRST`         | which duplicates to keep.                                                                      |
+| `FOOTNOTE_REF_PREFIX`          | `""`                     | Prefix to use when rendering footnote reference.                                               |
+| `FOOTNOTE_REF_SUFFIX`          | `""`                     | Suffix to use when rendering footnote reference.                                               |
+| `FOOTNOTE_BACK_REF_STRING`     | `"&#8617;"`              | String to use for the link text on the footnote back link to text, default: &#8617;            |
+| `FOOTNOTE_LINK_REF_CLASS`      | `"footnote-ref"`         | String to use for the class attribute of the link used to render the footnote reference        |
+| `FOOTNOTE_BACK_LINK_REF_CLASS` | `"footnote-backref"`     | String to use for the class attribute of the link used to render the link back to the footnote |
+| `FOOTNOTE_PLACEMENT`           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
+| `FOOTNOTE_SORT`                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
 
 ## Gfm-Issues
 
@@ -636,15 +636,15 @@ The following options are available:
 
 Defined in `TaskListExtension` class:
 
-| Static Field               | Default Value                                                                                                                                                                                 | Description                                                                         |
-|:---------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------|
-| ITEM_DONE_MARKER           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
-| ITEM_NOT_DONE_MARKER       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
-| ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
-| LOOSE_ITEM_CLASS           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
-| PARAGRAPH_CLASS            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
-| FORMAT_LIST_ITEM_CASE      | `TaskListItemCase.AS_IS`                                                                                                                                                                      | formatting option see: [[Markdown Formatter]]                                       |
-| FORMAT_LIST_ITEM_PLACEMENT | `TaskListItemPlacement.AS_IS`                                                                                                                                                                 | formatting option see: [[Markdown Formatter]]                                       |
+| Static Field                 | Default Value                                                                                                                                                                                 | Description                                                                         |
+|:-----------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------|
+| `ITEM_DONE_MARKER`           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
+| `ITEM_NOT_DONE_MARKER`       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
+| `ITEM_CLASS`                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
+| `LOOSE_ITEM_CLASS`           | value of `ITEM_CLASS`                                                                                                                                                                         | loose list item class attribute, if not set then will use value of tight item class |
+| `PARAGRAPH_CLASS`            | `""`                                                                                                                                                                                          | p tag class attribute, only applies to loose list items                             |
+| `FORMAT_LIST_ITEM_CASE`      | `TaskListItemCase.AS_IS`                                                                                                                                                                      | formatting option see: [[Markdown Formatter]]                                       |
+| `FORMAT_LIST_ITEM_PLACEMENT` | `TaskListItemPlacement.AS_IS`                                                                                                                                                                 | formatting option see: [[Markdown Formatter]]                                       |
 
 * `TaskListItemCase`
   *  `AS_IS`: no change
@@ -771,14 +771,14 @@ The following options are available:
 
 Defined in `JekyllTagExtension` class:
 
-| Static Field       | Default Value                | Description                                                                                            |
-|:-------------------|:-----------------------------|:-------------------------------------------------------------------------------------------------------|
-| ENABLE_INLINE_TAGS | `true`                       | parse inline tags.                                                                                     |
-| ENABLE_BLOCK_TAGS  | `true`                       | parse block tags.                                                                                      |
-| ENABLE_RENDERING   | `false`                      | render tags as text                                                                                    |
-| INCLUDED_HTML      | `(Map<String, String>)null`  | map of include tag parameter string to HTML content to be used to replace the tag element in rendering |
-| LIST_INCLUDES_ONLY | `true`                       | only add include tags to TAG_LIST if true, else add all tags                                           |
-| TAG_LIST           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
+| Static Field         | Default Value                | Description                                                                                            |
+|:---------------------|:-----------------------------|:-------------------------------------------------------------------------------------------------------|
+| `ENABLE_INLINE_TAGS` | `true`                       | parse inline tags.                                                                                     |
+| `ENABLE_BLOCK_TAGS`  | `true`                       | parse block tags.                                                                                      |
+| `ENABLE_RENDERING`   | `false`                      | render tags as text                                                                                    |
+| `INCLUDED_HTML`      | `(Map<String, String>)null`  | map of include tag parameter string to HTML content to be used to replace the tag element in rendering |
+| `LIST_INCLUDES_ONLY` | `true`                       | only add include tags to TAG_LIST if true, else add all tags                                           |
+| `TAG_LIST`           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
 
 ## Jira-Converter
 
@@ -800,15 +800,15 @@ The following options are available:
 
 Defined in `SpecExampleExtension` class:
 
-| Static Field                      | Default Value                                                      | Description                                                                                                                         |
-|:----------------------------------|:-------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
-| SPEC_EXAMPLE_RENDER_HTML          | `true`                                                             | whether to render the HTML section as raw HTML in addition to fenced code HTML                                                      |
-| SPEC_EXAMPLE_RENDERED_HTML_PREFIX | `<div style="border:solid #cccccc 1px;padding:0 20px 10px 20px;">` | prefix for the rendered HTML section, default grey 1 pixel box around html                                                          |
-| SPEC_EXAMPLE_RENDERED_HTML_SUFFIX | `</div>`                                                           | suffix for the rendered HTML section                                                                                                |
-| SPEC_EXAMPLE_RENDER_AS            | `RenderAs.FENCED_CODE`                                             | how to render the example: **fenced code**, simple or definition list                                                               |
-| SPEC_EXAMPLE_BREAK                | spec example break back ticks                                      | changes the prefix recognized. Used for testing. Used for testing to change default since the tests are specified in spec examples. |
-| SPEC_TYPE_BREAK                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
-| SPEC_OPTION_NODES                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
+| Static Field                        | Default Value                                                      | Description                                                                                                                         |
+|:------------------------------------|:-------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
+| `SPEC_EXAMPLE_RENDER_HTML`          | `true`                                                             | whether to render the HTML section as raw HTML in addition to fenced code HTML                                                      |
+| `SPEC_EXAMPLE_RENDERED_HTML_PREFIX` | `<div style="border:solid #cccccc 1px;padding:0 20px 10px 20px;">` | prefix for the rendered HTML section, default grey 1 pixel box around html                                                          |
+| `SPEC_EXAMPLE_RENDERED_HTML_SUFFIX` | `</div>`                                                           | suffix for the rendered HTML section                                                                                                |
+| `SPEC_EXAMPLE_RENDER_AS`            | `RenderAs.FENCED_CODE`                                             | how to render the example: **fenced code**, simple or definition list                                                               |
+| `SPEC_EXAMPLE_BREAK`                | spec example break back ticks                                      | changes the prefix recognized. Used for testing. Used for testing to change default since the tests are specified in spec examples. |
+| `SPEC_TYPE_BREAK`                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
+| `SPEC_OPTION_NODES`                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
 
 ## Superscript
 
@@ -840,23 +840,23 @@ The following options are available:
 
 Defined in `TablesExtension` class:
 
-| Static Field                  | Default Value             | Description                                                                                                                                    |
-|:------------------------------|:--------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------|
-| MIN_HEADER_ROWS               | `0`                       | minimum number of header rows                                                                                                                  |
-| MAX_HEADER_ROWS               | `Integer.MAX_INTEGER`     | maximum number of header rows                                                                                                                  |
-| HEADER_SEPARATOR_COLUMN_MATCH | `false`                   | when true only tables whose header lines contain the same number of columns as the separator line will be recognized                           |
-| APPEND_MISSING_COLUMNS        | `false`                   | whether table body columns should be at least the number or header columns                                                                     |
-| DISCARD_EXTRA_COLUMNS         | `false`                   | whether to discard body columns that are beyond what is defined in the header                                                                  |
-| COLUMN_SPANS                  | `true`                    | treat consecutive pipes at the end of a column as defining spanning column.                                                                    |
-| WITH_CAPTION                  | `true`                    | when true will parse table caption line, line after table with format `[` ... `]`                                                              |
-| CLASS_NAME                    | ``                        | class name to use on tables                                                                                                                    |
-| FORMAT_LEAD_TRAIL_PIPES       | `true`                    | formatting option when enabled adds opening and closing pipes on table rows, see: [[Markdown Formatter]]                                       |
-| FORMAT_SPACE_AROUND_PIPE      | `true`                    | formatting option when enabled adds space around cell text, see: [[Markdown Formatter]]                                                        |
-| FORMAT_ADJUST_COLUMN_WIDTH    | `true`                    | expand columns to align column pipes across rows, formatting option see: [[Markdown Formatter]]                                                |
-| FORMAT_APPLY_COLUMN_ALIGNMENT | `true`                    | when `true` and `FORMAT_ADJUST_COLUMN_WIDTH` is `true` then apply column alignment to cell text, formatting option see: [[Markdown Formatter]] |
-| FORMAT_FILL_MISSING_COLUMNS   | `false`                   | when true add columns to make all rows have same number of columns, formatting option see: [[Markdown Formatter]]                              |
-| FORMAT_REMOVE_CAPTION         | `false`                   | when true table caption is removed, formatting option when enabled removes table caption, see: [[Markdown Formatter]]                          |
-| FORMAT_LEFT_ALIGN_MARKER      | `DiscretionaryText.AS_IS` | how to handle the left align `:` in output, formatting option see: [[Markdown Formatter]]                                                      |
+| Static Field                    | Default Value             | Description                                                                                                                                    |
+|:--------------------------------|:--------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `MIN_HEADER_ROWS`               | `0`                       | minimum number of header rows                                                                                                                  |
+| `MAX_HEADER_ROWS`               | `Integer.MAX_INTEGER`     | maximum number of header rows                                                                                                                  |
+| `HEADER_SEPARATOR_COLUMN_MATCH` | `false`                   | when true only tables whose header lines contain the same number of columns as the separator line will be recognized                           |
+| `APPEND_MISSING_COLUMNS`        | `false`                   | whether table body columns should be at least the number or header columns                                                                     |
+| `DISCARD_EXTRA_COLUMNS`         | `false`                   | whether to discard body columns that are beyond what is defined in the header                                                                  |
+| `COLUMN_SPANS`                  | `true`                    | treat consecutive pipes at the end of a column as defining spanning column.                                                                    |
+| `WITH_CAPTION`                  | `true`                    | when true will parse table caption line, line after table with format `[` ... `]`                                                              |
+| `CLASS_NAME`                    | ``                        | class name to use on tables                                                                                                                    |
+| `FORMAT_LEAD_TRAIL_PIPES`       | `true`                    | formatting option when enabled adds opening and closing pipes on table rows, see: [[Markdown Formatter]]                                       |
+| `FORMAT_SPACE_AROUND_PIPE`      | `true`                    | formatting option when enabled adds space around cell text, see: [[Markdown Formatter]]                                                        |
+| `FORMAT_ADJUST_COLUMN_WIDTH`    | `true`                    | expand columns to align column pipes across rows, formatting option see: [[Markdown Formatter]]                                                |
+| `FORMAT_APPLY_COLUMN_ALIGNMENT` | `true`                    | when `true` and `FORMAT_ADJUST_COLUMN_WIDTH` is `true` then apply column alignment to cell text, formatting option see: [[Markdown Formatter]] |
+| `FORMAT_FILL_MISSING_COLUMNS`   | `false`                   | when true add columns to make all rows have same number of columns, formatting option see: [[Markdown Formatter]]                              |
+| `FORMAT_REMOVE_CAPTION`         | `false`                   | when true table caption is removed, formatting option when enabled removes table caption, see: [[Markdown Formatter]]                          |
+| `FORMAT_LEFT_ALIGN_MARKER`      | `DiscretionaryText.AS_IS` | how to handle the left align `:` in output, formatting option see: [[Markdown Formatter]]                                                      |
 
 * `DiscretionaryText`
   *  `AS_IS`: no change
@@ -908,23 +908,23 @@ The following options are available:
 
 Defined in `TypographicExtension` class:
 
-| Static Field           | Default Value | Description                                                                      |
-|:-----------------------|:--------------|:---------------------------------------------------------------------------------|
-| ENABLE_QUOTES          | `true`        | process quotes `"`, `'`, `<<`, `>>`                                              |
-| ENABLE_SMARTS          | `true`        | process smarts: `'`, `...`, `. . .`, `--`, `---`                                 |
-| ANGLE_QUOTE_CLOSE      | `"&raquo;"`   | what to use for corresponding typographic sequence                               |
-| ANGLE_QUOTE_OPEN       | `"&laquo;"`   | what to use for corresponding typographic sequence                               |
-| ANGLE_QUOTE_UNMATCHED  | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
-| DOUBLE_QUOTE_CLOSE     | `"&rdquo;"`   | what to use for corresponding typographic sequence                               |
-| DOUBLE_QUOTE_OPEN      | `"&ldquo;"`   | what to use for corresponding typographic sequence                               |
-| DOUBLE_QUOTE_UNMATCHED | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
-| ELLIPSIS               | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
-| ELLIPSIS_SPACED        | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
-| EM_DASH                | `"&mdash;"`   | what to use for corresponding typographic sequence                               |
-| EN_DASH                | `"&ndash;"`   | what to use for corresponding typographic sequence                               |
-| SINGLE_QUOTE_CLOSE     | `"&rsquo;"`   | what to use for corresponding typographic sequence                               |
-| SINGLE_QUOTE_OPEN      | `"&lsquo;"`   | what to use for corresponding typographic sequence                               |
-| SINGLE_QUOTE_UNMATCHED | `"&rsquo;"`   | what to use when neither opening nor closing sequence or null if to leave as is. |
+| Static Field             | Default Value | Description                                                                      |
+|:-------------------------|:--------------|:---------------------------------------------------------------------------------|
+| `ENABLE_QUOTES`          | `true`        | process quotes `"`, `'`, `<<`, `>>`                                              |
+| `ENABLE_SMARTS`          | `true`        | process smarts: `'`, `...`, `. . .`, `--`, `---`                                 |
+| `ANGLE_QUOTE_CLOSE`      | `"&raquo;"`   | what to use for corresponding typographic sequence                               |
+| `ANGLE_QUOTE_OPEN`       | `"&laquo;"`   | what to use for corresponding typographic sequence                               |
+| `ANGLE_QUOTE_UNMATCHED`  | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
+| `DOUBLE_QUOTE_CLOSE`     | `"&rdquo;"`   | what to use for corresponding typographic sequence                               |
+| `DOUBLE_QUOTE_OPEN`      | `"&ldquo;"`   | what to use for corresponding typographic sequence                               |
+| `DOUBLE_QUOTE_UNMATCHED` | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
+| `ELLIPSIS`               | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
+| `ELLIPSIS_SPACED`        | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
+| `EM_DASH`                | `"&mdash;"`   | what to use for corresponding typographic sequence                               |
+| `EN_DASH`                | `"&ndash;"`   | what to use for corresponding typographic sequence                               |
+| `SINGLE_QUOTE_CLOSE`     | `"&rsquo;"`   | what to use for corresponding typographic sequence                               |
+| `SINGLE_QUOTE_OPEN`      | `"&lsquo;"`   | what to use for corresponding typographic sequence                               |
+| `SINGLE_QUOTE_UNMATCHED` | `"&rsquo;"`   | what to use when neither opening nor closing sequence or null if to leave as is. |
 
 ## WikiLinks
 
@@ -940,20 +940,20 @@ The following options are available:
 
 Defined in `WikiLinkExtension` class:
 
-| Static Field          | Default Value           | Description                                                                                                                                             |
-|:----------------------|:------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ALLOW_INLINES         | `false`                 | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
-| DISABLE_RENDERING     | `false`                 | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
-| IMAGE_LINKS           | `false`                 | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
-| IMAGE_PREFIX          | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
-| IMAGE_PREFIX_ABSOLUTE | value of `IMAGE_PREFIX` | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
-| IMAGE_FILE_EXTENSION  | `""`                    | Extension to append to generated link URL                                                                                                               |
-| LINK_FIRST_SYNTAX     | `false`                 | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
-| LINK_PREFIX           | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
-| LINK_PREFIX_ABSOLUTE  | value of `LINK_PREFIX`  | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
-| LINK_FILE_EXTENSION   | `""`                    | Extension to append to generated link URL                                                                                                               |
-| LINK_ESCAPE_CHARS     | `" +/<>"`               | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
-| LINK_REPLACE_CHARS    | `"-----"`               | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
+| Static Field            | Default Value           | Description                                                                                                                                             |
+|:------------------------|:------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ALLOW_INLINES`         | `false`                 | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
+| `DISABLE_RENDERING`     | `false`                 | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
+| `IMAGE_LINKS`           | `false`                 | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
+| `IMAGE_PREFIX`          | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
+| `IMAGE_PREFIX_ABSOLUTE` | value of `IMAGE_PREFIX` | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
+| `IMAGE_FILE_EXTENSION`  | `""`                    | Extension to append to generated link URL                                                                                                               |
+| `LINK_FIRST_SYNTAX`     | `false`                 | When two part syntax is used `[[first|second]]`, true if the link part comes first, Creole syntax; or false when text comes first, GFM syntax           |
+| `LINK_PREFIX`           | `""`                    | Prefix to add to the to generated link URL                                                                                                              |
+| `LINK_PREFIX_ABSOLUTE`  | value of `LINK_PREFIX`  | Prefix to add to the to generated link URL for absolute wiki links (starting with `/`)                                                                  |
+| `LINK_FILE_EXTENSION`   | `""`                    | Extension to append to generated link URL                                                                                                               |
+| `LINK_ESCAPE_CHARS`     | `" +/<>"`               | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
+| `LINK_REPLACE_CHARS`    | `"-----"`               | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
 
 ## XWiki Macro Extension
 
@@ -972,11 +972,11 @@ The following options are available:
 
 Defined in `MacroExtension` class:
 
-| Static Field         | Default Value | Description                             |
-|:---------------------|:--------------|:----------------------------------------|
-| ENABLE_INLINE_MACROS | `true`        | enable inline macro processing          |
-| ENABLE_BLOCK_MACROS  | `true`        | enable block macro processing           |
-| ENABLE_RENDERING     | `false`       | enable rendering of macro nodes as text |
+| Static Field           | Default Value | Description                             |
+|:-----------------------|:--------------|:----------------------------------------|
+| `ENABLE_INLINE_MACROS` | `true`        | enable inline macro processing          |
+| `ENABLE_BLOCK_MACROS`  | `true`        | enable block macro processing           |
+| `ENABLE_RENDERING`     | `false`       | enable rendering of macro nodes as text |
 
 ## YAML front matter
 
