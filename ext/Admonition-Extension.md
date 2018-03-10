@@ -187,30 +187,17 @@ Defined in `AdmonitionExtension` class:
 
   Provides the SVG icon to use for the given type. Default types provided:
   
-  ![adm-abstract.svg](https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg)
-
-  * abstract: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg"
-    alt="adm-abstract.svg" width="24" align="absmiddle" />
-  * bug: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-bug.svg"
-    alt="adm-bug.svg" width="24" align="absmiddle" />
-  * danger: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-danger.svg"
-    alt="adm-danger.svg" width="24" align="absmiddle" />
-  * example: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-example.svg"
-    alt="adm-example.svg" width="24" align="absmiddle" />
-  * fail: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-fail.svg"
-    alt="adm-fail.svg" width="24" align="absmiddle" />
-  * faq: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-faq.svg"
-    alt="adm-faq.svg" width="24" align="absmiddle" />
-  * info: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-info.svg"
-    alt="adm-info.svg" width="24" align="absmiddle" />
-  * note: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-note.svg"
-    alt="adm-note.svg" width="24" align="absmiddle">
-  * success: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-success.svg"
-    alt="adm-success.svg" width="24" align="absmiddle" />
-  * tip: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-tip.svg"
-    alt="adm-tip.svg" width="24" align="absmiddle" />
-  * warning: <img src="../../flexmark-ext-admonition/src/main/resources/images/adm-warning.svg"
-    alt="adm-warning.svg" width="24" align="absmiddle" />
+  * abstract:  <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg" alt="adm-abstract.svg" width="24" align="absmiddle" />
+  * bug:       <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-bug.svg" alt="adm-bug.svg" width="24" align="absmiddle" />
+  * danger:    <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-danger.svg" alt="adm-danger.svg" width="24" align="absmiddle" />
+  * example:   <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-example.svg" alt="adm-example.svg" width="24" align="absmiddle" />
+  * fail:      <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-fail.svg" alt="adm-fail.svg" width="24" align="absmiddle" />
+  * faq:       <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-faq.svg" alt="adm-faq.svg" width="24" align="absmiddle" />
+  * info:      <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-info.svg" alt="adm-info.svg" width="24" align="absmiddle" />
+  * note:      <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-note.svg" alt="adm-note.svg" width="24" align="absmiddle">
+  * success:   <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-success.svg" alt="adm-success.svg" width="24" align="absmiddle" />
+  * tip:       <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-tip.svg" alt="adm-tip.svg" width="24" align="absmiddle" />
+  * warning:   <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-warning.svg" alt="adm-warning.svg" width="24" align="absmiddle" />
 
   :warning: When adding your own SVG icons, make sure you have `fill="currentColor"` set for the
   svg, otherwise it will not follow the CSS color for the type.
