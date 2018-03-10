@@ -183,9 +183,7 @@ Defined in `AdmonitionExtension` class:
   * caution: `"Caution"`
   * attention: `"Attention"`
 
-* Default type to SVG map
-
-  Provides the SVG icon to use for the given type. Default types provided:
+* Default type to SVG map provides the SVG icon to use for the given type. Default types provided:
   
   * abstract:  <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg" alt="adm-abstract.svg" width="24" align="absmiddle" />
   * bug:       <img src="https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/resources/images/adm-bug.svg" alt="adm-bug.svg" width="24" align="absmiddle" />

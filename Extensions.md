@@ -500,99 +500,7 @@ overview and information on customizing the styles.
 
 Pegdown version can be found in [DocxConverterPegdown Sample]
 
-The following options are available:
-
-Defined in `DocxRenderer` class:
-
-<!-- @formatter:off -->
-
-- `STYLES_XML` default `getResourceString("/styles.xml")` , default styles section if missing in wordprocessing package
-- `NUMBERING_XML`               default `getResourceString("/numbering.xml")` , default numbering section if missing in wordprocessing package
-- `RENDER_BODY_ONLY`            default `false`                               , when rendering to string will only output the body of the document part. Used for tests.
-- `MAX_IMAGE_WIDTH`             default `0`                                   , max image width, 0 no max
-- `DEFAULT_LINK_RESOLVER`       default `true`                                , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options
-- `DOC_RELATIVE_URL`            default `""`                                  , the prefix to use for all relative URLs: not starting with protocol or `/`
-- `DOC_ROOT_URL`                default `""`                                  , the prefix to use for all absolute URLs: ones starting with `/`
-- `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx
-- `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id
-- `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
-- `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
-- `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
-- `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
-- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [note on highlight on colors] colors.
-- `DOC_EMOJI_IMAGE_VERT_OFFSET` default `-0.10` , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
-- `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion.
-- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [note on highlight on colors] colors.
-- `LOCAL_HYPERLINK_MISSING_FORMAT`      default `"Missing target id: #%s"`   , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
-- `LOCAL_HYPERLINK_SUFFIX` default `""` , appends this suffix to in document hyperlink anchor
-  reference. Needed in some cases for post processing.
-
-##### NOTE on Highlight Colors
-
-Docx format requires a named color. Any color provided that does not match a named color will be
-converted to the closest named color.
-
-When `CODE_HIGHLIGHT_SHADING` is set to `"shade"` then will use the closest named color taken
-from the `SourceText` shade fill color if available.
-
-##### Style Names used for rendering various markdown elements
-
-Block element styles:
-
-- `DEFAULT_STYLE`      default `"Normal"`, style to use for the markdown element
-- `LOOSE_PARAGRAPH_STYLE`      default `"ParagraphTextBody"`, style to use for loose list type items
-- `TIGHT_PARAGRAPH_STYLE`      default `"BodyText"`, style to use for tight list type items
-- `PREFORMATTED_TEXT_STYLE`      default `"PreformattedText"`, style to use for fenced code and indented code
-- `BLOCK_QUOTE_STYLE`      default `"Quotations"`, style to use for block quotes
-- `ASIDE_BLOCK_STYLE`      default `"AsideBlock"`, style to use for aside blocks
-- `HORIZONTAL_LINE_STYLE`      default `"HorizontalLine"`, style to use for thematic breaks
-- `TABLE_CAPTION`      default `"TableCaption"`, style to use for table captions
-- `TABLE_CONTENTS`      default `"TableContents"`, style to use for table bodies
-- `TABLE_HEADING`      default `"TableHeading"`, style to use for table headings
-- `FOOTNOTE_STYLE`      default `"Footnote"`, style to use for footnote text
-
-Inline element styles:
-
-- `BOLD_STYLE`      default `"StrongEmphasis"`, style to use for hte markdown element
-- `ITALIC_STYLE`      default `"Emphasis"`, style to use for hte markdown element
-- `STRIKE_THROUGH_STYLE`      default `"Strikethrough"`, style to use for hte markdown element
-- `SUBSCRIPT_STYLE`      default `"Subscript"`, style to use for hte markdown element
-- `SUPERSCRIPT_STYLE`      default `"Superscript"`, style to use for hte markdown element
-- `INS_STYLE`      default `"Underlined"`, style to use for hte markdown element
-- `INLINE_CODE_STYLE`      default `"SourceText"`, style to use for hte markdown element
-- `HYPERLINK_STYLE`      default `"Hyperlink"`, style to use for hte markdown element
-- `FOOTNOTE_ANCHOR_STYLE`      default `"FootnoteReference"`, style to use for hte markdown element
-<!-- - `ENDNOTE_ANCHOR_STYLE`      default `"EndnoteReference"`, style to use for hte markdown element -->
-
-<!-- @formatter:on -->
-
-These are equivalent to `Renderer` properties of the same name. Included in `DocxRenderer` for
-convenience.
-
-For the `TOC_INSTRUCTION` string see
-[Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
-under the heading `TOC Content Control`
-
-NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.
-it will render into the document as text. The exception is for the `<br>` tag which if enabled
-will be rendered as a line break.
-
-<!-- @formatter:off -->
-
-- `ESCAPE_HTML_BLOCKS` default value of `ESCAPE_HTML`, escape html blocks found in the document
-- `ESCAPE_HTML_COMMENT_BLOCKS` default value of `ESCAPE_HTML_BLOCKS`, escape html comment blocks found in the document.
-- `ESCAPE_HTML` default `false`, escape all html found in the document
-- `ESCAPE_INLINE_HTML_COMMENTS` default value of `ESCAPE_HTML_BLOCKS`, escape inline html found in the document
-- `ESCAPE_INLINE_HTML` default value of `ESCAPE_HTML`, escape inline html found in the document
-- `PERCENT_ENCODE_URLS` default `false`, percent encode urls
-- `RECHECK_UNDEFINED_REFERENCES` default `false`, Recheck the existence of refences in `Parser.REFERENCES` for link and image refs marked undefined. Used when new references are added after parsing
-- `SUPPRESS_HTML_BLOCKS` default value of `SUPPRESS_HTML`, suppress html output for html blocks
-- `SUPPRESS_HTML_COMMENT_BLOCKS` default value of `SUPPRESS_HTML_BLOCKS`, suppress html output for html comment blocks
-- `SUPPRESS_HTML` default `false`, suppress html output for all html
-- `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
-- `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
-
-<!-- @formatter:on -->
+For details see [[Docx Renderer Extension]]
 
 ## Emoji
 
@@ -634,7 +542,7 @@ Defined in `EmojiExtension` class:
 ## Enumerated Reference
 
 Used to create numbered references and numbered text labels for elements in the document.
-[[Enumerated References]]
+[[Enumerated References Extension]]
 
 Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-reference`.
 
@@ -986,78 +894,9 @@ is also intended for post processors that will append a table of contents after 
 Resulting in a source file with a table of contents element which will render on any markdown
 processor.
 
-The extension has a class for generating the updated text to go under the simulated TOC element.
-
-The TOC tag has the following format: `[TOC style]`
-
-The simulated TOC tag has the following format: `[TOC style]: # "Title"`
-
-1. `style` consists of space separated list of options:
-
-   * `levels=levelList` where level list is a comma separated list of levels or ranges. Default
-     is to include heading levels 2 and 3. Examples:
-     * `levels=4` include levels 2,3 and 4
-     * `levels=2-4` include levels 2,3 and 4. same as `levels=4`
-     * `levels=2-4,5` include levels 2,3,4 and 5
-     * `levels=1,3` include levels 1 and 3
-
-   * `html` simulated TOC only, generate HTML version of the TOC content
-
-   * `markdown` simulated TOC only, generate Markdown version of the TOC content
-
-   * `text` to only include the text of the heading
-
-   * `formatted` to include text and inline formatting
-
-   * `bullet` to use a bullet list for the TOC items
-
-   * `numbered` to use a numbered list for TOC items
-
-   * `hierarchy`: hierarchical list of headings
-
-   * `flat`: flat list of headings
-
-   * `reversed`: flat reversed list of headings
-
-   * `increasing`: flat, alphabetically increasing by heading text
-
-   * `decreasing`: flat, alphabetically decreasing by heading text
-
-2. `"Title"` specifies the text for the table of contents heading. If omitted or blank then no
-   heading will be generated for the table of contents. `#` prefix in the title will specify the
-   header level to use for the heading above the table of contents listing. If no `#` prefix is
-   used then the heading level will be taken from `SimTocExtension.TITLE_LEVEL` option.
-
-The lines after the `[TOC]: #` tag are intended to be updated to reflect the content of the
-document. The child node `SimTocContent` represents the text which is to be replaced with an
-updated table of contents.
-
 Use class `TocExtension` or `SimTocExtension` in artifact `flexmark-ext-toc`.
 
-The following options are available:
-
-Defined in `TocExtension` class:
-
-| Static Field | Default Value | Description                                                                                                                                |
-|:-------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS       | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
-| IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                          |
-| IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                         |
-
-Defined in `SimTocExtension` class:
-
-| Static Field        | Default Value | Description                                                                                                                                              |
-|:--------------------|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS *            | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
-| IS_TEXT_ONLY *      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
-| IS_NUMBERED *       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
-| IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
-| TITLE_LEVEL         | 1             | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                            |
-| TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
-| AST_INCLUDE_OPTIONS | `false`       | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
-
-\* :warning: These keys are references to the keys in the TocExtension. The two sets refer to
-the same data points in the data set.
+For details see [[Table of Contents Extension]]
 
 ## Typographic
 
@@ -1186,7 +1025,6 @@ Converts simple links to youtube videos to embedded video HTML code.
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
-[note on highlight on colors]: #note-on-highlight-colors
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [CommonMark]: http://commonmark.org/
