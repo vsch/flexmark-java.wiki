@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.32.10</version>
+    <version>0.32.14</version>
 </dependency>
 ```
 
@@ -369,7 +369,7 @@ The following options are available:
 Defined in `AbbreviationExtension` class:
 
 | Static Field            | Default Value            | Description                                          |
-|-------------------------|--------------------------|------------------------------------------------------|
+|:------------------------|:-------------------------|:-----------------------------------------------------|
 | ABBREVIATIONS           | new repository           | repository for document's abbreviation definitions   |
 | ABBREVIATIONS_KEEP      | `KeepType.FIRST`         | which duplicates to keep.                            |
 | USE_LINKS               | `false`                  | use `<a>` instead of `<abb>` tags for rendering html |
@@ -378,99 +378,17 @@ Defined in `AbbreviationExtension` class:
 
 ## Admonition
 
-To create block-styled side content. For complete documentation please see the
-[Admonition Extension, Material for MkDocs] documentation. (*Personal opinion: Material for MkDocs is
-eye-candy. If you have not taken a look at it, you are missing out on an visual treat.*)
+To create block-styled side content. Based on [Admonition Extension, Material for MkDocs]
+(*Personal opinion: Material for MkDocs is eye-candy. If you have not taken a look at it, you
+are missing out on an visual treat.*). See [[Admonition Extension]]
 
-#### Block-Styled Side Content 
-
-    !!! qualifier "Optional Title"
-        block content 
-
-#### No-Heading Content
-
-    !!! qualifier ""
-        block content 
-
-#### Collapsible Block-Styled Side Content: 
-
-##### Collapsed by default
-
-    ??? qualifier "Optional Title"
-        block content 
-
-##### Open by default
-
-    ???+ qualifier "Optional Title"
-         block content 
-
-SVG images and stylesheet included for default qualifiers. User definable qualifiers can be
-added by specifying recognized style qualifiers, their aliases and image mapping. 
-
-Qualifiers are used to select the icon and the color of the block.
-
-<table>
-<tr><td>
-
-* abstract style
-    * `abstract`
-    * `summary`
-    * `tldr`
-* bug style
-    * `bug`
-* danger style
-    * `danger`
-    * `error`
-* example style
-    * `example`
-    * `snippet`
-* fail style
-    * `failure`
-    * `fail`
-    * `missing`
-* faq style
-    * `question`
-    * `help`
-    * `faq`
-* info style
-  * `info`
-  * `todo`
-* note style
-    * `note`
-    * `seealso`
-* quote style
-    * `quote`
-    * `cite`
-* success style
-    * `success`
-    * `check`
-    * `done`
-* tip style
-    * `tip`
-    * `hint`
-    * `important`
-* warning style
-    * `warning`
-    * `caution`
-    * `attention`
-
-</td><td>
-
-<img src="https://github.com/vsch/flexmark-java/raw/master/flexmark-ext-admonition/src/main/javadoc/AdmonitionExample.png" alt="AdmonitionExample.png" height=800/>
-
-</td></tr>
-</table>
-
-
-[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/extensions/admonition/
-
-Use class `AbbreviationExtension` from artifact `flexmark-ext-abbreviation`.
+Use class `AbbreviationExtension` from artifact `flexmark-ext-admonition`.
 
 #### CSS and JavaScript must be included in your page 
 
 Default CSS and JavaScript are contained in the jar as resources:
 
-* [admonition.css](../blob/master/flexmark-ext-admonition/src/main/resources/admonition.css)  
+* [admonition.css](../blob/master/flexmark-ext-admonition/src/main/resources/admonition.css)
 * [admonition.js](../blob/master/flexmark-ext-admonition/src/main/resources/admonition.js)
 
 Their content is also available by calling `AdmonitionExtension.getDefaultCSS()` and
@@ -479,105 +397,6 @@ Their content is also available by calling `AdmonitionExtension.getDefaultCSS()`
 The script should be included at the bottom of the body of the document and is used to toggle
 open/closed state of collapsible admonition elements.
 
-The following options are available:
-
-Defined in `AbbreviationExtension` class:
-
-| Static Field                               | Default Value | Description                                                                           |
-|--------------------------------------------|---------------|---------------------------------------------------------------------------------------|
-| CONTENT_INDENT                             | `4`           | indent for child nodes                                                                |
-| ALLOW_LEADING_SPACE                        | `true`        | if non-indenting leading space allowed before opening marker                          |
-| INTERRUPTS_PARAGRAPH                       | `true`        | if false then blank line required before                                              |
-| INTERRUPTS_ITEM_PARAGRAPH                  | `true`        | if false then blank line required before in list items                                |
-| WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH | `true`        | whether having  a leading non-indenting space requires blank line before in list item |
-| ALLOW_LAZY_CONTINUATION                    | `true`        | if true then first paragraph can be lazy, otherwise requires content indent           |
-| UNRESOLVED_QUALIFIER                       | `"note"`      | type to use when qualifier is not known                                               |
-| QUALIFIER_TYPE_MAP                         | see below     | mapping of qualifier to type                                                          |
-| QUALIFIER_TITLE_MAP                        | see below     | mapping of qualifier to default title, when title is not specified                    |
-| TYPE_SVG_MAP                               | see below     | mapping of type to svg for the icon                                                   |
-
-* Default qualifier to type map:
-  * abstract: `"abstract"`
-  * summary: `"abstract"`
-  * tldr: `"abstract"`
-  * bug: `"bug"`
-  * danger: `"danger"`
-  * error: `"danger"`
-  * example: `"example"`
-  * snippet: `"example"`
-  * fail: `"fail"`
-  * failure: `"fail"`
-  * missing: `"fail"`
-  * faq: `"faq"`
-  * question: `"faq"`
-  * help: `"faq"`
-  * info: `"info"`
-  * todo: `"info"`
-  * note: `"note"`
-  * seealso: `"note"`
-  * quote: `"quote"`
-  * cite: `"quote"`
-  * success: `"success"`
-  * check: `"success"`
-  * done: `"success"`
-  * tip: `"tip"`
-  * hint: `"tip"`
-  * important: `"tip"`
-  * warning: `"warning"`
-  * caution: `"warning"`
-  * attention: `"warning"`
-
-* Default qualifier to title map:
-  * abstract: `"Abstract"`
-  * summary: `"Summary"`
-  * tldr: `"tldr"`
-  * bug: `"Bug"`
-  * danger: `"Danger"`
-  * error: `"Error"`
-  * example: `"Example"`
-  * snippet: `"Snippet"`
-  * fail: `"Fail"`
-  * failure: `"Failure"`
-  * missing: `"Missing"`
-  * faq: `"Faq"`
-  * question: `"Question"`
-  * help: `"Help"`
-  * info: `"Info"`
-  * todo: `"To Do"`
-  * note: `"Note"`
-  * seealso: `"See Also"`
-  * quote: `"Quote"`
-  * cite: `"Cite"`
-  * success: `"Success"`
-  * check: `"Check"`
-  * done: `"Done"`
-  * tip: `"Tip"`
-  * hint: `"Hint"`
-  * important: `"Important"`
-  * warning: `"Warning"`
-  * caution: `"Caution"`
-  * attention: `"Attention"`
-
-* Default type to SVG map
-
-  Provides the SVG icon to use for the given type. Default types provided: 
-  
-  * abstract: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-abstract.svg" alt="adm-abstract.svg" width="24" align="absmiddle" />
-  * bug: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-bug.svg" alt="adm-bug.svg" width="24" align="absmiddle" />
-  * danger: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-danger.svg" alt="adm-danger.svg" width="24" align="absmiddle" />
-  * example: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-example.svg" alt="adm-example.svg" width="24" align="absmiddle" />
-  * fail: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-fail.svg" alt="adm-fail.svg" width="24" align="absmiddle" />
-  * faq: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-faq.svg" alt="adm-faq.svg" width="24" align="absmiddle" />
-  * info: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-info.svg" alt="adm-info.svg" width="24" align="absmiddle" />
-  * note: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-note.svg" alt="adm-note.svg" width="24" align="absmiddle" />
-  * quote: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-quote.svg" alt="adm-quote.svg" width="24" align="absmiddle" />
-  * success: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-success.svg" alt="adm-success.svg" width="24" align="absmiddle" />
-  * tip: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-tip.svg" alt="adm-tip.svg" width="24" align="absmiddle" />
-  * warning: <img src="../flexmark-ext-admonition/src/main/resources/images/adm-warning.svg" alt="adm-warning.svg" width="24" align="absmiddle" />
-
-  :warning: When adding your own SVG icons, make sure you have `fill="currentColor"` set for the
-  svg, otherwise it will not follow the CSS color for the type.
-  
 ## AnchorLink
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
@@ -593,7 +412,7 @@ The following options are available:
 Defined in `AnchorLinkExtension` class:
 
 | Static Field             | Default Value | Description                                                      |
-|--------------------------|---------------|------------------------------------------------------------------|
+|:-------------------------|:--------------|:-----------------------------------------------------------------|
 | ANCHORLINKS_SET_ID       | `true`        | whether to set the id attribute to the header id, if true        |
 | ANCHORLINKS_SET_NAME     | `false`       | whether to set the name attribute to the header id, if true      |
 | ANCHORLINKS_WRAP_TEXT    | `true`        | whether to wrap the heading text in the anchor, if true          |
@@ -613,56 +432,15 @@ Use class `AsideExtension` from artifact `flexmark-ext-aside`.
 Defined in `AsideExtension` class:
 
 | Static Field         | Default Value | Description                                                                                                                                |
-|----------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+|:---------------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
 | IGNORE_BLANK_LINE    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
 | EXTEND_TO_BLANK_LINE | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
 
 ## Attributes
 
 Converts attributes `{...}` syntax into attributes AST nodes and adds an attribute provider to
-set attributes for immediately preceding node sibling node during HTML rendering.
-
-If the preceding sibling node is `Text` then the attributes are applied to the parent node.
-
-* Backward compatible with `ASSIGN_TEXT_ATTRIBUTES` option is `false`
-
-  If the attributes node is the first node of a paragraph then the attributes will be applied to
-  the paragraph's parent node. Effectively putting attributes element first in a paragraph
-  allows you to set the attributes of list items, block quotes or other paragraph containers.
-
-* Default Extended Behavior with `ASSIGN_TEXT_ATTRIBUTES` option is `true`
-
-  If an attribute element is spaced from the previous plain text element `some text
-  {attributes}` then attributes are for the parent of the text. If they are attached to the text
-  element `some text{attributes}` then they are assigned to the immediately preceding plain text
-  span. Within an inline element same rules apply: `**bold text {attr}**` are for the strong
-  emphasis span, while `**bold text{attr}**` will wrap the text between the strong emphasis
-  tags, in a span with given attributes.
-
-  If a plain text span is interrupted by an HTML comment then it is considered as two separate
-  plain text spans. ie. `some <!---->text{attr}` will result in `some <!----><span
-  attr>text</span>` rendering.
-
-The attributes is a space separated list of attribute syntax of one of the following:
-
-* `name=value`
-* `name='value'`
-* `name="value"`
-* `#id`
-* `.class`
-
-AttributesNode which start with `#` such as `#id-string` are equivalent to `id="id-string"` and
-`.class-name` are equivalent to `class="class-name"`
-
-**NOTE**: Handling of multiple value assignment for attributes depends on its name:
-* `class` values are accumulated as a space (` `) separated list.
-* `style` values are accumulated as a semicolon (`;`) separated list.
-* all others override any previous values of the same name.
-
-<!--
-**NOTE:** This extension will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `false` if it is not
-already set.
- -->
+set attributes for immediately preceding sibling element during HTML rendering. See
+[[Attributes Extension]]
 
 Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 
@@ -696,7 +474,7 @@ The following options are available:
 Defined in `DefinitionExtension` class:
 
 | Static Field                  | Default Value          | Description                                                                                               |
-|-------------------------------|------------------------|-----------------------------------------------------------------------------------------------------------|
+|:------------------------------|:-----------------------|:----------------------------------------------------------------------------------------------------------|
 | COLON_MARKER                  | `true`                 | enable use of `:` as definition item marker                                                               |
 | MARKER_SPACES                 | `1`                    | minimum number of spaces after definition item marker for valid definition item                           |
 | TILDE_MARKER                  | `true`                 | enable use of `~` as definition item marker                                                               |
@@ -855,116 +633,18 @@ Defined in `EmojiExtension` class:
 
 ## Enumerated Reference
 
-To create an element anchor or bookmark use the id attribute syntax of `{#type:reference}` after
-the element to be referenced. Where `type` is a category used to keep separate numbering within
-the category and `reference` is used to uniquely identify an element in the category. The anchor
-id of the element will be `type:reference` and this must be used by the enumerated reference
-label or link.
-
-To refer to the element in the document use the enumerated reference elements:
-
-1. A reference link syntax `[@type:reference]` converts to a link based on type pattern defined
-   in enumerated reference format definition. The target of the link will be an element with a
-   `{#type:reference}` attribute assigned to it. The text of the link will be that which is
-   defined by the enumerated reference definition for `type`.
-
-2. A reference text syntax `[#type:reference]` converts to text which is defined by the
-   enumerated reference definition for `type`. This is to be used where the identifying text of
-   the element within the document is needed.
-
-3. One reference definition for each `type` must be included in the document. Syntax `[@type]:
-   Label Text [#]` is used to define how to create a label for all elements of the given `type`.
-   This usually includes the ordinal position of the element in the document.
-
-   Text **following** the `[@type]: ` is used as the label with the `[@] or [#]` replaced by the
-   ordinal number of the element in the document relative to other elements of the same `type`.
-   The first element will have ordinal of 1, second 2, etc.
-
-   If a type has no enumerated definition then `type [#]` will be used where `type` is the
-   category type and `[#]` is the ordinal of the element in its category. It is equivalent to
-   specifying `[@type]: type [#]` in the document.
-
-For example:
-
-```
-![Flexmark Icon Logo](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo%402x.png){#fig:test}
-[#fig:test]
-
-![Flexmark Icon Logo](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo%402x.png){#fig:test2}
-[#fig:test2]
-
-| heading | heading | heading |
-|---------|---------|---------|
-| data    | data    |         |
-[[#tbl:test] caption]
-{#tbl:test}
-
-See [@fig:test2]
-
-See [@fig:test]
-
-See [@tbl:test]
-
-[@tbl]: Table [#].
-
-[@fig]: Figure [#].
-```
-
-is equivalent to the following without having to manually keep track of numbering of individual
-elements:
-
-```
-![Flexmark Icon Logo](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo%402x.png){#fig:test}
-Figure 1.
-
-![Flexmark Icon Logo](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo%402x.png){#fig:test2}
-Figure 2.
-
-| table |
-|-------|
-| data  |
-[Table 1. caption]
-{#tbl:test}
-
-See [Figure 2.](#fig:test2)
-
-See [Figure 1.](#fig:test)
-
-See [Table 1.](#tbl:test)
-
-```
-
-Will render as:
-
-```
-<p><img src="http://example.com/test.png" alt="Fig" id="fig:test" /><br />
-<span>Figure 1.</span></p>
-<p><img src="http://example.com/test.png" alt="Fig" id="fig:test2" /><br />
-<span>Figure 2.</span></p>
-<table id="tbl:test">
-  <thead>
-    <tr><th>table</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>data</td></tr>
-  </tbody>
-  <caption><span>Table 1.</span> caption</caption>
-</table>
-<p></p>
-<p>See <a href="#fig:test2"><span>Figure 2.</span></a></p>
-<p>See <a href="#fig:test"><span>Figure 1.</span></a></p>
-<p>See <a href="#tbl:test"><span>Table 1.</span></a></p>
-```
+Used to create numbered references and numbered text labels for elements in the document.
+[[Enumerated References]]
 
 Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-reference`.
 
-:exclamation: Note that attributes extension is needed in order for the references to be
+:exclamation: Note [Attributes](#attributes) extension is needed in order for references to be
 properly resolved for rendering.
 
 ## Footnotes
 
-Allows to create footnote references in the document with footnotes at the bottom of the
-document with links from footnote references to footnotes and reverse.
+Creates footnote references in the document. Footnotes are placed at the bottom of the rendered
+document with links from footnote references to footnote and vice-versa.
 
 Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
 
@@ -975,7 +655,7 @@ The following options are available:
 Defined in `FootnoteExtension` class:
 
 | Static Field                 | Default Value            | Description                                                                                    |
-|------------------------------|--------------------------|------------------------------------------------------------------------------------------------|
+|:-----------------------------|:-------------------------|:-----------------------------------------------------------------------------------------------|
 | FOOTNOTES                    | new repository           | repository for document's footnote definitions                                                 |
 | FOOTNOTES_KEEP               | `KeepType.FIRST`         | which duplicates to keep.                                                                      |
 | FOOTNOTE_REF_PREFIX          | `""`                     | Prefix to use when rendering footnote reference.                                               |
@@ -1049,7 +729,7 @@ The following options are available:
 Defined in `TaskListExtension` class:
 
 | Static Field               | Default Value                                                                                                                                                                                 | Description                                                                         |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|:---------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------|
 | ITEM_DONE_MARKER           | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`checked="checked"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />` | string to use for the item done marker html.                                        |
 | ITEM_NOT_DONE_MARKER       | `<input`<br>&nbsp;&nbsp;&nbsp;`type="checkbox"`<br>&nbsp;&nbsp;&nbsp;`class="task-list-item-checkbox"`<br>&nbsp;&nbsp;&nbsp;`disabled="disabled" />`                                          | string to use for the item not done marker html.                                    |
 | ITEM_CLASS                 | `"task-list-item"`                                                                                                                                                                            | tight list item class attribute                                                     |
@@ -1184,7 +864,7 @@ The following options are available:
 Defined in `JekyllTagExtension` class:
 
 | Static Field       | Default Value                | Description                                                                                            |
-|--------------------|------------------------------|--------------------------------------------------------------------------------------------------------|
+|:-------------------|:-----------------------------|:-------------------------------------------------------------------------------------------------------|
 | ENABLE_INLINE_TAGS | `true`                       | parse inline tags.                                                                                     |
 | ENABLE_BLOCK_TAGS  | `true`                       | parse block tags.                                                                                      |
 | ENABLE_RENDERING   | `false`                      | render tags as text                                                                                    |
@@ -1213,7 +893,7 @@ The following options are available:
 Defined in `SpecExampleExtension` class:
 
 | Static Field                      | Default Value                                                      | Description                                                                                                                         |
-|-----------------------------------|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+|:----------------------------------|:-------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
 | SPEC_EXAMPLE_RENDER_HTML          | `true`                                                             | whether to render the HTML section as raw HTML in addition to fenced code HTML                                                      |
 | SPEC_EXAMPLE_RENDERED_HTML_PREFIX | `<div style="border:solid #cccccc 1px;padding:0 20px 10px 20px;">` | prefix for the rendered HTML section, default grey 1 pixel box around html                                                          |
 | SPEC_EXAMPLE_RENDERED_HTML_SUFFIX | `</div>`                                                           | suffix for the rendered HTML section                                                                                                |
@@ -1253,7 +933,7 @@ The following options are available:
 Defined in `TablesExtension` class:
 
 | Static Field                  | Default Value             | Description                                                                                                                                    |
-|-------------------------------|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+|:------------------------------|:--------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------|
 | MIN_HEADER_ROWS               | `0`                       | minimum number of header rows                                                                                                                  |
 | MAX_HEADER_ROWS               | `Integer.MAX_INTEGER`     | maximum number of header rows                                                                                                                  |
 | HEADER_SEPARATOR_COLUMN_MATCH | `false`                   | when true only tables whose header lines contain the same number of columns as the separator line will be recognized                           |
@@ -1359,7 +1039,7 @@ The following options are available:
 Defined in `TocExtension` class:
 
 | Static Field | Default Value | Description                                                                                                                                |
-|--------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+|:-------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
 | LEVELS       | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels |
 | IS_TEXT_ONLY | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                          |
 | IS_NUMBERED  | `false`       | use ordered lists to generate the list of headings                                                                                         |
@@ -1367,10 +1047,10 @@ Defined in `TocExtension` class:
 Defined in `SimTocExtension` class:
 
 | Static Field        | Default Value | Description                                                                                                                                              |
-|---------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| * LEVELS            | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
-| * IS_TEXT_ONLY      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
-| * IS_NUMBERED       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
+|:--------------------|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| LEVELS *            | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
+| IS_TEXT_ONLY *      | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
+| IS_NUMBERED *       | `false`       | use ordered lists to generate the list of headings                                                                                                       |
 | IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
 | TITLE_LEVEL         | 1             | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                            |
 | TITLE               | `false`       | default text for the table of contents title if one is not specified with the element                                                                    |
@@ -1390,7 +1070,7 @@ The following options are available:
 Defined in `TypographicExtension` class:
 
 | Static Field           | Default Value | Description                                                                      |
-|------------------------|---------------|----------------------------------------------------------------------------------|
+|:-----------------------|:--------------|:---------------------------------------------------------------------------------|
 | ENABLE_QUOTES          | `true`        | process quotes `"`, `'`, `<<`, `>>`                                              |
 | ENABLE_SMARTS          | `true`        | process smarts: `'`, `...`, `. . .`, `--`, `---`                                 |
 | ANGLE_QUOTE_CLOSE      | `"&raquo;"`   | what to use for corresponding typographic sequence                               |
@@ -1422,7 +1102,7 @@ The following options are available:
 Defined in `WikiLinkExtension` class:
 
 | Static Field          | Default Value           | Description                                                                                                                                             |
-|-----------------------|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+|:----------------------|:------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | ALLOW_INLINES         | `false`                 | to allow delimiter processing in text part when `|` is used, or when combined text and page ref in the contained text.                                  |
 | DISABLE_RENDERING     | `false`                 | disables wiki link rendering if true wiki links render the text of the node. Used to parse WikiLinks into the AST but not render them in the HTML       |
 | IMAGE_LINKS           | `false`                 | enables wiki image link format `![[]]` same as wiki links but with a `!` prefix, alt text is same as wiki link text and affected by `LINK_FIRST_SYNTAX` |
@@ -1454,7 +1134,7 @@ The following options are available:
 Defined in `MacroExtension` class:
 
 | Static Field         | Default Value | Description                             |
-|----------------------|---------------|-----------------------------------------|
+|:---------------------|:--------------|:----------------------------------------|
 | ENABLE_INLINE_MACROS | `true`        | enable inline macro processing          |
 | ENABLE_BLOCK_MACROS  | `true`        | enable block macro processing           |
 | ENABLE_RENDERING     | `false`       | enable rendering of macro nodes as text |
@@ -1498,6 +1178,7 @@ No options are defined.
 
 Converts simple links to youtube videos to embedded video HTML code.
 
+[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/extensions/admonition/
 [autolink-java]: https://github.com/robinst/autolink-java
 [docx4j]: https://www.docx4java.org/trac/docx4j
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
@@ -1505,11 +1186,11 @@ Converts simple links to youtube videos to embedded video HTML code.
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+[note on highlight on colors]: #note-on-highlight-colors
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [CommonMark]: http://commonmark.org/
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: http://semver.org/
-[note on highlight on colors]: #note-on-highlight-colors
 
