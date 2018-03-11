@@ -380,7 +380,7 @@ Defined in `AbbreviationExtension` class:
 
 To create block-styled side content. Based on [Admonition Extension, Material for MkDocs]
 (*Personal opinion: Material for MkDocs is eye-candy. If you have not taken a look at it, you
-are missing out on an visual treat.*). See [[Admonition Extension]]
+are missing out on a visual treat.*). See [[Admonition Extension]]
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-admonition`.
 

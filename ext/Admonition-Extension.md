@@ -2,7 +2,7 @@
 
 Creates block-styled side content. Based on [Admonition Extension, Material for MkDocs]
 (*Personal opinion: Material for MkDocs is eye-candy. If you have not taken a look at it, you
-are missing out on an visual treat.*).
+are missing out on a visual treat.*).
 
 ### Syntax
 
