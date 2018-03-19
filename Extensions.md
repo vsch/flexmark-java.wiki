@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.32.16</version>
+    <version>0.32.18</version>
 </dependency>
 ```
 
@@ -552,27 +552,10 @@ properly resolved for rendering.
 ## Footnotes
 
 Creates footnote references in the document. Footnotes are placed at the bottom of the rendered
-document with links from footnote references to footnote and vice-versa.
+document with links from footnote references to footnote and vice-versa. [[Footnotes Extension]] 
 
-Converts: `[^footnote]` and `[^footnote]: footnote definition` to footnotes in the document.
-
-Use class `FootnoteExtension` from artifact `flexmark-ext-footnotes`.
-
-The following options are available:
-
-Defined in `FootnoteExtension` class:
-
-| Static Field                   | Default Value            | Description                                                                                    |
-|:-------------------------------|:-------------------------|:-----------------------------------------------------------------------------------------------|
-| `FOOTNOTES`                    | new repository           | repository for document's footnote definitions                                                 |
-| `FOOTNOTES_KEEP`               | `KeepType.FIRST`         | which duplicates to keep.                                                                      |
-| `FOOTNOTE_REF_PREFIX`          | `""`                     | Prefix to use when rendering footnote reference.                                               |
-| `FOOTNOTE_REF_SUFFIX`          | `""`                     | Suffix to use when rendering footnote reference.                                               |
-| `FOOTNOTE_BACK_REF_STRING`     | `"&#8617;"`              | String to use for the link text on the footnote back link to text, default: &#8617;            |
-| `FOOTNOTE_LINK_REF_CLASS`      | `"footnote-ref"`         | String to use for the class attribute of the link used to render the footnote reference        |
-| `FOOTNOTE_BACK_LINK_REF_CLASS` | `"footnote-backref"`     | String to use for the class attribute of the link used to render the link back to the footnote |
-| `FOOTNOTE_PLACEMENT`           | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
-| `FOOTNOTE_SORT`                | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                  |
+Converts: `[^footnote]` to footnote references and `[^footnote]: footnote definition` to
+footnotes in the document.
 
 ## Gfm-Issues
 
@@ -792,23 +775,12 @@ output for their corresponding nodes.
 ## Spec Example
 
 Parses the flexmark extended spec examples into example nodes with particulars broken and many
-rendering options. Otherwise these parse as fenced code.
+rendering options. Otherwise these parse as fenced code. [[Flexmark Spec Example Extension]] 
 
-Use class `SpecExampleExtension` from artifact `flexmark-ext-spec-example`.
+This extension is used by [Markdown Navigator] plugin for JetBrains IDEs to facilitate work with
+flexmark-java test spec files.
 
-The following options are available:
-
-Defined in `SpecExampleExtension` class:
-
-| Static Field                        | Default Value                                                      | Description                                                                                                                         |
-|:------------------------------------|:-------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
-| `SPEC_EXAMPLE_RENDER_HTML`          | `true`                                                             | whether to render the HTML section as raw HTML in addition to fenced code HTML                                                      |
-| `SPEC_EXAMPLE_RENDERED_HTML_PREFIX` | `<div style="border:solid #cccccc 1px;padding:0 20px 10px 20px;">` | prefix for the rendered HTML section, default grey 1 pixel box around html                                                          |
-| `SPEC_EXAMPLE_RENDERED_HTML_SUFFIX` | `</div>`                                                           | suffix for the rendered HTML section                                                                                                |
-| `SPEC_EXAMPLE_RENDER_AS`            | `RenderAs.FENCED_CODE`                                             | how to render the example: **fenced code**, simple or definition list                                                               |
-| `SPEC_EXAMPLE_BREAK`                | spec example break back ticks                                      | changes the prefix recognized. Used for testing. Used for testing to change default since the tests are specified in spec examples. |
-| `SPEC_TYPE_BREAK`                   | `.`                                                                | section break in the spec example body. Used for testing to change default since the tests are specified in spec examples.          |
-| `SPEC_OPTION_NODES`                 | `true`                                                             | whether to include `SpecExampleOptionsList` and `SpecExampleOption` nodes in the AST                                                |
+[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 
 ## Superscript
 
@@ -832,59 +804,7 @@ Defined in `SuperscriptExtension` class:
 
 Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
 handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc.
-
-Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
-
-The following options are available:
-
-Defined in `TablesExtension` class:
-
-| Static Field                    | Default Value             | Description                                                                                                                                    |
-|:--------------------------------|:--------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `MIN_HEADER_ROWS`               | `0`                       | minimum number of header rows                                                                                                                  |
-| `MAX_HEADER_ROWS`               | `Integer.MAX_INTEGER`     | maximum number of header rows                                                                                                                  |
-| `HEADER_SEPARATOR_COLUMN_MATCH` | `false`                   | when true only tables whose header lines contain the same number of columns as the separator line will be recognized                           |
-| `APPEND_MISSING_COLUMNS`        | `false`                   | whether table body columns should be at least the number or header columns                                                                     |
-| `DISCARD_EXTRA_COLUMNS`         | `false`                   | whether to discard body columns that are beyond what is defined in the header                                                                  |
-| `COLUMN_SPANS`                  | `true`                    | treat consecutive pipes at the end of a column as defining spanning column.                                                                    |
-| `WITH_CAPTION`                  | `true`                    | when true will parse table caption line, line after table with format `[` ... `]`                                                              |
-| `CLASS_NAME`                    | ``                        | class name to use on tables                                                                                                                    |
-| `FORMAT_LEAD_TRAIL_PIPES`       | `true`                    | formatting option when enabled adds opening and closing pipes on table rows, see: [[Markdown Formatter]]                                       |
-| `FORMAT_SPACE_AROUND_PIPE`      | `true`                    | formatting option when enabled adds space around cell text, see: [[Markdown Formatter]]                                                        |
-| `FORMAT_ADJUST_COLUMN_WIDTH`    | `true`                    | expand columns to align column pipes across rows, formatting option see: [[Markdown Formatter]]                                                |
-| `FORMAT_APPLY_COLUMN_ALIGNMENT` | `true`                    | when `true` and `FORMAT_ADJUST_COLUMN_WIDTH` is `true` then apply column alignment to cell text, formatting option see: [[Markdown Formatter]] |
-| `FORMAT_FILL_MISSING_COLUMNS`   | `false`                   | when true add columns to make all rows have same number of columns, formatting option see: [[Markdown Formatter]]                              |
-| `FORMAT_REMOVE_CAPTION`         | `false`                   | when true table caption is removed, formatting option when enabled removes table caption, see: [[Markdown Formatter]]                          |
-| `FORMAT_LEFT_ALIGN_MARKER`      | `DiscretionaryText.AS_IS` | how to handle the left align `:` in output, formatting option see: [[Markdown Formatter]]                                                      |
-
-* `DiscretionaryText`
-  *  `AS_IS`: no change
-  *  `ADD`: add to columns which have no alignment
-  *  `REMOVE`: remove from columns which have left alignment
-
-When used with `Formatter` renderer with default options will convert:
-
-```markdown
-day|time|spent
-:---|:---:|--:
-nov. 2. tue|10:00|4h 40m
-nov. 3. thu|11:00|4h
-nov. 7. mon|10:20|4h 20m
-total:|| **13h**
-```
-
-to
-
-```markdown
-| day         | time  |   spent |
-|:------------|:-----:|--------:|
-| nov. 2. tue | 10:00 |  4h 40m |
-| nov. 3. thu | 11:00 |      4h |
-| nov. 7. mon | 10:20 |  4h 20m |
-| total:             || **13h** |
-
-```
+between rows, etc. [[Tables Extension]] 
 
 ## Table of Contents
 
@@ -900,31 +820,15 @@ For details see [[Table of Contents Extension]]
 
 ## Typographic
 
-Converts plain text to typographic characters for:
+Converts plain text to typographic characters. [[Typographic Extension]]
 
-Use class `TypographicExtension` in artifact `flexmark-ext-typographic`.
-
-The following options are available:
-
-Defined in `TypographicExtension` class:
-
-| Static Field             | Default Value | Description                                                                      |
-|:-------------------------|:--------------|:---------------------------------------------------------------------------------|
-| `ENABLE_QUOTES`          | `true`        | process quotes `"`, `'`, `<<`, `>>`                                              |
-| `ENABLE_SMARTS`          | `true`        | process smarts: `'`, `...`, `. . .`, `--`, `---`                                 |
-| `ANGLE_QUOTE_CLOSE`      | `"&raquo;"`   | what to use for corresponding typographic sequence                               |
-| `ANGLE_QUOTE_OPEN`       | `"&laquo;"`   | what to use for corresponding typographic sequence                               |
-| `ANGLE_QUOTE_UNMATCHED`  | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
-| `DOUBLE_QUOTE_CLOSE`     | `"&rdquo;"`   | what to use for corresponding typographic sequence                               |
-| `DOUBLE_QUOTE_OPEN`      | `"&ldquo;"`   | what to use for corresponding typographic sequence                               |
-| `DOUBLE_QUOTE_UNMATCHED` | `null`        | what to use when neither opening nor closing sequence or null if to leave as is. |
-| `ELLIPSIS`               | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
-| `ELLIPSIS_SPACED`        | `"&hellip;"`  | what to use for corresponding typographic sequence                               |
-| `EM_DASH`                | `"&mdash;"`   | what to use for corresponding typographic sequence                               |
-| `EN_DASH`                | `"&ndash;"`   | what to use for corresponding typographic sequence                               |
-| `SINGLE_QUOTE_CLOSE`     | `"&rsquo;"`   | what to use for corresponding typographic sequence                               |
-| `SINGLE_QUOTE_OPEN`      | `"&lsquo;"`   | what to use for corresponding typographic sequence                               |
-| `SINGLE_QUOTE_UNMATCHED` | `"&rsquo;"`   | what to use when neither opening nor closing sequence or null if to leave as is. |
+* `'` to apostrophe `&rsquo;` &rsquo;
+* `...` and `. . .` to ellipsis `&hellip;` &hellip;
+* `--` en dash `&ndash;` &ndash;
+* `---` em dash `&mdash;` &mdash;
+* single quoted `'some text'` to `&lsquo;some text&rsquo;` &lsquo;some text&rsquo;
+* double quoted `"some text"` to `&ldquo;some text&rdquo;` &ldquo;some text&rdquo;
+* double angle quoted `<<some text>>` to `&laquo;some text&raquo;` &laquo;some text&raquo;
 
 ## WikiLinks
 

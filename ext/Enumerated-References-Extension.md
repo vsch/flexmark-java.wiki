@@ -112,3 +112,7 @@ Will render as:
 
 ### Parsing Details 
 
+Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-reference`.
+
+:exclamation: Note [Attributes](Extensions#attributes) extension is needed in order for references to be
+properly resolved for rendering.
