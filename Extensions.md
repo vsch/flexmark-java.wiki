@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.32.18</version>
+    <version>0.32.22</version>
 </dependency>
 ```
 
@@ -325,6 +325,17 @@ Defined in `HtmlRenderer` class:
 - `SUPPRESS_HTML` default `false`, suppress html output for all html
 - `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
 - `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
+- `SUPPRESS_LINKS` default value of `"javascript:.*"`, a regular expression to suppress any
+  links that match. The test occurs before the link is resolved using a link resolver. Therefore
+  any link matching will be suppressed before it is resolved. Likewise, a link resolver
+  returning a suppressed link will not be suppressed since this is up to the custom link
+  resolver to handle.
+                                                         
+  Suppressed links will render only the child nodes, effectively `[Something
+  New](javascript:alert(1))` will render as if it was `Something New`.
+  
+  Link suppression based on URL prefixes does not apply to HTML inline or block elements. Use
+  HTML suppression options for this. 
 - `TYPE` default `"HTML"`, renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
 
@@ -459,6 +470,13 @@ Turns plain links such as URLs and email addresses into links (based on [autolin
 :warning: current implementation has significant performance impact on large files.
 
 Use class `AutolinkExtension` from artifact `flexmark-ext-autolink`.
+
+Defined in `AsideExtension` class:
+
+* `IGNORE_LINKS` , default `""`, a regex expression to match link text which should not be
+  auto-linked. This can include full urls like `www.google.com` or parts by including wildcard
+  match patterns. Any recognized auto-link which matches the expression will be rendered as
+  text.
 
 ## Definition Lists
 
