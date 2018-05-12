@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.32.22</version>
+    <version>0.32.24</version>
 </dependency>
 ```
 
@@ -178,6 +178,7 @@ Defined in `Parser` class:
 - `INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker
 - `LIST_BLOCK_PARSER` : default `true` enable parsing of lists
 - `LISTS_ITEM_PREFIX_CHARS` : default `"*-+"`, specify which characters mark a list item
+- `LIST_REMOVE_EMPTY_ITEMS`, default `false`. If `true` then empty list items or list items which only contain a `BlankLine` node are removed from the output.
 - `MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.
 - `MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
 - `PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values
