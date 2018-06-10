@@ -115,15 +115,15 @@ The difficulty in the translation process is to ensure that intermediate text wi
 results in text which will be recognized as the original markdown element which produced the
 placeholder. For this the parser is modified to recognize placeholders as valid elements.
 
-Another caveat relates to anchor refs which refer to heading elements, which in turn are
-determined by the heading text. The translation process through the formatter will not only
-translate the heading text but will also replace any anchor references in links with new anchor
-refs for the translated heading text.
-
 For example, HTML block element is replaces with a single `<__#_>` where `#` is the integer
 placeholder ordinal position. Normally this is not a valid HTML block tag, but for purposes of
 translation the parser will recognize it as such. Similarly, inline HTML elements are replaced
 with `<_#_>`.
+
+Another caveat relates to anchor refs which refer to heading elements, which in turn are
+determined by the heading text. The translation process through the formatter will not only
+translate the heading text but will also replace any anchor references in links with new anchor
+refs for the translated heading text.
 
 Other caveats, include reference block element ids and their references which for proper
 markdown parsing require to have matching placeholders, otherwise they will not properly resolve
