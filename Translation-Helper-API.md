@@ -135,7 +135,7 @@ reference consists of two parts `category:id` with both parts needing to be cons
 `category` part of the reference can also be used without the `id` part.
 
 To help customize the placeholder format, recognition of these placeholder by the parser and
-exclusion of non-translating text snippets the following options are available in the
+exclusion of non-translating text snippets, the following options are available in the
 `Formatter`
 
 * `TRANSLATION_ID_FORMAT`, default `"_%d_"`, format used for String.format(format,
