@@ -120,16 +120,16 @@ placeholder ordinal position. Normally this is not a valid HTML block tag, but f
 translation the parser will recognize it as such. Similarly, inline HTML elements are replaced
 with `<_#_>`.
 
-Another caveat relates to anchor refs which refer to heading elements, which in turn are
-determined by the heading text. The translation process through the formatter will not only
-translate the heading text but will also replace any anchor references in links with new anchor
-refs for the translated heading text.
-
 Other caveats, include reference block element ids and their references which for proper
 markdown parsing require to have matching placeholders, otherwise they will not properly resolve
 and not result in the desired AST for placeholder replacement.
 
-The most complex handling of this reference consistency exists in the
+One such caveat relates to anchor refs which refer to heading elements and which are defined by
+the heading text. The translation process through the formatter will replace any anchor
+references in links to headings in the same document with new anchor refs, generated the
+translated heading text.
+
+The most complex handling of reference consistency exists in the
 [EnumeratedReferenceNodeFormatter.java] and [AttributesNodeFormatter.java] where each enumerated
 reference consists of two parts `category:id` with both parts needing to be consistent because
 `category` part of the reference is used without the `id` part.
