@@ -132,7 +132,7 @@ translated heading text.
 The most complex handling of reference consistency exists in the
 [EnumeratedReferenceNodeFormatter.java] and [AttributesNodeFormatter.java] where each enumerated
 reference consists of two parts `category:id` with both parts needing to be consistent because
-`category` part of the reference is used without the `id` part.
+`category` part of the reference can also be used without the `id` part.
 
 To help customize the placeholder format, recognition of these placeholder by the parser and
 exclusion of non-translating text snippets the following options are available in the
