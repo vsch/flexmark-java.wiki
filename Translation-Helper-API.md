@@ -45,7 +45,7 @@ The extracted text runs are classified into three different types:
    strike-through, inserted, deleted, etc. The inline code element is excluded and considered to
    non-translating, preserving its text as is.
 2. Non-Translating snippets - these are all text which should not be translated such as: link
-   URI, identifiers, html attributes, html tags, etc.
+   URI, identifiers, html blocks, inline html tags, etc.
 3. Translating snippets - these are text parts of other elements such as link text, image alt,
    reference link id, reference definition id. This translatable text is translated as a
    separate element outside the context of its container text.
