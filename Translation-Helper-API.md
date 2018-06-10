@@ -72,8 +72,8 @@ In this example, the extracted translating text strings will be:
 
 If the following example translations provided to translation handler:
 
-1. eXaAmpLeE liINK
-2. paARaAGRaAph teEXt WiIth eEmBeEDDeED LiINK [_1_](_2_) iIN iIt.
+1. `eXaAmpLeE liINK`
+2. `paARaAGRaAph teEXt WiIth eEmBeEDDeED LiINK [_1_](_2_) iIN iIt.`
 
 Generation of the document at step 6 of the translation process will result in:
 
