@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.32.24</version>
+    <version>0.34.0</version>
 </dependency>
 ```
 
@@ -353,8 +353,15 @@ non-comment key to `true`.
 
 Formatter renders the AST as markdown with various formatting options to clean up and make the
 source consistent and possibly convert from one indentation rule set to another. Formatter API
-allows extensions to provide and handle formatting options for custom nodes. See:
-[[Markdown Formatter]]
+allows extensions to provide and handle formatting options for custom nodes. 
+
+See: [[Markdown Formatter]]
+
+The formatter module can also be used to help translate the markdown document to another
+language by extracting translatable strings, replacing non-translatable strings with an
+identifier and finally replacing the translatable text spans with translated versions.
+
+See: [[Translation Helper API]]
 
 ## PDF Output Module
 

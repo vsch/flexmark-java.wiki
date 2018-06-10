@@ -2,6 +2,9 @@ The `flexmark-formatter` module renders the AST as markdown with various formatt
 clean up and make the source consistent. This also comes with an API to allow extensions to
 provide formatting options and handle rendering of markdown for custom nodes.
 
+The formatter module also implements an API for implementing markdown document translation to
+another language described in [[Translation Helper API]]
+
 The `Formatter` class is a renderer that outputs markdown and formats it to specified options.
 Use it in place of `HtmlRenderer` to get formatted markdown. It can also be used to convert
 indentations from one `ParserEmulationProfile` to another:
@@ -124,7 +127,6 @@ indented code indents minimized:
               with uneven indent
                  with uneven indent
            indented code
-
 
 Get the full sample source [PegdownToCommonMark.java].
 
