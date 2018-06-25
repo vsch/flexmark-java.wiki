@@ -51,7 +51,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.0</version>
+    <version>0.34.2</version>
 </dependency>
 ```
 
