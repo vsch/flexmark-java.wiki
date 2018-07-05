@@ -27,6 +27,7 @@
 - [Ins](#ins)
 - [Jekyll Tags](#jekyll-tags)
 - [Jira-Converter](#jira-converter)
+- [Media Tags](#media-tags)
 - [Spec Example](#spec-example)
 - [Superscript](#superscript)
 - [Tables](#tables)
@@ -51,7 +52,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.2</version>
+    <version>0.34.4</version>
 </dependency>
 ```
 
@@ -797,6 +798,20 @@ Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
+
+## Media Tags
+
+Media link transformer extension courtesy Cornelia Schultz (GitHub @CorneliaXaos) transforms links using
+custom prefixes to Audio, Embed, Picture, and Video HTML5 tags.
+
+* `!A[Text](link|orLinks)` - audio
+* `!E[Text](link|orLinks)` - embed
+* `!P[Text](link|orLinks)` - picture
+* `!V[Text](link|orLinks)` - video
+
+Use class `MediaTagsExtension` in artifact `flexmark-ext-media-tags`.
+
+No options are defined. 
 
 ## Spec Example
 
