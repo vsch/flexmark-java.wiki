@@ -52,7 +52,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.6</version>
+    <version>0.34.8</version>
 </dependency>
 ```
 
@@ -787,7 +787,7 @@ Defined in `JekyllTagExtension` class:
 | `ENABLE_BLOCK_TAGS`  | `true`                       | parse block tags.                                                                                      |
 | `ENABLE_RENDERING`   | `false`                      | render tags as text                                                                                    |
 | `INCLUDED_HTML`      | `(Map<String, String>)null`  | map of include tag parameter string to HTML content to be used to replace the tag element in rendering |
-| `LIST_INCLUDES_ONLY` | `true`                       | only add include tags to TAG_LIST if true, else add all tags                                           |
+| `LIST_INCLUDES_ONLY` | `true`                       | only add includes tags to TAG_LIST if true, else add all tags                                          |
 | `TAG_LIST`           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
 
 ## Jira-Converter
