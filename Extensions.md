@@ -741,6 +741,22 @@ Defined in `FlexmarkHtmlParser` class:
 * `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
 * `OUTPUT_ATTRIBUTES_ID` is `true`, default `true`, id attribute will be rendered in [Attributes Extension](#attributes) syntax
 * `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes extension syntax for attribute names that are matched by the regex.
+* `ADD_TRAILING_EOL`, default `false`. Will add trailing EOL to generated markdown text.
+* to suppress generating some markdown formatting elements, default for all is false:
+  * `SKIP_INLINE_STRONG` - strong 
+  * `SKIP_INLINE_EMPHASIS` - emphasis 
+  * `SKIP_INLINE_CODE` - code 
+  * `SKIP_INLINE_DEL` - del 
+  * `SKIP_INLINE_INS` - ins 
+  * `SKIP_INLINE_SUB` - sub 
+  * `SKIP_INLINE_SUP` - sup 
+  * `SKIP_HEADING_1`  - heading 1
+  * `SKIP_HEADING_2`  - heading 2
+  * `SKIP_HEADING_3`  - heading 3
+  * `SKIP_HEADING_4`  - heading 4
+  * `SKIP_HEADING_5`  - heading 5
+  * `SKIP_HEADING_6`  - heading 6
+  * `SKIP_ATTRIBUTES` - attribute extension formatting
 
 <!-- @formatter:on -->
 
