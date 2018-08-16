@@ -743,8 +743,8 @@ Defined in `FlexmarkHtmlParser` class:
 * `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes extension syntax for attribute names that are matched by the regex.
 * `ADD_TRAILING_EOL`, default `false`. Will add trailing EOL to generated markdown text.
 * to suppress generating some markdown formatting elements, default for all is false:
-  * `SKIP_INLINE_STRONG` - strong 
-  * `SKIP_INLINE_EMPHASIS` - emphasis 
+  * `SKIP_INLINE_STRONG` - strong/bold 
+  * `SKIP_INLINE_EMPHASIS` - emphasis/italic 
   * `SKIP_INLINE_CODE` - code 
   * `SKIP_INLINE_DEL` - del 
   * `SKIP_INLINE_INS` - ins 
