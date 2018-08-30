@@ -23,6 +23,7 @@
 - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
 - [Gfm-TaskList](#gfm-tasklist)
 - [Gfm-Users](#gfm-users)
+- [GitLab Flavoured Markdown](#gitlab-flavoured-markdown)
 - [Html To Markdown](#html-to-markdown)
 - [Ins](#ins)
 - [Jekyll Tags](#jekyll-tags)
@@ -52,7 +53,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.22</version>
+    <version>0.34.24</version>
 </dependency>
 ```
 
@@ -354,7 +355,7 @@ non-comment key to `true`.
 
 Formatter renders the AST as markdown with various formatting options to clean up and make the
 source consistent and possibly convert from one indentation rule set to another. Formatter API
-allows extensions to provide and handle formatting options for custom nodes. 
+allows extensions to provide and handle formatting options for custom nodes.
 
 See: [[Markdown Formatter]]
 
@@ -579,7 +580,7 @@ properly resolved for rendering.
 ## Footnotes
 
 Creates footnote references in the document. Footnotes are placed at the bottom of the rendered
-document with links from footnote references to footnote and vice-versa. [[Footnotes Extension]] 
+document with links from footnote references to footnote and vice-versa. [[Footnotes Extension]]
 
 Converts: `[^footnote]` to footnote references and `[^footnote]: footnote definition` to
 footnotes in the document.
@@ -688,6 +689,60 @@ Defined in `GfmUsersExtension` class:
 * `GIT_HUB_USER_URL_SUFFIX` : default `""` override suffix used for appending the user name to URL
 * `GIT_HUB_USER_HTML_PREFIX` : default `"<strong>"` override HTML to use as prefix for the user name text
 * `GIT_HUB_USER_HTML_SUFFIX` : default `"</strong>"` override HTML to use as suffix for the user name text
+
+<!-- @formatter:on -->
+
+## GitLab Flavoured Markdown  
+
+Parses and renders GitLab Flavoured Markdown.
+
+* Add: video link renderer to convert links to video files to embedded content. The valid video
+  extensions are `.mp4`, `.m4v`, `.mov`, `.webm`, and `.ogv`.
+
+  ```
+  <div class="video-container">
+  <video src="video.mp4" width="400" controls="true"></video>
+  <p><a href="video.mp4" target="_blank" rel="noopener noreferrer" title="Download 'Sample Video'">Sample Video</a></p>
+  </div>
+  ```
+
+* Multiline Block quote delimiters `>>>`
+
+* Deleted text markers `{- -}` or `[- -]`
+
+* Inserted text markers `{+ +}` or `[+ +]`
+
+* Math, inline via ```$``$``` or as fenced code with `math` info string requiring inclusion of
+  Katex in the rendered HTML page.
+
+* Graphing via Mermaid as fenced code with `mermaid` info string, via Mermaid inclusion similar
+  to Math solution above.
+
+Use class `GitLabExtension` in artifact `flexmark-ext-gitlab`.
+
+The following options are available:
+
+Defined in `GitLabExtension` class:
+
+<!-- @formatter:off -->
+
+* `INS_PARSER` : default `true`, enable ins parser  
+* `DEL_PARSER` : default `true`, enable del parser 
+* `BLOCK_QUOTE_PARSER` : default `true`, enable multi-line block quote parser 
+* `NESTED_BLOCK_QUOTES` : default `true`, enable nested multi-line block quote parser 
+* `INLINE_MATH_PARSER` : default `true`, enable inline math parser 
+* `RENDER_BLOCK_MATH` : default `true`, enable rendering math fenced code blocks as math elements  
+* `RENDER_BLOCK_MERMAID` : default `true`, enable rendering mermaid fenced code blocks as mermaid elements 
+* `RENDER_VIDEO_IMAGES` : default `true`, enable rendering image links with video extensions as video elements 
+* `RENDER_VIDEO_LINK` : default `true`, enable rendering video link with video images
+
+* `INLINE_MATH_CLASS` : default `"katex"`, inline math class attribute
+* `BLOCK_MATH_CLASS` : default `"katex"` block math class attribute
+* `BLOCK_MERMAID_CLASS` : default `"mermaid"` block mermaid class attribute
+* `VIDEO_IMAGE_CLASS` : default `"video-container"` class attribute
+* `VIDEO_IMAGE_LINK_TEXT_FORMAT` : default `"Download '%s'"` format for video link text, `%s` replaced with image alt text
+* `BLOCK_INFO_DELIMITERS` : default `" "`, delimiters used for extracting math and mermaid strings from fenced code info string 
+* `VIDEO_IMAGE_EXTENSIONS` : default `"mp4,m4v,mov,webm,ogv"`, extensions of video files which to render as video
 
 <!-- @formatter:on -->
 
@@ -817,8 +872,8 @@ output for their corresponding nodes.
 
 ## Media Tags
 
-Media link transformer extension courtesy Cornelia Schultz (GitHub @CorneliaXaos) transforms links using
-custom prefixes to Audio, Embed, Picture, and Video HTML5 tags.
+Media link transformer extension courtesy Cornelia Schultz (GitHub @CorneliaXaos) transforms
+links using custom prefixes to Audio, Embed, Picture, and Video HTML5 tags.
 
 * `!A[Text](link|orLinks)` - audio
 * `!E[Text](link|orLinks)` - embed
@@ -827,17 +882,15 @@ custom prefixes to Audio, Embed, Picture, and Video HTML5 tags.
 
 Use class `MediaTagsExtension` in artifact `flexmark-ext-media-tags`.
 
-No options are defined. 
+No options are defined.
 
 ## Spec Example
 
 Parses the flexmark extended spec examples into example nodes with particulars broken and many
-rendering options. Otherwise these parse as fenced code. [[Flexmark Spec Example Extension]] 
+rendering options. Otherwise these parse as fenced code. [[Flexmark Spec Example Extension]]
 
 This extension is used by [Markdown Navigator] plugin for JetBrains IDEs to facilitate work with
 flexmark-java test spec files.
-
-[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 
 ## Superscript
 
@@ -861,7 +914,7 @@ Defined in `SuperscriptExtension` class:
 
 Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
 handle column span syntax, ability to have more than one header row, disparate column numbers
-between rows, etc. [[Tables Extension]] 
+between rows, etc. [[Tables Extension]]
 
 ## Table of Contents
 
@@ -985,6 +1038,7 @@ Converts simple links to youtube videos to embedded video HTML code.
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
+[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
