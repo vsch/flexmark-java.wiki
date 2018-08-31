@@ -746,6 +746,30 @@ Defined in `GitLabExtension` class:
 
 <!-- @formatter:on -->
 
+:information_source: to have Math and Mermaid properly rendered requires inclusion of
+[Katex](https://github.com/Khan/KaTeX) and [Mermaid](https://github.com/knsv/mermaid) scripts in
+the HTML page.
+
+In addition to the Katex script you need to add JavaScript to the bottom of the page body to
+convert math elements when the DOM is loaded:
+
+```javascript
+<script>
+    (function () {
+      document.addEventListener("DOMContentLoaded", function () {
+        var mathElems = document.getElementsByClassName("katex");
+        var elems = [];
+        for (const i in mathElems) {
+            if (mathElems.hasOwnProperty(i)) elems.push(mathElems[i]);
+        }
+        
+        elems.forEach(elem => {
+            katex.render(elem.textContent, elem, { throwOnError: false });
+        });
+    });
+})();
+```
+
 ## Html To Markdown
 
 Not really and extension but useful if you need to convert HTML to Markdown.
