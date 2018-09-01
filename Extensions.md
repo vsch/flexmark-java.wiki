@@ -773,7 +773,7 @@ convert math elements when the DOM is loaded:
 
 ## Html To Markdown
 
-Not really and extension but useful if you need to convert HTML to Markdown.
+Not really an extension but useful if you need to convert HTML to Markdown.
 
 Converts HTML to Markdown, assumes all non-application specific extensions are going to be used:
 
