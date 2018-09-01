@@ -694,7 +694,8 @@ Defined in `GfmUsersExtension` class:
 
 ## GitLab Flavoured Markdown  
 
-Parses and renders GitLab Flavoured Markdown.
+Parses and renders
+[GitLab Flavoured Markdown](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/user/markdown.md).
 
 * Add: video link renderer to convert links to video files to embedded content. The valid video
   extensions are `.mp4`, `.m4v`, `.mov`, `.webm`, and `.ogv`.
@@ -764,7 +765,7 @@ convert math elements when the DOM is loaded:
         }
         
         elems.forEach(elem => {
-            katex.render(elem.textContent, elem, { throwOnError: false });
+            katex.render(elem.textContent, elem, { throwOnError: false, displayMode: elem.nodeName !== 'SPAN', });
         });
     });
 })();
