@@ -751,10 +751,19 @@ Defined in `GitLabExtension` class:
 [Katex](https://github.com/Khan/KaTeX) and [Mermaid](https://github.com/knsv/mermaid) scripts in
 the HTML page.
 
+If you have the files in the same directory as the HTML page, somewhere between the `<head>` and
+`</head>` tags, you need to include:
+
+```html
+<link rel="stylesheet" href="katex.min.css">
+<script src="katex.min.js"></script>
+<script src="mermaid.min.js"></script>
+```
+
 In addition to the Katex script you need to add JavaScript to the bottom of the page body to
 convert math elements when the DOM is loaded:
 
-```javascript
+```html
 <script>
     (function () {
       document.addEventListener("DOMContentLoaded", function () {
