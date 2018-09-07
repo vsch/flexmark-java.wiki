@@ -880,7 +880,8 @@ Use class `JekyllTagExtension` in artifact `flexmark-ext-jekyll-tag`.
 `INCLUDED_HTML` map so that the content is rendered. If the included content starts off as
 Markdown and may contain references that are used by the document which includes the file, then
 you can transfer the references from the included document to the including document using the
-`Parser.transferReferences(Document, Document)`
+`Parser.transferReferences(Document, Document)`. See:
+[JekyllIncludeFileSample.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/JekyllIncludeFileSample.java)
 
 The following options are available:
 
