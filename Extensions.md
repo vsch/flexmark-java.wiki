@@ -53,7 +53,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.24</version>
+    <version>0.34.28</version>
 </dependency>
 ```
 
@@ -831,14 +831,7 @@ Defined in `FlexmarkHtmlParser` class:
 * `OUTPUT_ATTRIBUTES_ID` is `true`, default `true`, id attribute will be rendered in [Attributes Extension](#attributes) syntax
 * `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes extension syntax for attribute names that are matched by the regex.
 * `ADD_TRAILING_EOL`, default `false`. Will add trailing EOL to generated markdown text.
-* to suppress generating some markdown formatting elements, default for all is false:
-  * `SKIP_INLINE_STRONG` - strong/bold 
-  * `SKIP_INLINE_EMPHASIS` - emphasis/italic 
-  * `SKIP_INLINE_CODE` - code 
-  * `SKIP_INLINE_DEL` - del 
-  * `SKIP_INLINE_INS` - ins 
-  * `SKIP_INLINE_SUB` - sub 
-  * `SKIP_INLINE_SUP` - sup 
+* to convert some markdown formatting elements to their inner text, default for all is false:
   * `SKIP_HEADING_1`  - heading 1
   * `SKIP_HEADING_2`  - heading 2
   * `SKIP_HEADING_3`  - heading 3
@@ -846,6 +839,29 @@ Defined in `FlexmarkHtmlParser` class:
   * `SKIP_HEADING_5`  - heading 5
   * `SKIP_HEADING_6`  - heading 6
   * `SKIP_ATTRIBUTES` - attribute extension formatting
+  
+    the following are available but deprecated because the same can be achieved using `EXT_....` options.
+    * `SKIP_INLINE_STRONG` - strong/bold 
+    * `SKIP_INLINE_EMPHASIS` - emphasis/italic 
+    * `SKIP_INLINE_CODE` - code 
+    * `SKIP_INLINE_DEL` - del 
+    * `SKIP_INLINE_INS` - ins 
+    * `SKIP_INLINE_SUB` - sub 
+    * `SKIP_INLINE_SUP` - sup 
+* to control conversion of inline elements, default is `ExtensionConversion.MARKDOWN`
+  * `EXT_INLINE_STRONG` - strong 
+  * `EXT_INLINE_EMPHASIS` - emphasis 
+  * `EXT_INLINE_CODE` - code 
+  * `EXT_INLINE_DEL` - del 
+  * `EXT_INLINE_INS` - ins 
+  * `EXT_INLINE_SUB` - sub 
+  * `EXT_INLINE_SUP` - sup 
+  
+  Available settings: 
+  * `ExtensionConversion.MARKDOWN` - convert to markdown
+  * `ExtensionConversion.TEXT` - convert to inner text
+  * `ExtensionConversion.HTML` - leave HTML as is
+  
 
 <!-- @formatter:on -->
 
