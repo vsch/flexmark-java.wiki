@@ -53,7 +53,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.34.28</version>
+    <version>0.34.30</version>
 </dependency>
 ```
 
@@ -333,12 +333,12 @@ Defined in `HtmlRenderer` class:
   any link matching will be suppressed before it is resolved. Likewise, a link resolver
   returning a suppressed link will not be suppressed since this is up to the custom link
   resolver to handle.
-                                                         
+
   Suppressed links will render only the child nodes, effectively `[Something
   New](javascript:alert(1))` will render as if it was `Something New`.
-  
+
   Link suppression based on URL prefixes does not apply to HTML inline or block elements. Use
-  HTML suppression options for this. 
+  HTML suppression options for this.
 - `TYPE` default `"HTML"`, renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
 
@@ -405,7 +405,7 @@ are missing out on a visual treat.*). See [[Admonition Extension]]
 
 Use class `AbbreviationExtension` from artifact `flexmark-ext-admonition`.
 
-#### CSS and JavaScript must be included in your page 
+#### CSS and JavaScript must be included in your page
 
 Default CSS and JavaScript are contained in the jar as resources:
 
@@ -692,7 +692,7 @@ Defined in `GfmUsersExtension` class:
 
 <!-- @formatter:on -->
 
-## GitLab Flavoured Markdown  
+## GitLab Flavoured Markdown
 
 Parses and renders
 [GitLab Flavoured Markdown](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/user/markdown.md).
@@ -727,14 +727,14 @@ Defined in `GitLabExtension` class:
 
 <!-- @formatter:off -->
 
-* `INS_PARSER` : default `true`, enable ins parser  
-* `DEL_PARSER` : default `true`, enable del parser 
-* `BLOCK_QUOTE_PARSER` : default `true`, enable multi-line block quote parser 
-* `NESTED_BLOCK_QUOTES` : default `true`, enable nested multi-line block quote parser 
-* `INLINE_MATH_PARSER` : default `true`, enable inline math parser 
-* `RENDER_BLOCK_MATH` : default `true`, enable rendering math fenced code blocks as math elements  
-* `RENDER_BLOCK_MERMAID` : default `true`, enable rendering mermaid fenced code blocks as mermaid elements 
-* `RENDER_VIDEO_IMAGES` : default `true`, enable rendering image links with video extensions as video elements 
+* `INS_PARSER` : default `true`, enable ins parser
+* `DEL_PARSER` : default `true`, enable del parser
+* `BLOCK_QUOTE_PARSER` : default `true`, enable multi-line block quote parser
+* `NESTED_BLOCK_QUOTES` : default `true`, enable nested multi-line block quote parser
+* `INLINE_MATH_PARSER` : default `true`, enable inline math parser
+* `RENDER_BLOCK_MATH` : default `true`, enable rendering math fenced code blocks as math elements
+* `RENDER_BLOCK_MERMAID` : default `true`, enable rendering mermaid fenced code blocks as mermaid elements
+* `RENDER_VIDEO_IMAGES` : default `true`, enable rendering image links with video extensions as video elements
 * `RENDER_VIDEO_LINK` : default `true`, enable rendering video link with video images
 
 * `INLINE_MATH_CLASS` : default `"katex"`, inline math class attribute
@@ -742,7 +742,7 @@ Defined in `GitLabExtension` class:
 * `BLOCK_MERMAID_CLASS` : default `"mermaid"` block mermaid class attribute
 * `VIDEO_IMAGE_CLASS` : default `"video-container"` class attribute
 * `VIDEO_IMAGE_LINK_TEXT_FORMAT` : default `"Download '%s'"` format for video link text, `%s` replaced with image alt text
-* `BLOCK_INFO_DELIMITERS` : default `" "`, delimiters used for extracting math and mermaid strings from fenced code info string 
+* `BLOCK_INFO_DELIMITERS` : default `" "`, delimiters used for extracting math and mermaid strings from fenced code info string
 * `VIDEO_IMAGE_EXTENSIONS` : default `"mp4,m4v,mov,webm,ogv"`, extensions of video files which to render as video
 
 <!-- @formatter:on -->
@@ -772,7 +772,7 @@ convert math elements when the DOM is loaded:
         for (const i in mathElems) {
             if (mathElems.hasOwnProperty(i)) elems.push(mathElems[i]);
         }
-        
+
         elems.forEach(elem => {
             katex.render(elem.textContent, elem, { throwOnError: false, displayMode: elem.nodeName !== 'SPAN', });
         });
@@ -839,29 +839,29 @@ Defined in `FlexmarkHtmlParser` class:
   * `SKIP_HEADING_5`  - heading 5
   * `SKIP_HEADING_6`  - heading 6
   * `SKIP_ATTRIBUTES` - attribute extension formatting
-  
+
     the following are available but deprecated because the same can be achieved using `EXT_....` options.
-    * `SKIP_INLINE_STRONG` - strong/bold 
-    * `SKIP_INLINE_EMPHASIS` - emphasis/italic 
-    * `SKIP_INLINE_CODE` - code 
-    * `SKIP_INLINE_DEL` - del 
-    * `SKIP_INLINE_INS` - ins 
-    * `SKIP_INLINE_SUB` - sub 
-    * `SKIP_INLINE_SUP` - sup 
+    * `SKIP_INLINE_STRONG` - strong/bold
+    * `SKIP_INLINE_EMPHASIS` - emphasis/italic
+    * `SKIP_INLINE_CODE` - code
+    * `SKIP_INLINE_DEL` - del
+    * `SKIP_INLINE_INS` - ins
+    * `SKIP_INLINE_SUB` - sub
+    * `SKIP_INLINE_SUP` - sup
 * to control conversion of inline elements, default is `ExtensionConversion.MARKDOWN`
-  * `EXT_INLINE_STRONG` - strong 
-  * `EXT_INLINE_EMPHASIS` - emphasis 
-  * `EXT_INLINE_CODE` - code 
-  * `EXT_INLINE_DEL` - del 
-  * `EXT_INLINE_INS` - ins 
-  * `EXT_INLINE_SUB` - sub 
-  * `EXT_INLINE_SUP` - sup 
-  
-  Available settings: 
+  * `EXT_INLINE_STRONG` - strong
+  * `EXT_INLINE_EMPHASIS` - emphasis
+  * `EXT_INLINE_CODE` - code
+  * `EXT_INLINE_DEL` - del
+  * `EXT_INLINE_INS` - ins
+  * `EXT_INLINE_SUB` - sub
+  * `EXT_INLINE_SUP` - sup
+
+  Available settings:
   * `ExtensionConversion.MARKDOWN` - convert to markdown
   * `ExtensionConversion.TEXT` - convert to inner text
   * `ExtensionConversion.HTML` - leave HTML as is
-  
+
 
 <!-- @formatter:on -->
 
