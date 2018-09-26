@@ -28,7 +28,7 @@ public class PegdownOptions {
 }
 ```
 
-## Strict pegdown HTML parsing Mode 
+## Strict pegdown HTML parsing Mode
 
 Default flexmark-java pegdown emulation uses less strict HTML block parsing which interrupts an
 HTML block on a blank line. Pegdown only interrupts an HTML block on a blank line if all tags in
@@ -132,7 +132,7 @@ available:
   ```markdown
   This paragraph has a footnote[^1] and another footnote[^two].
 
-  This one has more but out of sequence[^4] and[^eight]. 
+  This one has more but out of sequence[^4] and[^eight].
 
   [^two]: Footnote 2 with a bit more text
       and another continuation line
@@ -189,9 +189,9 @@ available:
 [Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
 [pegdown]: http://pegdown.org
 [PegdownOptionsAdapter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/PegdownOptionsAdapter.java
-[PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
-[PHP Markdown Extra: definition list]: http://michelf.com/projects/php-markdown/extra/#def-list
-[PHP Markdown Extra: fenced code]: http://michelf.com/projects/php-markdown/extra/#fenced-code-blocks
-[PHP Markdown Extra: tables]: http://michelf.com/projects/php-markdown/extra/#table
+[PHP Markdown Extra]: https://michelf.ca/projects/php-markdown/extra/#abbr
+[PHP Markdown Extra: definition list]: https://michelf.ca/projects/php-markdown/extra/#def-list
+[PHP Markdown Extra: fenced code]: https://michelf.ca/projects/php-markdown/extra/#fenced-code-blocks
+[PHP Markdown Extra: tables]: https://michelf.ca/projects/php-markdown/extra/#table
 [Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples
 

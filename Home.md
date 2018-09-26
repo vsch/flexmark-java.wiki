@@ -144,7 +144,7 @@ want to emulate.
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 [MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
 [pegdown]: http://pegdown.org
-[PHP Markdown Extra]: http://michelf.com/projects/php-markdown/extra/#abbr
+[PHP Markdown Extra]: https://michelf.ca/projects/php-markdown/extra/#abbr
 [.gitignore]: http://hsz.mobi
 [Android Studio]: http://developer.android.com/sdk/installing/studio.html
 [AppCode]: http://www.jetbrains.com/objc
