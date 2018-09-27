@@ -306,6 +306,7 @@ Defined in `HtmlRenderer` class:
 - `HEADER_ID_GENERATOR_NO_DUPED_DASHES` default `false`, When `true` duplicate `-` in id will be replaced by a single `-`
 - `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
 - `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
+- `HEADER_ID_GENERATOR_NON_ASCII_TO_LOWERCASE`, default `true`. When set to `false` changes the default header id generator to not convert non-ascii alphabetic characters to lowercase. Needed for `GitHub` id compatibility.
 - `HTML_BLOCK_CLOSE_TAG_EOL` default `true`, When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.
 - `HTML_BLOCK_OPEN_TAG_EOL` default `true`, When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.
 - `INDENT_SIZE` default `0`, how many spaces to use for each indent level of nested tags
