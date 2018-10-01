@@ -177,17 +177,17 @@ To result in:
 
 ### Parsing Details
 
-Use class `MacroExtension` in artifact `flexmark-ext-macros`.
+Use class `MacrosExtension` in artifact `flexmark-ext-macros`.
 
 The following options are available:
 
-Defined in `MacroExtension` class:
+Defined in `MacrosExtension` class:
 
 | Static Field                   | Default Value            | Description                                                                                            |
 |:-------------------------------|:-------------------------|:-------------------------------------------------------------------------------------------------------|
 | `MACRO_DEFINITIONS`            | new repository           | repository for document's macro definitions                                                            |
 | `MACRO_DEFINITIONS_KEEP`       | `KeepType.FIRST`         | which duplicates to keep.                                                                              |
 | `MACRO_DEFINITIONS_PLACEMENT`  | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                          |
-| `MACRO_DEFINITIONS_SORT`       | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]                                                          |
+| `MACRO_DEFINITIONS_SORT`       | `ElementPlacementSort.AS_IS` | formatting option see: [[Markdown Formatter]]                                                          |
 | `SOURCE_WRAP_MACRO_REFERENCES` | `false`                  | when true will wrap macro reference generated code in `div` or `span` with source position information |
 
