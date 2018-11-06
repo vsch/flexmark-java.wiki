@@ -136,10 +136,7 @@ Source:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.ast.Node;
-import com.vladsch.flexmark.ast.NodeVisitor;
-import com.vladsch.flexmark.ast.Text;
-import com.vladsch.flexmark.ast.VisitHandler;
+import com.vladsch.flexmark.ast.*;
 import com.vladsch.flexmark.parser.Parser;
 
 @SuppressWarnings({ "unchecked", "WeakerAccess" })
@@ -149,7 +146,12 @@ public class VisitorSample {
     // example of visitor for a node or nodes, just add VisitHandlers<> to the list
     // any node type not handled by the visitor will default to visiting its children
     NodeVisitor visitor = new NodeVisitor(
-            new VisitHandler<>(Text.class, this::visit)
+            new VisitHandler<Text>(Text.class, new Visitor<Text>() {
+                @Override
+                public void visit(Text text) {
+                    VisitorSample.this.visit(text);
+                }
+            })
     );
 
     public void visit(Text text) {
@@ -165,6 +167,7 @@ public class VisitorSample {
     void countWords() {
         Parser parser = Parser.builder().build();
         Node document = parser.parse("Example\n=======\n\nSome more text");
+        visitor.visit(document);
 
         System.out.println(wordCount);  // 4
     }
