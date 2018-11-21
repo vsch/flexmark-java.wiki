@@ -809,40 +809,62 @@ options are available:
 
 Defined in `FlexmarkHtmlParser` class:
 
-<!-- @formatter:off -->
-
-* `BR_AS_EXTRA_BLANK_LINES` default `true`, when true `<br>` encountered after a blank line is already in output or current output ends in `<br>` then will insert an inline HTML `<br>` into output to create extra blank lines in rendered result.
-* `BR_AS_PARA_BREAKS` default `true`, when true `<br>` encountered at the beginning of a new line will be treated as a paragraph break
+* `BR_AS_EXTRA_BLANK_LINES` default `true`, when true `<br>` encountered after a blank line is
+  already in output or current output ends in `<br>` then will insert an inline HTML `<br>` into
+  output to create extra blank lines in rendered result.
+* `BR_AS_PARA_BREAKS` default `true`, when true `<br>` encountered at the beginning of a new
+  line will be treated as a paragraph break
 * `CODE_INDENT`, default 4 spaces, indent to use for indented code
 * `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
-* `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was `<p>` wrapped by adding a blank line after the text.
-* `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis delimited list will be converted to dot `.`.
-* `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title attribute.
-* `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are separated by double blank line, otherwise by an empty HTML comment line.
-* `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent to content column otherwise 4 spaces
+* `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was
+  `<p>` wrapped by adding a blank line after the text.
+* `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list
+  delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis
+  delimited list will be converted to dot `.`.
+* `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title
+  attribute.
+* `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are
+  separated by double blank line, otherwise by an empty HTML comment line.
+* `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent
+  to content column otherwise 4 spaces
 * `MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext heading marker length
-* `MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of `-` in separator column, excluding alignment colons `:`
-* `MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column width, including alignment colons `:`
+* `MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of `-` in separator
+  column, excluding alignment colons `:`
+* `MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column width, including
+  alignment colons `:`
 * `NBSP_TEXT`, default `" "`, string to use in place of non-break-space
 * `ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
-* `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise they are ignored
-* `RENDER_COMMENTS`, default `false`. When set to true HTML comments will be rendered in the Markdown.
+* `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise
+  they are ignored
+* `RENDER_COMMENTS`, default `false`. When set to true HTML comments will be rendered in the
+  Markdown.
 * `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
 * `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
 * `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
-* `OUTPUT_ATTRIBUTES_ID` is `true`, default `true`, id attribute will be rendered in [Attributes Extension](#attributes) syntax
-* `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes extension syntax for attribute names that are matched by the regex.
+* `OUTPUT_ATTRIBUTES_ID`, default `true`, if `true` id attribute will be rendered in
+  [Attributes Extension](#attributes) syntax
+* `OUTPUT_ID_ATTRIBUTE_REGEX`, default `"^user-content-(.*)"`, regex to use for processing id
+  attributes, if matched then will concatenate all groups which are not empty, if result string
+  is empty after trimming then no id will be generated. If value empty then no processing is
+  done and id will be rendered as in the HTML.
+
+  :information_source: Default value will strip out GitHub rendered HTML heading id prefix of
+  `user-content-`.
+* `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes
+  extension syntax for attribute names that are matched by the regex.
 * `ADD_TRAILING_EOL`, default `false`. Will add trailing EOL to generated markdown text.
 * to convert some markdown formatting elements to their inner text, default for all is false:
-  * `SKIP_HEADING_1`  - heading 1
-  * `SKIP_HEADING_2`  - heading 2
-  * `SKIP_HEADING_3`  - heading 3
-  * `SKIP_HEADING_4`  - heading 4
-  * `SKIP_HEADING_5`  - heading 5
-  * `SKIP_HEADING_6`  - heading 6
+  * `SKIP_HEADING_1` - heading 1
+  * `SKIP_HEADING_2` - heading 2
+  * `SKIP_HEADING_3` - heading 3
+  * `SKIP_HEADING_4` - heading 4
+  * `SKIP_HEADING_5` - heading 5
+  * `SKIP_HEADING_6` - heading 6
   * `SKIP_ATTRIBUTES` - attribute extension formatting
 
-    the following are available but deprecated because the same can be achieved using `EXT_....` options.
+    the following are available but deprecated because the same can be achieved using `EXT_....`
+    options.
+
     * `SKIP_INLINE_STRONG` - strong/bold
     * `SKIP_INLINE_EMPHASIS` - emphasis/italic
     * `SKIP_INLINE_CODE` - code
@@ -860,12 +882,10 @@ Defined in `FlexmarkHtmlParser` class:
   * `EXT_INLINE_SUP` - sup
 
   Available settings:
+
   * `ExtensionConversion.MARKDOWN` - convert to markdown
   * `ExtensionConversion.TEXT` - convert to inner text
   * `ExtensionConversion.HTML` - leave HTML as is
-
-
-<!-- @formatter:on -->
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)

@@ -64,31 +64,33 @@ The following options are available:
 
 Defined in `TocExtension` class:
 
-| Static Field        | Default Value | Description                                                                                                                                       |
-|:--------------------|:--------------|:--------------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS              | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels        |
-| IS_TEXT_ONLY        | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                 |
-| IS_NUMBERED         | `false`       | use ordered lists to generate the list of headings                                                                                                |
-| IS_HTML             | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)  |
-| TITLE_LEVEL         | 1             | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                     |
-| TITLE               | `""`          | default text for the table of contents title if one is not specified with the element                                                             |
-| DIV_CLASS           | `""`          | class attribute to use on table of content `div` wrapper                                                                                          |
-| LIST_CLASS          | `""`          | class attribute to use on table of content `ul`                                                                                                   |
-| AST_INCLUDE_OPTIONS | `false`       | include style option defined in the TOC element as part of the AST. default style are not included in the ast, style is available in the TocBlock |
+| Static Field           | Default Value | Description                                                                                                                                       |
+|:-----------------------|:--------------|:--------------------------------------------------------------------------------------------------------------------------------------------------|
+| LEVELS                 | `0x00C0`      | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels        |
+| IS_TEXT_ONLY           | `false`       | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                 |
+| IS_NUMBERED            | `false`       | use ordered lists to generate the list of headings                                                                                                |
+| IS_HTML                | `false`       | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)  |
+| TITLE_LEVEL            | 1             | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                     |
+| TITLE                  | `""`          | default text for the table of contents title if one is not specified with the element                                                             |
+| DIV_CLASS              | `""`          | class attribute to use on table of content `div` wrapper                                                                                          |
+| LIST_CLASS             | `""`          | class attribute to use on table of content `ul`                                                                                                   |
+| AST_INCLUDE_OPTIONS    | `false`       | include style option defined in the TOC element as part of the AST. default style are not included in the ast, style is available in the TocBlock |
+| CASE_SENSITIVE_TOC_TAG | `true`        | setting it to false allows `[TOC]` and `[TOC]: #` to be matched without case sensitivity. The syntax for toc options is still case sensitive.     |
 
 Defined in `SimTocExtension` class:
 
-| Static Field          | Default Value         | Description                                                                                                                                              |
-|:----------------------|:----------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| LEVELS *              | `0x00C0`              | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
-| IS_TEXT_ONLY *        | `false`               | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
-| IS_NUMBERED *         | `false`               | use ordered lists to generate the list of headings                                                                                                       |
-| IS_HTML *             | `false`               | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
-| TITLE_LEVEL *         | 1                     | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                            |
-| TITLE *               | `"Table of Contents"` | default text for the table of contents title if one is not specified with the element                                                                    |
-| DIV_CLASS *           | `""`                  | class attribute to use on table of content `div` wrapper                                                                                                 |
-| LIST_CLASS *          | `""`                  | class attribute to use on table of content `ul`                                                                                                          |
-| AST_INCLUDE_OPTIONS * | `false`               | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
+| Static Field             | Default Value         | Description                                                                                                                                              |
+|:-------------------------|:----------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| LEVELS *                 | `0x00C0`              | bit mask of header levels to include in the TOC, 1 << header_level, use `TocOptions.getLevels(int...)` and pass in a list of header levels               |
+| IS_TEXT_ONLY *           | `false`               | rendered table of contents only uses the heading element's text, emphasis and other inline processing is ignored.                                        |
+| IS_NUMBERED *            | `false`               | use ordered lists to generate the list of headings                                                                                                       |
+| IS_HTML *                | `false`               | use HTML version of the TOC to generate the Content text, otherwise Markdown (only applies to post processing of the file that you must provide)         |
+| TITLE_LEVEL *            | 1                     | default heading level for the title of the table of contents if one is not specified in the title string  with prefixed `#`'s                            |
+| TITLE *                  | `"Table of Contents"` | default text for the table of contents title if one is not specified with the element                                                                    |
+| DIV_CLASS *              | `""`                  | class attribute to use on table of content `div` wrapper                                                                                                 |
+| LIST_CLASS *             | `""`                  | class attribute to use on table of content `ul`                                                                                                          |
+| AST_INCLUDE_OPTIONS *    | `false`               | include style option defined in the sim TOC element as part of the AST. default style are not included in the ast, style is available in the SimTocBlock |
+| CASE_SENSITIVE_TOC_TAG * | `true`                | setting it to false allows `[TOC]` and `[TOC]: #` to be matched without case sensitivity. The syntax for toc options is still case sensitive.            |
 
 \* :information_source: These keys are references to the keys in the TocExtension. The two sets
 refer to the same data points in the data set.
