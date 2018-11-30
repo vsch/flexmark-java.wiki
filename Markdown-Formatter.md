@@ -228,6 +228,15 @@ These are defined in the `Formatter` class:
 * `KEEP_EXPLICIT_LINKS_AT_START`: default `false`, when `true` image links will always be
   wrapped to be the first non space on the line
 
+* `KEEP_HARD_LINE_BREAKS`: default `true`, when `false` hard line breaks are eliminated along
+  with their EOL.
+
+* `KEEP_SOFT_LINE_BREAKS`: default `true`, when `false` soft line breaks are eliminated. Allows
+  to format markdown for processors that treat soft line breaks as hard line breaks.
+
+* `APPEND_TRANSFERRED_REFERENCES`: default `false`, when `true` will append transferred
+  references to the bottom of the document being formatted.
+
 ### Source Code Samples
 
 Best source of sample code is existing extensions that implement custom node formatting and the
