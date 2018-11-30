@@ -14,8 +14,6 @@ which does an excellent job of preserving markdown markup during translation.
 
 The translation process is handled is several steps:
 
-The process is done in the following steps:
-
 1. Parse the document to get markdown AST, this is normal `flexmark-java` markdown parsing.
 
 2. Format the document to get markdown strings for translation, document node from step 1 is
