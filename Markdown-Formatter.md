@@ -237,6 +237,11 @@ These are defined in the `Formatter` class:
 * `APPEND_TRANSFERRED_REFERENCES`: default `false`, when `true` will append transferred
   references to the bottom of the document being formatted.
 
+* `SKIP_FENCED_CODE`, default `false`. When `true` will convert fenced code to indented code in
+  generated markdown.
+
+* `SKIP_CHAR_ESCAPE`, default `false`. When `true` will not escape special characters.
+
 ### Source Code Samples
 
 Best source of sample code is existing extensions that implement custom node formatting and the
