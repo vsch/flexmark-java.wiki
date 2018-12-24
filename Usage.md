@@ -51,7 +51,7 @@ Source:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.parser.ParserEmulationProfile;
@@ -137,7 +137,7 @@ Source:
 package com.vladsch.flexmark.samples;
 
 import com.vladsch.flexmark.ast.*;
-import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.parser.Parser;import com.vladsch.flexmark.util.ast.Node;import com.vladsch.flexmark.util.ast.NodeVisitor;import com.vladsch.flexmark.util.ast.VisitHandler;import com.vladsch.flexmark.util.ast.Visitor;
 
 @SuppressWarnings({ "unchecked", "WeakerAccess" })
 public class VisitorSample {
@@ -184,7 +184,7 @@ package com.vladsch.flexmark.samples;
 
 import com.vladsch.flexmark.Extension;
 import com.vladsch.flexmark.ast.AutoLink;
-import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
 import com.vladsch.flexmark.html.AttributeProvider;
 import com.vladsch.flexmark.html.AttributeProviderFactory;
@@ -335,24 +335,16 @@ Raw content include sample is effectively:
 package com.vladsch.flexmark.samples;
 
 import com.vladsch.flexmark.Extension;
-import com.vladsch.flexmark.ast.AutoLink;
-import com.vladsch.flexmark.ast.Document;
-import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.util.ast.Document;
+import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
 import com.vladsch.flexmark.ext.jekyll.tag.JekyllTag;
 import com.vladsch.flexmark.ext.jekyll.tag.JekyllTagExtension;
-import com.vladsch.flexmark.html.AttributeProvider;
-import com.vladsch.flexmark.html.AttributeProviderFactory;
 import com.vladsch.flexmark.html.HtmlRenderer;
-import com.vladsch.flexmark.html.IndependentAttributeProviderFactory;
-import com.vladsch.flexmark.html.renderer.AttributablePart;
-import com.vladsch.flexmark.html.renderer.NodeRendererContext;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.util.html.Attributes;
 import com.vladsch.flexmark.util.options.MutableDataHolder;
 import com.vladsch.flexmark.util.options.MutableDataSet;
 
-import java.io.File;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -461,8 +453,8 @@ indentations from one `ParserEmulationProfile` to another:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.ast.Node;
-import com.vladsch.flexmark.formatter.internal.Formatter;
+import com.vladsch.flexmark.util.ast.Node;
+import com.vladsch.flexmark.formatter.Formatter;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.profiles.pegdown.Extensions;
 import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
@@ -636,7 +628,7 @@ The `flexmark-pdf-converter` module renders HTML to PDF using
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.ast.Node;
+import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.parent.PdfConverterExtension;
