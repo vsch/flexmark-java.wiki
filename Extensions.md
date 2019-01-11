@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.40.4</version>
+    <version>0.40.6</version>
 </dependency>
 ```
 
@@ -862,18 +862,21 @@ Defined in `FlexmarkHtmlParser` class:
   * `SKIP_HEADING_4` - heading 4
   * `SKIP_HEADING_5` - heading 5
   * `SKIP_HEADING_6` - heading 6
-  * `SKIP_ATTRIBUTES` - attribute extension formatting
+  * `SKIP_ATTRIBUTES` - attribute extension conversion
+  * `SKIP_FENCED_CODE` - skip fenced code extension conversion 
+  * `SKIP_LINKS` - convert links to plain text
+  * `SKIP_CHAR_ESCAPE` - no escaped characters conversion
 
-    the following are available but deprecated because the same can be achieved using `EXT_....`
-    options.
+  the following are available but deprecated because the same can be achieved using
+  `EXT_INLINE_...` options.
 
-    * `SKIP_INLINE_STRONG` - strong/bold
-    * `SKIP_INLINE_EMPHASIS` - emphasis/italic
-    * `SKIP_INLINE_CODE` - code
-    * `SKIP_INLINE_DEL` - del
-    * `SKIP_INLINE_INS` - ins
-    * `SKIP_INLINE_SUB` - sub
-    * `SKIP_INLINE_SUP` - sup
+  * `SKIP_INLINE_STRONG` - strong/bold
+  * `SKIP_INLINE_EMPHASIS` - emphasis/italic
+  * `SKIP_INLINE_CODE` - code
+  * `SKIP_INLINE_DEL` - del
+  * `SKIP_INLINE_INS` - ins
+  * `SKIP_INLINE_SUB` - sub
+  * `SKIP_INLINE_SUP` - sup
 * to control conversion of inline elements, default is `ExtensionConversion.MARKDOWN`
   * `EXT_INLINE_STRONG` - strong
   * `EXT_INLINE_EMPHASIS` - emphasis
