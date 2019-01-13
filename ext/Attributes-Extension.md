@@ -49,10 +49,12 @@ Attribute which starts with `#` such as `#id-string` is equivalent to `id="id-st
   plain text spans. ie. `some <!---->text{attr}` will result in `some <!----><span
   attr>text</span>` rendering.
 
-<!--
-**NOTE:** This extension will set `WRAP_TIGHT_ITEM_PARAGRAPH_IN_SPAN` to `false` if it is not
-already set.
- -->
+Setting `USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER` to `true`, will treat `{.}` or `{#}` as markers
+for start of closest matching attributes node to give greater control of where attributes are
+attached in text.
+
+**NOTE**: If `ASSIGN_TEXT_ATTRIBUTES` is set to `false` then
+`USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER` option is ignored.
 
 Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 

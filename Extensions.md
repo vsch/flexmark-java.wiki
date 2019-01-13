@@ -470,6 +470,11 @@ Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 * `AttributesExtension.ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute
   assignment rules to nodes are changed not to allow text elements to get attributes.
 
+* `AttributesExtension.USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to
+  `true` will treat `{#}` or `{.}`, without embedded spaced, as start attribute span delimiter
+  to mark start of attribute assignment to text between `{.}` or `{#}` and the matching
+  attributes element.
+
 Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
 Full spec:
@@ -863,7 +868,7 @@ Defined in `FlexmarkHtmlParser` class:
   * `SKIP_HEADING_5` - heading 5
   * `SKIP_HEADING_6` - heading 6
   * `SKIP_ATTRIBUTES` - attribute extension conversion
-  * `SKIP_FENCED_CODE` - skip fenced code extension conversion 
+  * `SKIP_FENCED_CODE` - skip fenced code extension conversion
   * `SKIP_LINKS` - convert links to plain text
   * `SKIP_CHAR_ESCAPE` - no escaped characters conversion
 
