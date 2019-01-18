@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.40.6</version>
+    <version>0.40.8</version>
 </dependency>
 ```
 
@@ -467,10 +467,10 @@ set attributes for immediately preceding sibling element during HTML rendering. 
 
 Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 
-* `AttributesExtension.ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute
+* `ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute
   assignment rules to nodes are changed not to allow text elements to get attributes.
 
-* `AttributesExtension.USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to
+* `USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to
   `true` will treat `{#}` or `{.}`, without embedded spaced, as start attribute span delimiter
   to mark start of attribute assignment to text between `{.}` or `{#}` and the matching
   attributes element.
