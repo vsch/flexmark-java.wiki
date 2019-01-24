@@ -42,7 +42,6 @@ packagingOptions {
 Please use the code listed here with the understanding that it is probably a bit out of date.
 Use the links to get the most current version.
 
-
 ### Parse and render to HTML
 
 Source:
@@ -709,6 +708,11 @@ public class PdfConverter {
 
         Node document = PARSER.parse(pegdown);
         String html = RENDERER.render(document);
+        
+        html = "<!DOCTYPE html><html><head><meta charset=\"UTF-8\">\n" +
+         "\n" +  // add your stylesheets, scripts styles etc.
+         "</head><body>" + html + "\n" +
+         "</body></html>";
 
         PdfConverterExtension.exportToPdf("~/flexmark-java.pdf", html,"", OPTIONS);
     }
@@ -761,10 +765,4 @@ public class PdfConverter {
 
 ![flexmark-java-pdf image](resources/flexmark-java-pdf.png)
 
-<!--
-### API documentation
-
-Javadocs are not available online <!--on
-[javadoc.io](http://www.javadoc.io/doc/com.atlassian.commonmark/commonmark).
--->
-
+See [[PDF Renderer Converter]] for details on rendering non-latin character sets.

@@ -372,6 +372,8 @@ See: [[Translation Helper API]]
 HTML to PDF conversion is done using [Open HTML To PDF] library by `PdfConverterExtension` in
 `flexmark-pdf-converter` module.
 
+See: [[PDF Renderer Converter]] 
+
 [[Usage PDF Output|Usage#pdf-output]]
 
 ## Available Extensions
