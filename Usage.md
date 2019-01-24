@@ -17,7 +17,7 @@ following sample:
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.22.4</version>
+    <version>0.40.12</version>
 </dependency>
 ```
 
