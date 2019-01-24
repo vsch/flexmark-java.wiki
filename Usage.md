@@ -24,7 +24,7 @@ following sample:
 #### Building via Gradle
 
 ```shell
-compile 'com.vladsch.flexmark:flexmark-all:0.22.4'
+compile 'com.vladsch.flexmark:flexmark-all:0.40.12'
 ```
 
 #### Building with Android Studio
