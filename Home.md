@@ -13,7 +13,7 @@ highlighting.
 It has a similar API to [commonmark-java] and many added extensions and enhancements to the core
 with the following features:
 
-* Small (minimal dependencies)
+* Small (minimal dependencies) for core library, extension dependencies vary.
 * Fast, about 30x faster than pegdown, 10x faster than [intellij-markdown] and only about
   35%-50% slower than [commonmark-java] after adding source tracking and other markdown
   emulation modes.
@@ -48,7 +48,7 @@ with the following features:
 
 ### Feature Comparison
 
-| Feature                                                                          | flexmark-java                                                    | commmonmark-java                                                  | pegdown                                                              |
+|                                     Feature                                      | flexmark-java                                                    | commmonmark-java                                                  | pegdown                                                              |
 |----------------------------------------------------------------------------------|:-----------------------------------------------------------------|:------------------------------------------------------------------|:---------------------------------------------------------------------|
 | Relative parse time (less is better)                                             | :heavy_check_mark: 1x                                            | :heavy_check_mark: 0.6x to 0.7x                                   | :x: 25x average, 20,000x to ∞ for pathological input [(2)](#2)       |
 | All source elements in the AST                                                   | :heavy_check_mark:                                               | :heavy_check_mark:                                                | :heavy_check_mark:                                                   |
@@ -129,7 +129,7 @@ commonmark. If you want flexmark to better emulate another processor's behavior,
 adjust the parser and configure the extensions to support the features of the parser which you
 want to emulate.
 
-[CommonMark]: http://commonmark.org/
+[CommonMark]: https://commonmark.org/
 [CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
 [CommonMark (spec 0.28)]: http://spec.commonmark.org/0.28/
 [commonmark-java]: https://github.com/atlassian/commonmark-java
@@ -138,24 +138,24 @@ want to emulate.
 [intellij-markdown]: https://github.com/valich/intellij-markdown
 [Jekyll]: https://jekyllrb.com
 [JetBrains]: https://plugins.jetbrains.com
-[Kramdown]: http://kramdown.gettalong.org/
+[Kramdown]: https://kramdown.gettalong.org/
 [League/CommonMark]: https://github.com/thephpleague/commonmark
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
-[MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
+[MultiMarkdown]: https://fletcherpenney.net/multimarkdown/
 [pegdown]: http://pegdown.org
 [PHP Markdown Extra]: https://michelf.ca/projects/php-markdown/extra/#abbr
 [.gitignore]: http://hsz.mobi
-[Android Studio]: http://developer.android.com/sdk/installing/studio.html
+[Android Studio]: https://developer.android.com/sdk/installing/studio.html
 [AppCode]: http://www.jetbrains.com/objc
 [autolink-java]: https://github.com/robinst/autolink-java
 [CLion]: https://www.jetbrains.com/clion
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [commonMarkSpec.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/commonMarkSpec.md
-[Craig's List]: http://montreal.en.craigslist.ca/
+[Craig's List]: https://montreal.craigslist.org
 [DataGrip]: https://www.jetbrains.com/datagrip
 [flexmark-java]: https://github.com/vsch/flexmark-java
-[flexmark-java on Maven]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.vladsch.flexmark%22
+[flexmark-java on Maven]: https://search.maven.org/search?q=g:com.vladsch.flexmark
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
 [GitHub Issues page]: issues
@@ -163,10 +163,8 @@ want to emulate.
 [hang-pegdown2.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/hang-pegdown2.md
 [idea-markdown]: https://github.com/nicoulaj/idea-markdown
 [IntelliJ IDEA]: http://www.jetbrains.com/idea
-[JetBrains plugin comment and rate page]: https://plugins.jetbrains.com/plugin/writeComment?pr=&pluginId=7896
-[JetBrains plugin page]: https://plugins.jetbrains.com/plugin?pr=&pluginId=7896
+[JetBrains plugin page]: https://plugins.jetbrains.com/plugin/7896-markdown-navigator
 [Kotlin]: http://kotlinlang.org
-[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.atlassian.commonmark%22
 [Maven Central status]: https://img.shields.io/maven-central/v/com.vladsch.flexmark/flexmark.svg
 [nicoulaj]: https://github.com/nicoulaj
 [nicoulaj/idea-markdown plugin]: https://github.com/nicoulaj/idea-markdown
@@ -176,7 +174,7 @@ want to emulate.
 [Pipe Table Formatter]: https://github.com/anton-dev-ua/PipeTableFormatter
 [PyCharm]: http://www.jetbrains.com/pycharm
 [RubyMine]: http://www.jetbrains.com/ruby
-[Semantic Versioning]: http://semver.org/
+[Semantic Versioning]: https://semver.org/
 [sirthias]: https://github.com/sirthias
 [spec.txt]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/spec.md
 [table.md]: https://github.com/vsch/idea-multimarkdown/blob/master/test/data/performance/table.md
