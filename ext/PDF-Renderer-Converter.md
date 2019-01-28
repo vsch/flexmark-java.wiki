@@ -1,7 +1,6 @@
-flexmark-java Docx-Renderer extension
+flexmark-java PDF Renderer extension
 
 ### Overview
-
 
 The `flexmark-pdf-converter` module renders HTML to PDF using
 [Open HTML To PDF](https://github.com/danfickle/openhtmltopdf) so the full conversion requires
@@ -9,7 +8,7 @@ rendering Markdown to HTML then passing it to the PDF converter extension.
 
 ### Usage
 
-Sample application is provided 
+Sample application is provided
 [PdfConverter.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PdfConverter.java).
 
 ### Rendering non-latin character sets
@@ -126,3 +125,19 @@ pre {
 
 ```
 
+### Details 
+
+Use class `PdfConverterExtension` from artifact `flexmark-pdf-converter`.
+
+The following options are available:
+
+Defined in `PdfConverterExtension` class:
+
+| Static Field           | Default Value                            | Description                                                                 |
+|:-----------------------|:-----------------------------------------|:----------------------------------------------------------------------------|
+| DEFAULT_TEXT_DIRECTION | `(PdfRendererBuilder.TextDirection) null` | default text direction for document                                         |
+| PROTECTION_POLICY      | `(ProtectionPolicy) null`                 | document protection policy [PDF Box Documentation], [Related OpenHtmlToPdf] |
+
+
+[PDF Box Documentation]: https://pdfbox.apache.org/docs/2.0.5/javadocs/org/apache/pdfbox/pdmodel/encryption/AccessPermission.html
+[Related OpenHtmlToPdf]: https://github.com/danfickle/openhtmltopdf/issues/30
