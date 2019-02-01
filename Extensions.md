@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.40.16</version>
+    <version>0.40.18</version>
 </dependency>
 ```
 
@@ -146,7 +146,7 @@ Defined in `Parser` class:
 - `BLOCK_QUOTE_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes can interrupt list item text, else need blank line before to be included in list items
 - `BLOCK_QUOTE_INTERRUPTS_PARAGRAPH` : default `true`, when `true` block quote can interrupt a paragraph, else needs blank line before
 - `BLOCK_QUOTE_PARSER` : default `true`, when `true` parsing of block quotes is enabled
-- `BLOCK_QUOTE_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
+- `BLOCK_QUOTE_EXTEND_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
 - `BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
 - `CODE_BLOCK_INDENT` defaults to value of `LISTS_ITEM_INDENT`, allows for separate control of indented block setting from list item settings.
 - `CODE_SOFT_LINE_BREAKS` : default `false`, set to `true` to include soft line break nodes in code blocks
@@ -372,7 +372,7 @@ See: [[Translation Helper API]]
 HTML to PDF conversion is done using [Open HTML To PDF] library by `PdfConverterExtension` in
 `flexmark-pdf-converter` module.
 
-See: [[PDF Renderer Converter]] 
+See: [[PDF Renderer Converter]]
 
 [[Usage PDF Output|Usage#pdf-output]]
 
@@ -456,10 +456,34 @@ Use class `AsideExtension` from artifact `flexmark-ext-aside`.
 
 Defined in `AsideExtension` class:
 
-| Static Field           | Default Value | Description                                                                                                                                |
-|:-----------------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
-| `IGNORE_BLANK_LINE`    | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
-| `EXTEND_TO_BLANK_LINE` | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
+| Static Field                                 | Default Value | Description                                                                                                                                |
+|:---------------------------------------------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------|
+| `IGNORE_BLANK_LINE`                          | `false`       | aside block will include blank lines between aside blocks and treat them as if the blank lines are also preceded by the aside block marker |
+| `EXTEND_TO_BLANK_LINE`                       | `false`       | aside blocks extend to blank line when true. Enables more customary a la block quote parsing than commonmark strict standard               |
+| `ALLOW_LEADING_SPACE`                        | `true`        | when `true` leading spaces before `>` are allowed                                                                                          |
+| `INTERRUPTS_ITEM_PARAGRAPH`                  | `true`        | when `true` block quotes can interrupt list item text, else need blank line before to be included in list items                            |
+| `INTERRUPTS_PARAGRAPH`                       | `true`        | when `true` block quote can interrupt a paragraph, else needs blank line before                                                            |
+| `WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` | `true`        | when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces                |
+
+`AsideExtension` option keys are dynamic data keys dependent on corresponding Parser block quote
+options for their defaults. If they are not explicitly set then they will take their default
+value from the value of the corresponding block quote value (prefix `BLOCK_QUOTE_` to
+`AsideExtension` key name to get `Parser` block quote key name).
+
+:warning: This can potentially break code relying on versions of the extension before `0.40.18`
+because parsing rules can change depending on which block quote options are changed from their
+default values.
+
+To ensure independent options for aside blocks and block quotes, set aside options explicitly.
+The following will set all aside options to default values, independent from block quote
+options:
+
+    .set(EXTEND_TO_BLANK_LINE, false)
+    .set(IGNORE_BLANK_LINE, false)
+    .set(ALLOW_LEADING_SPACE, true)
+    .set(INTERRUPTS_PARAGRAPH, true)
+    .set(INTERRUPTS_ITEM_PARAGRAPH, true)
+    .set(WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH, true)
 
 ## Attributes
 
@@ -469,13 +493,12 @@ set attributes for immediately preceding sibling element during HTML rendering. 
 
 Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 
-* `ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute
-  assignment rules to nodes are changed not to allow text elements to get attributes.
+* `ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute assignment rules to nodes are
+  changed not to allow text elements to get attributes.
 
-* `USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to
-  `true` will treat `{#}` or `{.}`, without embedded spaced, as start attribute span delimiter
-  to mark start of attribute assignment to text between `{.}` or `{#}` and the matching
-  attributes element.
+* `USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to `true` will treat `{#}`
+  or `{.}`, without embedded spaced, as start attribute span delimiter to mark start of
+  attribute assignment to text between `{.}` or `{#}` and the matching attributes element.
 
 Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 
@@ -669,9 +692,9 @@ Defined in `TaskListExtension` class:
 | `FORMAT_LIST_ITEM_PLACEMENT` | `TaskListItemPlacement.AS_IS`                                                                                                                                                                 | formatting option see: [[Markdown Formatter]]                                       |
 
 * `TaskListItemCase`
-  *  `AS_IS`: no change
-  *  `LOWERCASE`: change `[X]` to `[x]`
-  *  `UPPERCASE`: change `[x]` to `[X]`
+  * `AS_IS`: no change
+  * `LOWERCASE`: change `[X]` to `[x]`
+  * `UPPERCASE`: change `[x]` to `[X]`
 
 * `TaskListItemPlacement`
   * `AS_IS`: no change
