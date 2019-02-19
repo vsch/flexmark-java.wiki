@@ -96,7 +96,7 @@ These are equivalent to `Renderer` properties of the same name. Included in `Doc
 convenience.
 
 For the `TOC_INSTRUCTION` string see
-[Docx4j GettingStarted](https://www.docx4java.org/docx4j/docx4j-3_3_0/documentation/Docx4j_GettingStarted.pdf)
+[Docx4j GettingStarted](https://www.docx4java.org/docx4j/Docx4j_GettingStarted.pdf)
 under the heading `TOC Content Control`
 
 NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will be escaped: ie.

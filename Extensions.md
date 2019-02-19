@@ -597,7 +597,7 @@ Defined in `EmojiExtension` class:
   * `EmojiImageType.UNICODE_ONLY` convert to unicode and if there is no unicode treat as invalid
     emoji shortcut
   * `EmojiImageType.UNICODE_FALLBACK_TO_IMAGE` convert to unicode and if no unicode use image.
-    emoji shortcuts using Emoji-Cheat-Sheet.com http://www.emoji-cheat-sheet.com/
+    emoji shortcuts using Emoji-Cheat-Sheet.com https://www.webfx.com/tools/emoji-cheat-sheet
 
 ## Enumerated Reference
 
@@ -923,7 +923,7 @@ Defined in `FlexmarkHtmlParser` class:
   * `ExtensionConversion.HTML` - leave HTML as is
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
-[Emoji-Cheat-Sheet.com](http://www.emoji-cheat-sheet.com/)
+[Emoji-Cheat-Sheet.com](https://www.webfx.com/tools/emoji-cheat-sheet)
 
 ## Ins
 
@@ -1152,14 +1152,15 @@ Converts simple links to youtube videos to embedded video HTML code.
 [docx4j]: https://www.docx4java.org/trac/docx4j
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
-[Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
+[Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+<!-- @IGNORE PREVIOUS: anchor -->
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
-[CommonMark]: http://commonmark.org/
+[CommonMark]: https://commonmark.org
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
-[Semantic Versioning]: http://semver.org/
+[Semantic Versioning]: https://semver.org
 

@@ -184,8 +184,8 @@ available:
 
 [Extensions.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/Extensions.java
 [flexmark-java]: https://github.com/vsch/flexmark-java
-[Github-flavoured-Markdown]: http://github.github.com/github-flavored-markdown/
-[MultiMarkdown]: http://fletcherpenney.net/multimarkdown/
+[Github-flavoured-Markdown]: https://github.github.com/github-flavored-markdown
+[MultiMarkdown]: https://fletcherpenney.net/multimarkdown
 [Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
 [pegdown]: http://pegdown.org
 [PegdownOptionsAdapter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/PegdownOptionsAdapter.java

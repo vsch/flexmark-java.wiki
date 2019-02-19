@@ -533,10 +533,10 @@ formatter module itself:
 [AutolinkNodePostProcessor]: ../blob/master/flexmark-ext-autolink/src/main/java/com/vladsch/flexmark/ext/autolink/internal/AutolinkNodePostProcessor.java
 [Include Markdown and HTML File Content]: Usage#include-markdown-and-html-file-content
 [autolink-java]: https://github.com/robinst/autolink-java
-[CommonMark]: http://commonmark.org/
+[CommonMark]: https://commonmark.org
 [commonmark.js]: https://github.com/jgm/commonmark.js
-[Emoji-Cheat-Sheet.com]: http://www.emoji-cheat-sheet.com/
+[Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Markdown]: https://daringfireball.net/projects/markdown/
-[Semantic Versioning]: http://semver.org/
+[Semantic Versioning]: https://semver.org
 

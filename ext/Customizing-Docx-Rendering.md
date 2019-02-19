@@ -101,7 +101,7 @@ anyone can notice a 1/2 pt break in a straight line.
 ## Acknowledgments
 
 The development of this module was sponsored by
-[Johner Institut GmbH](http://www.johner-institut.de/). It was needed to allow easy conversion
+[Johner Institut GmbH](https://www.johner-institut.de). It was needed to allow easy conversion
 of their internal documentation in markdown to the docx format preferred by users at large.
 
 The module uses the [docx4j] library for handling all docx manipulations.

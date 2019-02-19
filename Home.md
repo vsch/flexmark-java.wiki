@@ -130,8 +130,8 @@ adjust the parser and configure the extensions to support the features of the pa
 want to emulate.
 
 [CommonMark]: https://commonmark.org/
-[CommonMark (spec 0.27)]: http://spec.commonmark.org/0.27/
-[CommonMark (spec 0.28)]: http://spec.commonmark.org/0.28/
+[CommonMark (spec 0.27)]: https://spec.commonmark.org/0.27
+[CommonMark (spec 0.28)]: https://spec.commonmark.org/0.28
 [commonmark-java]: https://github.com/atlassian/commonmark-java
 [flexmark icon logo]: https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-icon-logo.png
 [GitHub]: https://github.com/vsch/laravel-translation-manager
@@ -156,6 +156,7 @@ want to emulate.
 [DataGrip]: https://www.jetbrains.com/datagrip
 [flexmark-java]: https://github.com/vsch/flexmark-java
 [flexmark-java on Maven]: https://search.maven.org/search?q=g:com.vladsch.flexmark
+<!-- @IGNORE PREVIOUS: link -->
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [GitHub Flavoured Markdown]: https://help.github.com/articles/basic-writing-and-formatting-syntax/
 [GitHub Issues page]: issues
