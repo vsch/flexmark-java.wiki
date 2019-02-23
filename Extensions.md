@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.40.18</version>
+    <version>0.40.20</version>
 </dependency>
 ```
 
@@ -470,7 +470,7 @@ options for their defaults. If they are not explicitly set then they will take t
 value from the value of the corresponding block quote value (prefix `BLOCK_QUOTE_` to
 `AsideExtension` key name to get `Parser` block quote key name).
 
-:warning: This can potentially break code relying on versions of the extension before `0.40.18`
+:warning: This can potentially break code relying on versions of the extension before `0.40.20`
 because parsing rules can change depending on which block quote options are changed from their
 default values.
 
