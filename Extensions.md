@@ -201,7 +201,6 @@ Defined in `Parser` class:
 - `UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters
 
 <!-- @formatter:on -->
-
 ### List Parsing Options
 
 Because list parsing is the greatest discrepancy between Markdown parser implementations. Before
@@ -249,7 +248,6 @@ There are a few ways to configure the list parsing options:
 - list item marker suffixes are not used to affect indent offset for child items: `Parser.LISTS_ITEM_CONTENT_AFTER_SUFFIX`, default `false`, set to `true` to treat the item suffix as part of the list item marker after which the content begins for indentation purposes. Gfm Task List uses the default setting.
 
 <!-- @formatter:on -->
-
 :warning: If both `LISTS_ITEM_TYPE_MISMATCH_TO_NEW_LIST` and
 `LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST` are set to true then a new list will be created if the
 item had a blank line, otherwise a sub-list is created.
@@ -275,7 +273,6 @@ item had a blank line, otherwise a sub-list is created.
 - empty ordered sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneSubItemInterruptsItemParagraph`
 
 <!-- @formatter:on -->
-
 ## Renderer
 
 Unified options handling added, existing configuration options were kept but now they modify the
@@ -345,7 +342,6 @@ Defined in `HtmlRenderer` class:
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
 
 <!-- @formatter:on -->
-
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
 set value will be used for that key. Similarly, comment affecting keys take their values from
@@ -636,7 +632,6 @@ Defined in `GfmIssuesExtension` class:
 * `GIT_HUB_ISSUE_HTML_SUFFIX` : default `""` override HTML to use as suffix for the issue text
 
 <!-- @formatter:on -->
-
 ## Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
@@ -668,7 +663,6 @@ Defined in `StrikethroughSubscriptExtension` class:
 * `SUBSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-
 ## Gfm-TaskList
 
 Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
@@ -725,7 +719,6 @@ Defined in `GfmUsersExtension` class:
 * `GIT_HUB_USER_HTML_SUFFIX` : default `"</strong>"` override HTML to use as suffix for the user name text
 
 <!-- @formatter:on -->
-
 ## GitLab Flavoured Markdown
 
 Parses and renders
@@ -780,7 +773,6 @@ Defined in `GitLabExtension` class:
 * `VIDEO_IMAGE_EXTENSIONS` : default `"mp4,m4v,mov,webm,ogv"`, extensions of video files which to render as video
 
 <!-- @formatter:on -->
-
 :information_source: to have Math and Mermaid properly rendered requires inclusion of
 [Katex](https://github.com/Khan/KaTeX) and [Mermaid](https://github.com/knsv/mermaid) scripts in
 the HTML page.
@@ -921,6 +913,41 @@ Defined in `FlexmarkHtmlParser` class:
   * `ExtensionConversion.MARKDOWN` - convert to markdown
   * `ExtensionConversion.TEXT` - convert to inner text
   * `ExtensionConversion.HTML` - leave HTML as is
+* `TYPOGRAPHIC_REPLACEMENT_MAP` option key taking a `Map<String,String>`, if not empty will be
+  used instead of the bundled map. Any typographic characters or HTML entities missing from the
+  map will be output without conversion. If you want to suppress a typographic so it is not
+  output add `""` to its mapped value.
+
+  The bundled map is filled as follows:
+
+  ```java
+  class HtmlParser {
+      static Map<String, String> specialCharsMap = new HashMap<>();
+      static {
+          specialCharsMap.put("“", "\"");
+          specialCharsMap.put("”", "\"");
+          specialCharsMap.put("&ldquo;", "\"");
+          specialCharsMap.put("&rdquo;", "\"");
+          specialCharsMap.put("‘", "'");
+          specialCharsMap.put("’", "'");
+          specialCharsMap.put("&lsquo;", "'");
+          specialCharsMap.put("&rsquo;", "'");
+          specialCharsMap.put("&apos;", "'");
+          specialCharsMap.put("«", "<<");
+          specialCharsMap.put("&laquo;", "<<");
+          specialCharsMap.put("»", ">>");
+          specialCharsMap.put("&raquo;", ">>");
+          specialCharsMap.put("…", "...");
+          specialCharsMap.put("&hellip;", "...");
+          specialCharsMap.put("–", "--");
+          specialCharsMap.put("&endash;", "--");
+          specialCharsMap.put("—", "---");
+          specialCharsMap.put("&emdash;", "---");
+      }
+  }
+  ```
+* For controlling how the converted HTML tables are rendered in markdown you can use any of the
+  `Formatter` table options since formatter is used by the HTML parser to render tables.
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](https://www.webfx.com/tools/emoji-cheat-sheet)
@@ -942,7 +969,6 @@ Defined in `InsExtension` class:
 * `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-
 ## Jekyll Tags
 
 Allows rendering of Jekyll `{% tag %}` with and without parameters.
@@ -1025,7 +1051,6 @@ Defined in `SuperscriptExtension` class:
 * `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-
 ## Tables
 
 Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
