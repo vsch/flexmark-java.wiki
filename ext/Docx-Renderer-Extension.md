@@ -41,10 +41,10 @@ Defined in `DocxRenderer` class:
 - `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
 - `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
 - `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
-- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [note on highlight colors] colors.
+- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [NOTE on Highlight Colors] colors.
 - `DOC_EMOJI_IMAGE_VERT_OFFSET` default `-0.10` , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
 - `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion.
-- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [note on highlight colors] colors.
+- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [NOTE on Highlight Colors] colors.
 - `LOCAL_HYPERLINK_MISSING_FORMAT`      default `"Missing target id: #%s"`   , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
 - `LOCAL_HYPERLINK_SUFFIX` default `""` , appends this suffix to in document hyperlink anchor
   reference. Needed in some cases for post processing.
@@ -127,5 +127,5 @@ will be rendered as a line break.
 [docx4j]: https://www.docx4java.org/trac/docx4j
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
-[note on highlight colors]: #note-on-highlight-colors
+[NOTE on Highlight Colors]: #note-on-highlight-colors
 

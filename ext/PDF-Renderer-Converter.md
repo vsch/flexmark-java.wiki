@@ -133,11 +133,23 @@ The following options are available:
 
 Defined in `PdfConverterExtension` class:
 
-| Static Field           | Default Value                            | Description                                                                 |
-|:-----------------------|:-----------------------------------------|:----------------------------------------------------------------------------|
-| DEFAULT_TEXT_DIRECTION | `(PdfRendererBuilder.TextDirection) null` | default text direction for document                                         |
-| PROTECTION_POLICY      | `(ProtectionPolicy) null`                 | document protection policy [PDF Box Documentation], [Related OpenHtmlToPdf] |
+| Static Field           | Default Value                                    | Description                                                                 |
+|:-----------------------|:-------------------------------------------------|:----------------------------------------------------------------------------|
+| DEFAULT_TEXT_DIRECTION | `(PdfRendererBuilder.TextDirection) null`        | default text direction for document                                         |
+| PROTECTION_POLICY      | `(ProtectionPolicy) null`                        | document protection policy [PDF Box Documentation], [Related OpenHtmlToPdf] |
+| DEFAULT_CSS            | default embedded CSS for improved TOC generation | [default.css]                                                               |
 
+:information_source: Default CSS is only added if
+`PdfConverterExtension.exportToPdf(OutputStream, String, String, DataHolder)` is used to provide
+options. For all other calls you need to embed the default css into your HTML string before
+exporting to PDF. You can use `PdfConverterExtension.embedCss(String html, String css)` for this
+purpose and get the contents of the default css using
+`PdfConverterExtension.DEFAULT_CSS.getFrom(null)`
 
+:information_source: If you are using the `TocExtension`, you will need to set `TocExtension.LIST_CLASS` to
+`PdfConverterExtension.DEFAULT_TOC_LIST_CLASS`
+
+[default.css]: https://github.com/vsch/flexmark-java/blob/master/flexmark-pdf-converter/src/main/resources/default.css
 [PDF Box Documentation]: https://pdfbox.apache.org/docs/2.0.5/javadocs/org/apache/pdfbox/pdmodel/encryption/AccessPermission.html
 [Related OpenHtmlToPdf]: https://github.com/danfickle/openhtmltopdf/issues/30
+

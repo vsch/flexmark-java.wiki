@@ -866,7 +866,7 @@ Defined in `FlexmarkHtmlParser` class:
 * `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
 * `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
 * `OUTPUT_ATTRIBUTES_ID`, default `true`, if `true` id attribute will be rendered in
-  [Attributes Extension](#attributes) syntax
+  [Attributes](#attributes) syntax
 * `OUTPUT_ID_ATTRIBUTE_REGEX`, default `"^user-content-(.*)"`, regex to use for processing id
   attributes, if matched then will concatenate all groups which are not empty, if result string
   is empty after trimming then no id will be generated. If value empty then no processing is
