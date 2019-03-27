@@ -195,6 +195,34 @@ Will render as:
 <h3>2.1.2. Heading 2.1.2</h3>
 ```
 
+Similarly other enumerated references can be used:
+
+```markdown
+# [#hd1] Heading 1
+
+![image-base64.png](https://github.com/vsch/MarkdownTest/raw/master/image-base64.png) {#hd1:fig:img1} 
+[#hd1:fig:img1]
+
+# [#hd1] Heading 2
+
+![image-base64.png](https://github.com/vsch/MarkdownTest/raw/master/image-base64.png) {#hd1:fig:img2} 
+[#hd1:fig:img2]
+
+[@hd1]: [#].
+[@fig]: Figure [#].
+```
+
+Will render as:
+
+```html
+<h1>1. Heading 1</h1>
+<p><img src="https://github.com/vsch/MarkdownTest/raw/master/image-base64.png" alt="image-base64.png" /><span id="hd1:fig:img1"> </span>
+Figure 1.1.</p>
+<h1>2. Heading 2</h1>
+<p><img src="https://github.com/vsch/MarkdownTest/raw/master/image-base64.png" alt="image-base64.png" /><span id="hd1:fig:img2"> </span>
+Figure 2.1.</p>
+```
+
 ### Parsing Details 
 
 Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-reference`.
