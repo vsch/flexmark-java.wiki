@@ -17,14 +17,14 @@ following sample:
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.40.34</version>
+    <version>0.42.0</version>
 </dependency>
 ```
 
 #### Building via Gradle
 
 ```shell
-compile 'com.vladsch.flexmark:flexmark-all:0.40.34'
+compile 'com.vladsch.flexmark:flexmark-all:0.42.0'
 ```
 
 #### Building with Android Studio
@@ -181,7 +181,6 @@ Source:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.Extension;
 import com.vladsch.flexmark.ast.AutoLink;
 import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
@@ -333,7 +332,6 @@ Raw content include sample is effectively:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.Extension;
 import com.vladsch.flexmark.util.ast.Document;
 import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
