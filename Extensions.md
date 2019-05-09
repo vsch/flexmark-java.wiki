@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.4</version>
+    <version>0.50.6</version>
 </dependency>
 ```
 
@@ -75,9 +75,9 @@ class SomeClass {
 
 ## Configuring Options
 
-A generic options API was added to allow easy configuration of the parser, renderer and
-extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
-defines the type of its value and a default value.
+A generic options API allows easy configuration of the parser, renderer and extensions. It
+consists of `DataKey<T>` instances defined by various components. Each data key defines the type
+of its value and a default value.
 
 The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
 being a read only container. Since the data key provides a unique identifier for the data there
@@ -665,7 +665,7 @@ Defined in `StrikethroughSubscriptExtension` class:
 <!-- @formatter:on -->
 ## Gfm-TaskList
 
-Enables list items based task lists using: `[ ]`, `[x]` or `[X]`
+Enables list items based task lists whose text begins with: `[ ]`, `[x]` or `[X]`
 
 Use class `TaskListExtension` in artifact `flexmark-ext-gfm-tasklist`.
 

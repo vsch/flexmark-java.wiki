@@ -7,9 +7,9 @@ Documentation pages on the to do list:
 * [ ] Configuration Options How To
   * [ ] Types of data holders and data keys
     * [ ] DataHolder vs DataSet
-    * [ ] Mutable/Immutable 
+    * [ ] Mutable/Immutable
     * [ ] Scoped DataSets
-    * [ ] DataKey, DynamicDefaultKey
+    * [x] DataKey, DynamicDefaultKey (obsolete)
     * [ ] Overriding existing defaults of existing keys
   * [ ] Parsers get options from builder
   * [ ] Renderers get options from builder with fallback to document node being rendered

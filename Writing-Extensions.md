@@ -21,7 +21,7 @@ source and tests to suit the new extension.
 
 Parsing proceeds in distinct steps with ability add custom processing at each step.
 
-![Flexmark Parsing](https://github.com/vsch/flexmark-java/raw/master/assets/images/flexmark-parsing.png)
+![Flexmark Parsing](../raw/master/assets/images/flexmark-parsing.png)
 
 1. Text in the source is broken up into Block nodes. Block parsers decide whether the current
    line begins a block they recognize as one they create. Any lines not claimed by some block
