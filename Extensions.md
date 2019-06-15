@@ -757,7 +757,6 @@ Defined in `GitLabExtension` class:
 * `INS_PARSER` : default `true`, enable ins parser
 * `DEL_PARSER` : default `true`, enable del parser
 * `BLOCK_QUOTE_PARSER` : default `true`, enable multi-line block quote parser
-* `NESTED_BLOCK_QUOTES` : default `true`, enable nested multi-line block quote parser
 * `INLINE_MATH_PARSER` : default `true`, enable inline math parser
 * `RENDER_BLOCK_MATH` : default `true`, enable rendering math fenced code blocks as math elements
 * `RENDER_BLOCK_MERMAID` : default `true`, enable rendering mermaid fenced code blocks as mermaid elements
