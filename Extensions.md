@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.14</version>
+    <version>0.50.18</version>
 </dependency>
 ```
 
@@ -825,12 +825,17 @@ Converts HTML to Markdown, assumes all non-application specific extensions are g
 * Gfm Task list item
 * will also handle conversion for multi-line URL images
 
-Use class `FlexmarkHtmlParser` in artifact `flexmark-html-parser`.
+This converter has an extension API to allow custom HTML tag to Markdown conversion, link URL
+replacement and options.
 
-options for output control, pass via `DataHolder` taking method `parse()` method. The following
-options are available:
+Use class `FlexmarkHtmlConverter` in artifact `flexmark-html2md-converter`.
 
-Defined in `FlexmarkHtmlParser` class:
+Use `FlexmarkHtmlConverter.builder(options).build().convert(htmlString)` to get equivalent to
+old `FlexmarkHtmlParser.parse(htmlString, options)`
+
+The following options are available:
+
+Defined in `FlexmarkHtmlConverter` class:
 
 * `BR_AS_EXTRA_BLANK_LINES` default `true`, when true `<br>` encountered after a blank line is
   already in output or current output ends in `<br>` then will insert an inline HTML `<br>` into
@@ -888,16 +893,6 @@ Defined in `FlexmarkHtmlParser` class:
   * `SKIP_LINKS` - convert links to plain text
   * `SKIP_CHAR_ESCAPE` - no escaped characters conversion
 
-  the following are available but deprecated because the same can be achieved using
-  `EXT_INLINE_...` options.
-
-  * `SKIP_INLINE_STRONG` - strong/bold
-  * `SKIP_INLINE_EMPHASIS` - emphasis/italic
-  * `SKIP_INLINE_CODE` - code
-  * `SKIP_INLINE_DEL` - del
-  * `SKIP_INLINE_INS` - ins
-  * `SKIP_INLINE_SUB` - sub
-  * `SKIP_INLINE_SUP` - sup
 * to control conversion of inline elements, default is `ExtensionConversion.MARKDOWN`
   * `EXT_INLINE_STRONG` - strong
   * `EXT_INLINE_EMPHASIS` - emphasis
@@ -912,6 +907,10 @@ Defined in `FlexmarkHtmlParser` class:
   * `ExtensionConversion.MARKDOWN` - convert to markdown
   * `ExtensionConversion.TEXT` - convert to inner text
   * `ExtensionConversion.HTML` - leave HTML as is
+* `UNWRAPPED_TAGS`, default `new String[] { "article", "address", "frameset", "section",
+  "small", "iframe", }`, defines tags whose inner html content should be rendered
+* `WRAPPED_TAGS`, default `new String[] { "kbd", "var" }`, defines tags which should render as
+  outer HTML. Inner text will be converted to markdown.
 * `TYPOGRAPHIC_REPLACEMENT_MAP` option key taking a `Map<String,String>`, if not empty will be
   used instead of the bundled map. Any typographic characters or HTML entities missing from the
   map will be output without conversion. If you want to suppress a typographic so it is not
