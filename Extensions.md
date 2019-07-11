@@ -492,6 +492,9 @@ Defined in `AttributeExtension` from artifact `flexmark-ext-attributes`
 * `ASSIGN_TEXT_ATTRIBUTES`, default `true`. When `false` attribute assignment rules to nodes are
   changed not to allow text elements to get attributes.
 
+* `FENCED_CODE_INFO_ATTRIBUTES`, default `true`. When `false` attribute assignment at end of
+  fenced code info string will be ignored.
+
 * `USE_EMPTY_IMPLICIT_AS_SPAN_DELIMITER`, default `false`. When set to `true` will treat `{#}`
   or `{.}`, without embedded spaced, as start attribute span delimiter to mark start of
   attribute assignment to text between `{.}` or `{#}` and the matching attributes element.
