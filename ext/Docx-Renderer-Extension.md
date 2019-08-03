@@ -65,17 +65,19 @@ Block element styles:
 
 <!-- @formatter:off -->
 
-- `DEFAULT_STYLE`      default `"Normal"`, style to use for the markdown element
-- `LOOSE_PARAGRAPH_STYLE`      default `"ParagraphTextBody"`, style to use for loose list type items
-- `TIGHT_PARAGRAPH_STYLE`      default `"BodyText"`, style to use for tight list type items
-- `PREFORMATTED_TEXT_STYLE`      default `"PreformattedText"`, style to use for fenced code and indented code
-- `BLOCK_QUOTE_STYLE`      default `"Quotations"`, style to use for block quotes
-- `ASIDE_BLOCK_STYLE`      default `"AsideBlock"`, style to use for aside blocks
-- `HORIZONTAL_LINE_STYLE`      default `"HorizontalLine"`, style to use for thematic breaks
-- `TABLE_CAPTION`      default `"TableCaption"`, style to use for table captions
-- `TABLE_CONTENTS`      default `"TableContents"`, style to use for table bodies
-- `TABLE_HEADING`      default `"TableHeading"`, style to use for table headings
-- `FOOTNOTE_STYLE`      default `"Footnote"`, style to use for footnote text
+- `DEFAULT_STYLE` default `"Normal"`, style to use for the markdown element
+- `LOOSE_PARAGRAPH_STYLE` default `"ParagraphTextBody"`, style to use for loose list type items
+- `TIGHT_PARAGRAPH_STYLE` default `"BodyText"`, style to use for tight list type items
+- `PREFORMATTED_TEXT_STYLE` default `"PreformattedText"`, style to use for fenced code and indented code
+- `BLOCK_QUOTE_STYLE` default `"Quotations"`, style to use for block quotes
+- `ASIDE_BLOCK_STYLE` default `"AsideBlock"`, style to use for aside blocks
+- `HORIZONTAL_LINE_STYLE` default `"HorizontalLine"`, style to use for thematic breaks
+- `TABLE_CAPTION` default `"TableCaption"`, style to use for table captions
+- `TABLE_CONTENTS` default `"TableContents"`, style to use for table bodies
+- `TABLE_HEADING` default `"TableHeading"`, style to use for table headings
+- `FOOTNOTE_STYLE` default `"Footnote"`, style to use for footnote text
+- `BULLET_LIST_STYLE` default `"BulletList"`, numbering list style to use for bullet list item paragraph
+- `NUMBERED_LIST_STYLE` default `"NumberedList"`, numbering list style to use for numbered list item paragraph
 
 <!-- @formatter:on -->
 
