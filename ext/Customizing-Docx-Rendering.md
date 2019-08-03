@@ -56,6 +56,10 @@ instructions on the best way to do this with success.
 The file was produced by running the docx conversion on the [empty.md] file, also found in the
 jar, with the default template.
 
+A sample which uses `empty.md` and `empty.xml` template to generate
+`flexmark-empty-template.docx` can be found in 
+[DocxConverterEmpty Sample]
+
 If you do create your own styles template document, it is highly recommended to run the
 `empty.md` through the conversion, using your modified template document to make sure all styles
 are present and nothing got messed up in the process.
@@ -111,4 +115,5 @@ The module uses the [docx4j] library for handling all docx manipulations.
 [DocxConverter Pegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
 [empty.md]: https://github.com/vsch/flexmark-java/blob/master/flexmark-docx-converter/src/main/resources/empty.md
 [flexmark-empty-template.docx]: https://github.com/vsch/flexmark-java/blob/master/flexmark-docx-converter/src/main/resources/flexmark-empty-template.docx
+[DocxConverterEmpty Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterEmpty.java
 

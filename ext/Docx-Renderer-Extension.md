@@ -96,8 +96,14 @@ Inline element styles:
 
 <!-- @formatter:on -->
 
-These are equivalent to `Renderer` properties of the same name. Included in `DocxRenderer` for
-convenience.
+List Element Styles
+
+Unordered lists use numbering list style named `BulletList` while ordered lists use
+`NumberedList`. If these are not present then default numbering style (id = 2) is used for
+unordered lists and default numbering style (id = 3) is used for ordered lists.
+
+The following are equivalent to `Renderer` properties of the same name. Included in
+`DocxRenderer` for convenience.
 
 For the `TOC_INSTRUCTION` string see
 [Docx4j GettingStarted](https://www.docx4java.org/docx4j/Docx4j_GettingStarted.pdf)
