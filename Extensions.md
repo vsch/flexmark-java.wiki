@@ -363,6 +363,12 @@ identifier and finally replacing the translatable text spans with translated ver
 
 See: [[Translation Helper API]]
 
+The formatter module can be used to merge multiple markdown documents into a single document
+while preserving reference resolution to references within each document, even when reference
+ids conflict between merged documents.
+
+See: [[Merge API]]
+
 ## PDF Output Module
 
 HTML to PDF conversion is done using [Open HTML To PDF] library by `PdfConverterExtension` in
