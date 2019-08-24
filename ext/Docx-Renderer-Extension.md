@@ -21,16 +21,24 @@ extension.
 #### Limited Attributes Node Handling
 
 * `.className` on paragraph elements will set the docx styleId to `className` if the style id is
-  found. This allows using specific style ids to change formatting for paragraphs.
+  found. This allows using specific style ids to change formatting for paragraphs, special
+  classes `pagebreak` and `tab` are excluded.
+* page break via `{.pagebreak}` attributes
+* tab via `{.tab}` attributes
 * Use `{style=""}` to set attributes on text or block elements. Only the following are
   processed:
   * `color` - text color
   * `background-color` - shade fill color, pattern always solid.
   * `font-family` - **not implemented**
-  * `font-size` - **not implemented**
+  * `font-size` - in pt, rounded to nearest 1/2 pt. Units `pt` is optional.
   * `font-weight` - set/clear bold (if using numeric weights then >= 550 sets bold, less clears
     it)
   * `font-style` - set/clear italic
+* inline image alignment with `{align=}`:
+  * `left` - left align, wrap text to right
+  * `right` - right align, wrap text to left
+  * `center` - center align, wrap text to left and right
+  * else no wrapping around image, image inserted into text
 
 ### Parsing Details
 
