@@ -89,7 +89,7 @@ paARaAGRaAph teEXt WiIth eEmBeEDDeED LiINK [eXaAmpLeE liINK](http://example.com)
 A translator usage example is included in the `flexmark-java-samples` module
 [TranslationSample.java]
 
-## Implementation Details 
+## Implementation Details
 
 Translation assistance is provided by `Formatter.translationRender()` methods which take the
 same arguments as `Formatter.render()` with two additional arguments: `TranslationHandler,
@@ -113,10 +113,10 @@ The difficulty in the translation process is to ensure that intermediate text wi
 results in text which will be recognized as the original markdown element which produced the
 placeholder. For this the parser is modified to recognize placeholders as valid elements.
 
-For example, HTML block element is replaces with a single `<__#_>` where `#` is the integer
+For example, HTML block element is replaces with a single `<___#_>` where `#` is the integer
 placeholder ordinal position. Normally this is not a valid HTML block tag, but for purposes of
 translation the parser will recognize it as such. Similarly, inline HTML elements are replaced
-with `<_#_>`.
+with `<__#_>` and auto-link URLs with `<____#_>`.
 
 Other caveats, include reference block element ids and their references which for proper
 markdown parsing require to have matching placeholders, otherwise they will not properly resolve
@@ -138,14 +138,21 @@ exclusion of non-translating text snippets, the following options are available 
 
 * `TRANSLATION_ID_FORMAT`, default `"_%d_"`, format used for String.format(format,
   placeholderId)` to convert an integer id into a text placeholder.
-* `TRANSLATION_HTML_BLOCK_PREFIX`, default `"_"`, characters prefixed to placeholder text to
-  distinguish an HTML block tag from the HTML inline block tag during translation formatting.
+* `TRANSLATION_HTML_BLOCK_PREFIX`, default `"__"`, characters prefixed to placeholder text to
+  distinguish an HTML block tag from the HTML inline block tags and other non-translating text
+  during translation formatting.
+* `TRANSLATION_HTML_INLINE_PREFIX`, default `"_"`, characters prefixed to placeholder text to
+  distinguish an HTML inline tag from the HTML block tags and other non-translating text
+  during translation formatting.
+* `TRANSLATION_AUTOLINK_PREFIX`, default `"_"`, characters prefixed to placeholder text to
+  distinguish an auto-link placeholder tag from the HTML block tags and other
+  non-translating text during translation formatting.
 * `TRANSLATION_EXCLUDE_PATTERN`, default `"^[^\\p{IsAlphabetic}]*$"`, pattern to exclude any
   translating strings which match the pattern. The default will exclude any which do not contain
   any unicode alphabetic character group.
-* `TRANSLATION_HTML_BLOCK_TAG_PATTERN`, default `"__(?:\\d+)_"`, parser pattern used to
+* `TRANSLATION_HTML_BLOCK_TAG_PATTERN`, default `"___(?:\\d+)_"`, parser pattern used to
   recognize HTML block tags which contain translation placeholders.
-* `TRANSLATION_HTML_INLINE_TAG_PATTERN`, default `"_(?:\\d+)_"`, parser pattern used to
+* `TRANSLATION_HTML_INLINE_TAG_PATTERN`, default `"__(?:\\d+)_"`, parser pattern used to
   recognize HTML block tags which contain translation placeholders.
 
 ### Custom Element Translation
