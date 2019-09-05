@@ -31,7 +31,7 @@ Note that this extended syntax is not supported by GitHub.
 
 :warning: Table elements must be preceded by a blank line to be processed by this extension.
 
-### Parsing Details 
+### Parsing Details
 
 Use class `TablesExtension` in artifact `flexmark-ext-gfm-tables`.
 
@@ -63,6 +63,9 @@ Defined in `TablesExtension` class:
 | `FORMAT_TABLE_INDENT_PREFIX`              | `""`                      | adds arbitrary prefix to tables in formatted output                                                                                                  |
 | `FORMAT_TABLE_MANIPULATOR`                | `TableManipulator.NULL`   | interface invoked before table is appended to formatted output. Allows table manipulation                                                            |
 | `FORMAT_CHAR_WIDTH_PROVIDER`              | `CharWidthProvider.NULL`  | interface used to provide actual characters widths so table formatting can take these into account                                                   |
+| `TRIM_CELL_WHITESPACE`                    | `true`                    | false will leave surrounding spaces as part of the cell text                                                                                         |
+| `MIN_SEPARATOR_DASHES`                    | `3`                       | minimum number of `-` or `:` characters in a table separator column                                                                                  |
+| `MULTI_LINE_ROWS`                         | `false`                   | **NOT IMPLEMENTED**                                                                                                                                  |
 
 * `DiscretionaryText`
   *  `AS_IS`: no change
