@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.38</version>
+    <version>0.50.40</version>
 </dependency>
 ```
 
@@ -142,13 +142,15 @@ Defined in `Parser` class:
 - `Parser.ASTERISK_DELIMITER_PROCESSOR` : default `true` enable asterisk delimiter inline processing.
 - `Parser.BLANK_LINES_IN_AST` default `false`, set to `true` to include blank line nodes in the AST.
 - `Parser.BLOCK_QUOTE_ALLOW_LEADING_SPACE` : default `true`, when `true` leading spaces before `>` are allowed
+- `Parser.BLOCK_QUOTE_EXTEND_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
 - `Parser.BLOCK_QUOTE_IGNORE_BLANK_LINE` : default `false`, when `true` block quotes will include blank lines between block quotes and treat them as if the blank lines are also preceded by the block quote marker
 - `Parser.BLOCK_QUOTE_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes can interrupt list item text, else need blank line before to be included in list items
 - `Parser.BLOCK_QUOTE_INTERRUPTS_PARAGRAPH` : default `true`, when `true` block quote can interrupt a paragraph, else needs blank line before
 - `Parser.BLOCK_QUOTE_PARSER` : default `true`, when `true` parsing of block quotes is enabled
-- `Parser.BLOCK_QUOTE_EXTEND_TO_BLANK_LINE` : default `false`, when `true` block quotes extend to next blank line. Enables more customary block quote parsing than commonmark strict standard
 - `Parser.BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
-- `Parser.CODE_BLOCK_INDENT` defaults to value of `LISTS_ITEM_INDENT`, allows for separate control of indented block setting from list item settings.
+- `Parser.CODE_BLOCK_INDENT`, default `Parser.LISTS_ITEM_INDENT`, setting which determines how many leading spaces will treat the following text as an indented block.
+
+  :information_source: In parsers, use `state.getParsing().CODE_BLOCK_INDENT` to ensure that all parsers have the same setting. `Parsing` copies the setting from options on creation so having this option changed after parsing phase has started will have no effect.
 - `Parser.CODE_SOFT_LINE_BREAKS` : default `false`, set to `true` to include soft line break nodes in code blocks
 - `Parser.CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `Parser.CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
@@ -164,56 +166,84 @@ Defined in `Parser` class:
 - `Parser.HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `Parser.HEADING_PARSER` : default `true` enable parsing of headings
 - `Parser.HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
-- `Parser.HTML_BLOCK_DEEP_PARSER` default `false` - enable deep HTML block parsing
+- `Parser.HTML_BLOCK_COMMENT_ONLY_FULL_LINE` : default `false`, when `true` will allow embedded HTML comments to interrupt paragraphs.
 - `Parser.HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default `true`, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
 - `Parser.HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when `true` Blank line interrupts HTML block when not in raw tag, otherwise only when closed
 - `Parser.HTML_BLOCK_DEEP_PARSE_FIRST_OPEN_TAG_ON_ONE_LINE` default `false`, when `true` do not parse open tags unless they are contained on one line.
 - `Parser.HTML_BLOCK_DEEP_PARSE_INDENTED_CODE_INTERRUPTS` default `false`, when `true` Indented code can interrupt HTML block without a preceding blank line.
 - `Parser.HTML_BLOCK_DEEP_PARSE_MARKDOWN_INTERRUPTS_CLOSED` default `false`, when `true` Other markdown elements can interrupt a closed HTML block without an intervening blank line
 - `Parser.HTML_BLOCK_DEEP_PARSE_NON_BLOCK` default `true`, parse non-block tags inside HTML blocks
+- `Parser.HTML_BLOCK_DEEP_PARSER` default `false` - enable deep HTML block parsing
 - `Parser.HTML_BLOCK_PARSER` : default `true` enable parsing of html blocks
 - `Parser.HTML_BLOCK_START_ONLY_ON_BLOCK_TAGS`, default for deep html parser is `true` and regular parser `false`, but you can set your desired specific value and override the default. When `true` will not start an HTML block on a non-block tag, when `false` any tag will start an HTML block.
 - `Parser.HTML_BLOCK_TAGS`, default list: `address`, `article`, `aside`, `base`, `basefont`, `blockquote`, `body`, `caption`, `center`, `col`, `colgroup`, `dd`, `details`, `dialog`, `dir`, `div`, `dl`, `dt`, `fieldset`, `figcaption`, `figure`, `footer`, `form`, `frame`, `frameset`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `head`, `header`, `hr`, `html`, `iframe`, `legend`, `li`, `link`, `main`, `math`, `menu`, `menuitem`, `meta`, `nav`, `noframes`, `ol`, `optgroup`, `option`, `p`, `param`, `section`, `source`, `summary`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `title`, `tr`, `track`, `ul`, sets the HTML block tags
 - `Parser.HTML_COMMENT_BLOCKS_INTERRUPT_PARAGRAPH` : default `true` enables HTML comments to interrupt paragraphs, otherwise comment to be interpreted as HTML blocks need a blank line before.
+- `Parser.HTML_FOR_TRANSLATOR` : default `false`, when `true` the parser is modified to allow translator placeholders to be recognized
 - `Parser.INDENTED_CODE_BLOCK_PARSER` : default `true` enable parsing of indented code block
 - `Parser.INDENTED_CODE_NO_TRAILING_BLANK_LINES` : default `true` enable removing trailing blank lines from indented code blocks
 - `Parser.INLINE_DELIMITER_DIRECTIONAL_PUNCTUATIONS` default `false`, set to `true` to use delimiter parsing rules that take bracket open/close into account
 - `Parser.INTELLIJ_DUMMY_IDENTIFIER` : default `false` add `'\u001f'` to all parse patterns as an allowable character, used by plugin to allow for IntelliJ completion location marker
+- `Parser.LINKS_ALLOW_MATCHED_PARENTHESES` : default `true`, when `false` uses spec 0.27 rules for link addresses and does not resolve matched `()`
 - `Parser.LIST_BLOCK_PARSER` : default `true` enable parsing of lists
-- `Parser.LISTS_ITEM_PREFIX_CHARS` : default `"*-+"`, specify which characters mark a list item
 - `Parser.LIST_REMOVE_EMPTY_ITEMS`, default `false`. If `true` then empty list items or list items which only contain a `BlankLine` node are removed from the output.
+- `Parser.LISTS_END_ON_DOUBLE_BLANK` : default `false`, when `true` lists are terminated by a double blank line as per spec 0.27 rules.
+- `Parser.LISTS_ITEM_PREFIX_CHARS` : default `"*-+"`, specify which characters mark a list item
+- `Parser.LISTS_LOOSE_WHEN_CONTAINS_BLANK_LINE` : default `false`, when `true` a list item which contains a blank line will be considered a loose list item.
+- `Parser.LISTS_LOOSE_WHEN_LAST_ITEM_PREV_HAS_TRAILING_BLANK_LINE` : default `false`, when `true` will consider a list with last item followed by blank line as a loose list.
 - `Parser.MATCH_CLOSING_FENCE_CHARACTERS` : default `true` whether the closing fence character has to match opening character, when false then back ticks can open and tildes close and vice versa. The number of characters in the opener and close still have to be the same.
 - `Parser.MATCH_NESTED_LINK_REFS_FIRST` : default `true` custom link ref processors that take tested `[]` have priority over ones that do not. ie. `[[^f]][test]` is a wiki link with `^f` as page ref followed by ref link `test` when this option is true. IF false then the same would be a ref link `test` with a footnote `^f` refernce for text
-- `Parser.PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values
 - `Parser.PARSE_INNER_HTML_COMMENTS` : default `false` when `true` will parse inner HTML comments in HTML blocks
 - `Parser.PARSE_JEKYLL_MACROS_IN_URLS` default `false`, set to `true` to allow any characters to appear between `{{` and `}}` in URLs, including spaces, pipes and backslashes
 - `Parser.PARSE_MULTI_LINE_IMAGE_URLS` : default `false` allows parsing of multi line urls:
+- `Parser.PARSER_EMULATION_PROFILE` default `ParserEmulationProfile.COMMONMARK`, set to desired one of the `ParserEmulationProfile` values
+- `Parser.REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
 - `Parser.REFERENCES_KEEP` : default `KeepType.FIRST` which duplicates to keep.
 - `Parser.REFERENCES` : default new repository repository for document's reference definitions
-- `Parser.REFERENCE_PARAGRAPH_PRE_PROCESSOR` : default `true` enable parsing of reference definitions
 - `Parser.SPACE_IN_LINK_ELEMENTS` default `false`, set to `true` to allow whitespace between `![]` or `[]` and `()` of links or images.
 - `Parser.SPACE_IN_LINK_URLS` : default `false` will accept spaces in link address as long as they are not followed by `"`
 - `Parser.STRONG_EMPHASIS_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `Parser.STRONG_EMPHASIS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
+- `Parser.STRONG_WRAPS_EMPHASIS` : default `false`, when `true` uses spec 0.27 rules for emphasis/strong resolution
 - `Parser.THEMATIC_BREAK_PARSER` : default `true` enable parsing of thematic breaks
 - `Parser.THEMATIC_BREAK_RELAXED_START` : default `true` enable parsing of thematic breaks which are not preceded by a blank line
 - `Parser.TRACK_DOCUMENT_LINES` default `false`. When `true` document lines are tracked in the document's `lineSegments` list and offset to line method can be used to get the 0-based line number for the given offset. When `false` these functions compute the line number by counting EOL sequences before the offset.
 - `Parser.UNDERSCORE_DELIMITER_PROCESSOR` : default `true` whether to process underscore delimiters
-
-- `Parser.HTML_FOR_TRANSLATOR` : default `false`, when `true` the parser is modified to allow translator placeholders to be recognized
-- `Parser.WWW_AUTO_LINK_ELEMENT` : default `false`, when `true` `www.` prefix is recognized as an auto-link prefix
 - `Parser.USE_HARDCODED_LINK_ADDRESS_PARSER` : default `true`, when `false` uses regex for link address parsing, which causes `StackOverflowError` for long URLs
-- `Parser.STRONG_WRAPS_EMPHASIS` : default `false`, when `true` uses spec 0.27 rules for emphasis/strong resolution
-- `Parser.LINKS_ALLOW_MATCHED_PARENTHESES` : default `true`, when `false` uses spec 0.27 rules for link addresses and does not resolve matched `()`
-- `Parser.HTML_BLOCK_COMMENT_ONLY_FULL_LINE` : default `false`, when `true` will allow embedded HTML comments to interrupt paragraphs.
-- `Parser.LISTS_LOOSE_WHEN_LAST_ITEM_PREV_HAS_TRAILING_BLANK_LINE` : default `false`, when `true` will consider a list with last item followed by blank line as a loose list.
-- `Parser.LISTS_LOOSE_WHEN_CONTAINS_BLANK_LINE` : default `false`, when `true` a list item which contains a blank line will be considered a loose list item.
-- `Parser.LISTS_END_ON_DOUBLE_BLANK` : default `false`, when `true` lists are terminated by a double blank line as per spec 0.27 rules.
-- `Parser.CODE_BLOCK_INDENT`, default `Parser.LISTS_ITEM_INDENT`, setting which determines how many leading spaces will treat the following text as an indented block.
 
-  :information_source: In parsers, use `state.getParsing().CODE_BLOCK_INDENT` to ensure that all parsers have the same setting. `Parsing` copies the setting from options on creation so having this option changed after parsing phase has started will have no effect.
+- `Parser.WWW_AUTO_LINK_ELEMENT` : default `false`, when `true` `www.` prefix is recognized as an auto-link prefix
 
 <!-- @formatter:on -->
+
+:information_source: `Parser.USE_HARDCODED_LINK_ADDRESS_PARSER` set to `true` is the default
+because the regex based parsing requires much more stack space and will cause
+`StackOverflowError` error when attempting to parse link URLs larger than about 1.5k characters.
+This option is available only for backwards compatibility and in case someone customizes the
+regex for parsing. Performance of the hard-coded parser is on par with the regex one while
+requiring no stack space for parsing.
+
+|              Test               |   Regex Parser | Hardcoded Parser |    Options    |
+|---------------------------------|---------------:|-----------------:|---------------|
+| emphasisClosersWithNoOpeners    |         205 ms |           221 ms | Default       |
+| emphasisOpenersWithNoClosers    |         162 ms |           170 ms | Default       |
+| linkClosersWithNoOpeners        |          61 ms |            65 ms | Default       |
+| linkOpenersAndEmphasisClosers   |         277 ms |           286 ms | Default       |
+| linkOpenersWithNoClosers        |          87 ms |            89 ms | Default       |
+| StackOverflow longImageLinkTest |         136 ms |           738 ms | Default       |
+| longLinkTest                    |          77 ms |            63 ms | Default       |
+| mismatchedOpenersAndClosers     |         264 ms |           342 ms | Default       |
+| nestedBrackets                  |          85 ms |            72 ms | Default       |
+| nestedStrongEmphasis            |           8 ms |             6 ms | Default       |
+| emphasisClosersWithNoOpeners    |         173 ms |           113 ms | Space in URLs |
+| emphasisOpenersWithNoClosers    |         163 ms |           123 ms | Space in URLs |
+| linkClosersWithNoOpeners        |          55 ms |            56 ms | Space in URLs |
+| linkOpenersAndEmphasisClosers   |         216 ms |           229 ms | Space in URLs |
+| linkOpenersWithNoClosers        |          85 ms |            85 ms | Space in URLs |
+| longImageLinkTest               | Stack Overflow |           684 ms | Space in URLs |
+| longLinkTest                    | Stack Overflow |            71 ms | Space in URLs |
+| mismatchedOpenersAndClosers     |         214 ms |           327 ms | Space in URLs |
+| nestedBrackets                  |          55 ms |            79 ms | Space in URLs |
+| nestedStrongEmphasis            |           5 ms |             6 ms | Space in URLs |
+
 ### List Parsing Options
 
 Because list parsing is the greatest discrepancy between Markdown parser implementations. Before
