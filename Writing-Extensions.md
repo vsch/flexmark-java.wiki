@@ -17,6 +17,11 @@ they live in separate artifacts, so additional dependencies need to be added as 
 The best way to create an extension is to start with a copy of an existing one and modify the
 source and tests to suit the new extension.
 
+:information_source: Thanks to [Alex Karezin](mailto:javadiagrams@gmail.com) for setting up
+[Flexmark Architecture and Dependencies Diagrams](https://sourcespy.com/github/flexmark/) and
+<https://sourcespy.com>. You can now get an overview of module dependencies with ability to
+drill down to packages and classes, updated from the repository sources. :thumbsup:
+
 ### Parsing Process
 
 Parsing proceeds in distinct steps with ability add custom processing at each step.
@@ -30,10 +35,10 @@ Parsing proceeds in distinct steps with ability add custom processing at each st
    A block parser can claim lines currently accumulated by the paragraph parser with the ability
    to replace it as the currently active parser.
 
-2. Paragraph blocks are processed to remove leading **lines** that should not be processed
-   as text. For example link references are processed and removed from the paragraphs. **Only
-   full lines** should be processed at this step. Partial removal of text should be done at the
-   next step.
+2. Paragraph blocks are processed to remove leading **lines** that should not be processed as
+   text. For example link references are processed and removed from the paragraphs. **Only full
+   lines** should be processed at this step. Partial removal of text should be done at the next
+   step.
 
    The inline parser instance is available to blocks at this time to allow them to use the API
    to help process the text. Processors that require inline processing of their contents should
