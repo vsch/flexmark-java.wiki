@@ -145,12 +145,7 @@ public class VisitorSample {
     // example of visitor for a node or nodes, just add VisitHandlers<> to the list
     // any node type not handled by the visitor will default to visiting its children
     NodeVisitor visitor = new NodeVisitor(
-            new VisitHandler<Text>(Text.class, new Visitor<Text>() {
-                @Override
-                public void visit(Text text) {
-                    VisitorSample.this.visit(text);
-                }
-            })
+            new VisitHandler<Text>(Text.class, this::visit)
     );
 
     public void visit(Text text) {
@@ -195,7 +190,7 @@ import com.vladsch.flexmark.util.html.Attributes;
 import com.vladsch.flexmark.util.data.MutableDataHolder;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 
-import java.util.Arrays;
+import java.util.Arrays;import java.util.Collections;
 
 public class AttributeProviderSample {
     static class SampleExtension implements HtmlRenderer.HtmlRendererExtension {
@@ -236,7 +231,7 @@ public class AttributeProviderSample {
 
     static String commonMark(String markdown) {
         MutableDataHolder options = new MutableDataSet();
-        options.set(Parser.EXTENSIONS, Arrays.asList(new Extension[] { AutolinkExtension.create(), SampleExtension.create() }));
+        options.set(Parser.EXTENSIONS, Collections.singletonList(new Extension[] { AutolinkExtension.create(), SampleExtension.create() }));
 
         // change soft break to hard break
         options.set(HtmlRenderer.SOFT_BREAK, "<br/>");
@@ -332,17 +327,16 @@ Raw content include sample is effectively:
 ```java
 package com.vladsch.flexmark.samples;
 
-import com.vladsch.flexmark.util.ast.Document;
-import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
 import com.vladsch.flexmark.ext.jekyll.tag.JekyllTag;
 import com.vladsch.flexmark.ext.jekyll.tag.JekyllTagExtension;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.util.ast.Document;
 import com.vladsch.flexmark.util.data.MutableDataHolder;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -350,7 +344,7 @@ import java.util.Map;
 public class JekyllIncludeFileSample {
     static String commonMark(String markdown, Map<String, String> included) {
         MutableDataHolder options = new MutableDataSet();
-        options.set(Parser.EXTENSIONS, Arrays.asList(new Extension[] { AutolinkExtension.create(), JekyllTagExtension.create() }));
+        options.set(Parser.EXTENSIONS, Collections.singletonList(new Extension[] { AutolinkExtension.create(), JekyllTagExtension.create() }));
 
         // change soft break to hard break
         options.set(HtmlRenderer.SOFT_BREAK, "<br/>");
@@ -358,46 +352,42 @@ public class JekyllIncludeFileSample {
         Parser parser = Parser.builder(options).build();
         HtmlRenderer renderer = HtmlRenderer.builder(options).build();
 
-        Node document = parser.parse(markdown);
+        Document document = parser.parse(markdown);
 
         // see if document has includes
-        if (document instanceof Document) {
-            Document doc = (Document) document;
-            if (doc.contains(JekyllTagExtension.TAG_LIST)) {
-                List<JekyllTag> tagList = JekyllTagExtension.TAG_LIST.getFrom(doc);
-                Map<String, String> includeHtmlMap = new HashMap<String, String>();
+        Document doc = document;
+        if (doc.contains(JekyllTagExtension.TAG_LIST)) {
+            List<JekyllTag> tagList = JekyllTagExtension.TAG_LIST.getFrom(doc);
+            Map<String, String> includeHtmlMap = new HashMap<String, String>();
 
-                for (JekyllTag tag : tagList) {
-                    String includeFile = tag.getParameters().toString();
-                    if (tag.getTag().equals("include") && !includeFile.isEmpty() && !includeHtmlMap.containsKey(includeFile)) {
-                        // see if it exists
-                        if (included.containsKey(includeFile)) {
-                            // have the file
-                            String text = included.get(includeFile);
+            for (JekyllTag tag : tagList) {
+                String includeFile = tag.getParameters().toString();
+                if (tag.getTag().equals("include") && !includeFile.isEmpty() && !includeHtmlMap.containsKey(includeFile)) {
+                    // see if it exists
+                    if (included.containsKey(includeFile)) {
+                        // have the file
+                        String text = included.get(includeFile);
 
-                            if (includeFile.endsWith(".md")) {
-                                Node includeDoc = parser.parse(text);
-                                String includeHtml = renderer.render(includeDoc);
-                                includeHtmlMap.put(includeFile, includeHtml);
+                        if (includeFile.endsWith(".md")) {
+                            Document includeDoc = parser.parse(text);
+                            String includeHtml = renderer.render(includeDoc);
+                            includeHtmlMap.put(includeFile, includeHtml);
 
-                                if (includeDoc instanceof Document) {
-                                    // copy any definition of reference elements from included file to our document
-                                    parser.transferReferences(doc, (Document) includeDoc);
-                                }
-                            } else {
-                                includeHtmlMap.put(includeFile, text);
-                            }
+                            // copy any definition of reference elements from included file to our document
+                            parser.transferReferences(doc, includeDoc);
+                        } else {
+                            includeHtmlMap.put(includeFile, text);
                         }
                     }
+                }
 
-                    if (!includeHtmlMap.isEmpty()) {
-                        doc.set(JekyllTagExtension.INCLUDED_HTML, includeHtmlMap);
-                    }
+                if (!includeHtmlMap.isEmpty()) {
+                    doc.set(JekyllTagExtension.INCLUDED_HTML, includeHtmlMap);
                 }
             }
         }
 
-        final String html = renderer.render(document);
+        String html = renderer.render(document);
         return html;
     }
 

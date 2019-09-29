@@ -445,13 +445,8 @@ tag is handled automatically:
 
 ```java
 class CustomNodeRenderer implements NodeRenderer {
-    public void render(final BlockQuote node, final NodeRendererContext context, final HtmlWriter html) {
-        html.withAttr().tagIndent("blockquote", new Runnable() {
-            @Override
-            public void run() {
-                context.renderChildren(node);
-            }
-        });
+    public void render(BlockQuote node, NodeRendererContext context, HtmlWriter html) {
+        html.withAttr().tagIndent("blockquote", (Runnable)()-> context.renderChildren(node));
     }
 }
 ```
