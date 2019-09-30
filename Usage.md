@@ -152,7 +152,7 @@ public class VisitorSample {
     );
 
     public void visit(Text text) {
-        // This is called for all Text nodes. Override other visit methods for other node types.
+        // This is called for all Text nodes. Override other visit handlers for other node types.
         wordCount += text.getChars().unescape().split("\\W+").length;
 
         // Descending into children
