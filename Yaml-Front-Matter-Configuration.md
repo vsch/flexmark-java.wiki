@@ -84,19 +84,15 @@ documents from your configured defaults.
     - module:
       - option: ...  
   ```
-
 * [ ] Add: YAML configuration option and handling by core modules in a generic reusable way so
       modules can easily use core functionality.
-
 * [ ] Add: quick YAML pre-parser for stream, chars to allow quickly to determine if need new
       options based on configuration.
-
 * [ ] Add: yaml configuration filtering
   * `DataSet YamlConfigFilter(String module, DataSet options)` module is the module name in the
     configuration and options contains all options set in the yaml configuration. Return
     configuration you want to use or null if no mods to configuration for this module should be
     used.
-
 * [ ] spec-example configuration:
   * section to language and ast position information so these can be properly mapped in markdown
     nav. If not provided default to 1-Markdown, 2-Html, 3-Ast for 1.
