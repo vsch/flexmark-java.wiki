@@ -9,7 +9,8 @@ opposed to having the options/extensions hard coded. This feature is available s
 version 0.6.0 and requires minimal collaboration with user code to enable this powerful feature.
 
 Using YAML front matter configurator makes preserving markdown content easier since the file
-defines the parsing and rendering options to arrive at the intended result.
+defines the parsing and rendering options expected by the document in order to properly parse
+and render its contents.
 
 Set `Parser.FLEXMARK_YAML_CONFIGURATOR` to `true` to enable YAML configuration.
 
@@ -27,17 +28,44 @@ documents from your configured defaults.
 
 * [ ] configuration with applicable extension/module
   * core modules:
-    * Parser options: `parser`
-    * HtmlRender options: `html`
-    * Formatter render options: `formatter`
+    * [ ] Parser options: `parser`
+    * [ ] HtmlRender options: `html`
+    * [ ] Formatter render options: `formatter`
   * converters:
-    * docx converter options: `docx`
-    * PDF converter options: `pdf`
-    * html2md converter options: `html2md`
-    * Jira converter options: `jira`
-    * YouTrack converter options: `youtrack`
-  * pegdown profile options: `pegdown`
-  * module name without `flexmark-ext-` prefix
+    * [ ] docx converter options: `docx`
+    * [ ] PDF converter options: `pdf`
+    * [ ] html2md converter options: `html2md`
+    * [ ] Jira converter options: `jira`
+    * [ ] YouTrack converter options: `youtrack`
+  * [ ] pegdown profile options: `pegdown`
+  * extension without `flexmark-ext-` prefix
+    * [ ] `abbreviation`
+    * [ ] `admonition`
+    * [ ] `anchorlink`
+    * [ ] `aside`
+    * [ ] `attributes`
+    * [ ] `autolink`
+    * [ ] `definition`
+    * [ ] `emoji`
+    * [ ] `enumerated-reference`
+    * [ ] `escaped-character`
+    * [ ] `footnotes`
+    * [ ] `gfm-issues`
+    * [ ] `gfm-strikethrough`
+    * [ ] `gfm-tasklist`
+    * [ ] `gfm-users`
+    * [ ] `gitlab`
+    * [ ] `ins`
+    * [ ] `jekyll-tag`
+    * [ ] `macros`
+    * [ ] `media-tags`
+    * [ ] `spec-example`
+    * [ ] `superscript`
+    * [ ] `tables`
+    * [ ] `toc`
+    * [ ] `typographic`
+    * [ ] `wikilink`
+    * [ ] `youtube-embedded`
   * each one can have a map of options as provided by extension yaml configuration support
     function `Map<String, YamlOption> getYamlOptionsMap()`
     * `getYamlOptionsMap()` returns only those values which can be set by:
@@ -53,42 +81,8 @@ documents from your configured defaults.
 
   ```yaml
   flexmark:
-    - parser:
-    - html:
-    - docx:
-    - formatter:
-    - html2md:
-    - jira:
-    - pdf:
-    - profile:
-    - youtrack:
-    - abbreviation:
-    - admonition:
-    - anchorlink:
-    - aside:
-    - attributes:
-    - autolink:
-    - definition:
-    - emoji:
-    - enumerated-reference:
-    - escaped-character:
-    - footnotes:
-    - gfm-issues:
-    - gfm-strikethrough:
-    - gfm-tasklist:
-    - gfm-users:
-    - gitlab:
-    - ins:
-    - jekyll-tag:
-    - macros:
-    - media-tags:
-    - spec-example:
-    - superscript:
-    - tables:
-    - toc:
-    - typographic:
-    - wikilink:
-    - youtube-embedded:
+    - module:
+      - option: ...  
   ```
 
 * [ ] Add: YAML configuration option and handling by core modules in a generic reusable way so
