@@ -126,7 +126,7 @@ public class ComboCustomSpecTest extends ComboSpecTestCase {
 
     @Override
     protected DataHolder options(String optionSet) {
-        return optionsSet(optionSet);
+        return optionsMap.get(optionSet);
     }
 }
 ```
