@@ -200,7 +200,7 @@ elements in [CoreNodeFormatter.java] or extensions:
 [AbbreviationNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-abbreviation/src/main/java/com/vladsch/flexmark/ext/abbreviation/internal/AbbreviationNodeFormatter.java
 [AdmonitionNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-admonition/src/main/java/com/vladsch/flexmark/ext/admonition/internal/AdmonitionNodeFormatter.java
 [AttributesNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-attributes/src/main/java/com/vladsch/flexmark/ext/attributes/internal/AttributesNodeFormatter.java
-[CoreNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-formatter/src/main/java/com/vladsch/flexmark/formatter/internal/CoreNodeFormatter.java
+[CoreNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark/src/main/java/com/vladsch/flexmark/formatter/internal/CoreNodeFormatter.java
 [EmojiNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-emoji/src/main/java/com/vladsch/flexmark/ext/emoji/internal/EmojiNodeFormatter.java
 [EnumeratedReferenceNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-enumerated-reference/src/main/java/com/vladsch/flexmark/ext/enumerated/reference/internal/EnumeratedReferenceNodeFormatter.java
 [FootnoteNodeFormatter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-ext-footnotes/src/main/java/com/vladsch/flexmark/ext/footnotes/internal/FootnoteNodeFormatter.java
