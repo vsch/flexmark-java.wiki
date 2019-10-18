@@ -1,5 +1,8 @@
-Formatter module doubles as a merge renderer to combine multiple markdown documents into a
+Formatter doubles as a merge renderer to combine multiple markdown documents into a
 single document while trying to preserve reference resolution within each document.
+
+:information_source: in versions prior to 0.60.0 formatter functionality was implemented in
+`flexmark-formatter` module and required an additional dependency.
 
 This is done by adding a numeric sequence to any references which create a conflict definition
 between documents.

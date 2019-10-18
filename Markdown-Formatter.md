@@ -1,6 +1,9 @@
-The `flexmark-formatter` module renders the AST as markdown with various formatting options to
-clean up and make the source consistent. This also comes with an API to allow extensions to
-provide formatting options and handle rendering of markdown for custom nodes.
+Formatter renders the AST as markdown with various formatting options to clean up and
+make the source consistent. This also comes with an API to allow extensions to provide
+formatting options and handle rendering of markdown for custom nodes.
+
+:information_source: in versions prior to 0.60.0 formatter functionality was implemented in
+`flexmark-formatter` module and required an additional dependency.
 
 The formatter module also implements an API for implementing markdown document translation to
 another language described in [[Translation Helper API]]

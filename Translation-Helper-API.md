@@ -1,6 +1,9 @@
-Formatter module doubles as a translation helper to assist in extracting translatable text spans
+Formatter doubles as a translation helper to assist in extracting translatable text spans
 from the document and replacing non-translating text with identifiers so that they are not
 changed by the translation.
+
+:information_source: in versions prior to 0.60.0 formatter functionality was implemented in
+`flexmark-formatter` module and required an additional dependency.
 
 The assumption for the process and format of the extracted text is that the translation process
 will not change the markup elements consisting of `*~()[]{}<>#` characters. Non-translating text

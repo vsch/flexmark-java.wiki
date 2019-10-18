@@ -2,10 +2,10 @@
 
 ### Contents
 - [Configuring Options](#configuring-options)
-- [Parser](#parser)
-    - [List Parsing Options](#list-parsing-options)
-- [Renderer](#renderer)
-- [Formatting Module](#formatting-module)
+- [Core](#core)
+    - [Parser](#parser)
+    - [Renderer](#renderer)
+    - [Formatter](#formatter)
 - [PDF Output Module](#pdf-output-module)
 - [Available Extensions](#available-extensions)
 - [Abbreviation](#abbreviation)
@@ -42,9 +42,10 @@
 - [YouTube Embedded Link Transformer](#youtube-embedded-link-transformer)
 
 
-Extensions need to extend the parser, or the HTML renderer, or both. To use an extension, the
-builder objects can be configured with a list of extensions. Because extensions are optional,
-they live in separate artifacts, so additional dependencies need to be added as well.
+Extensions need to extend the parser, HTML renderer, formatter, or any combination of these. To
+use an extension, the builder objects can be configured with a list of extensions. Because
+extensions are optional, they live in separate artifacts, requiring additional dependencies to
+be added to the project.
 
 Let's look at how to enable tables from GitHub Flavored Markdown or MultiMarkdown, which ever
 your prefer. First, add all modules as a dependency (see [Maven Central] for individual
@@ -54,7 +55,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.40</version>
+    <version>0.50.42</version>
 </dependency>
 ```
 
@@ -127,7 +128,12 @@ By convention, data keys are defined in the extension class and in the case of t
 Data keys are described in their respective extension classes and in `Parser` and
 `HtmlRenderer`.
 
-## Parser
+## Core
+
+Core implements parser, Html renderer and formatter functionality for CommonMark markdown
+elements.
+
+### Parser
 
 Unified options handling added which are also used to selectively disable loading of core
 parsers and processors.
@@ -244,7 +250,7 @@ requiring no stack space for parsing.
 | nestedBrackets                  |          55 ms |            79 ms | Space in URLs |
 | nestedStrongEmphasis            |           5 ms |             6 ms | Space in URLs |
 
-### List Parsing Options
+#### List Parsing Options
 
 Because list parsing is the greatest discrepancy between Markdown parser implementations. Before
 CommonMark there was no hard specification for parsing lists and every implementation took
@@ -266,7 +272,7 @@ There are a few ways to configure the list parsing options:
    `MutableDataHolder.setFrom(MutableDataSetter)`
 4. first via individual keys
 
-#### List Item Options
+##### List Item Options
 
 <!-- @formatter:off -->
 
@@ -299,7 +305,7 @@ There are a few ways to configure the list parsing options:
 `LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST` are set to true then a new list will be created if the
 item had a blank line, otherwise a sub-list is created.
 
-#### List Item Paragraph Interruption Options
+##### List Item Paragraph Interruption Options
 
 <!-- @formatter:off -->
 
@@ -320,7 +326,7 @@ item had a blank line, otherwise a sub-list is created.
 - empty ordered sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneSubItemInterruptsItemParagraph`
 
 <!-- @formatter:on -->
-## Renderer
+### Renderer
 
 Unified options handling added, existing configuration options were kept but now they modify the
 corresponding unified option.
@@ -396,25 +402,28 @@ the non-comment counterpart. If you want to exclude comments from being affected
 or escaping then you need to set the corresponding comment key to `false` and set the
 non-comment key to `true`.
 
-## Formatting Module
+### Formatter
 
 Formatter renders the AST as markdown with various formatting options to clean up and make the
 source consistent and possibly convert from one indentation rule set to another. Formatter API
 allows extensions to provide and handle formatting options for custom nodes.
 
+:information_source: in versions prior to 0.60.0 formatter functionality was implemented in
+`flexmark-formatter` module and required an additional dependency.
+
 See: [[Markdown Formatter]]
 
-The formatter module can also be used to help translate the markdown document to another
-language by extracting translatable strings, replacing non-translatable strings with an
-identifier and finally replacing the translatable text spans with translated versions.
+Formatter can also be used to help translate the markdown document to another language by
+extracting translatable strings, replacing non-translatable strings with an identifier and
+finally replacing the translatable text spans with translated versions.
 
 See: [[Translation Helper API]]
 
-The formatter module can be used to merge multiple markdown documents into a single document
-while preserving reference resolution to references within each document, even when reference
-ids conflict between merged documents.
+Formatter can be used to merge multiple markdown documents into a single document while
+preserving reference resolution to references within each document, even when reference ids
+conflict between merged documents.
 
-See: [[Merge API]]
+See: [[Markdown Merge API]]
 
 ## PDF Output Module
 
