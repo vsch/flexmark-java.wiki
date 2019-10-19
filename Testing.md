@@ -108,25 +108,45 @@ on the line.
 
 The best way to create a test for an extension is to start with a copy of an existing one and
 modify the markdown source for the extension, deleting the expected HTML and AST text but
-leaving the `.` separator lines. Running the `FullSpecTestCase` derived test will create a full
-spec file with all section filled in with actual results. These should be validated then copied
-to the spec file.
-
-The options are passed to the test class `options(String optionSet)` method with a `DataHolder`
-return value which will be used to run the example for which this option was provided.
+leaving the `.` separator lines. Running the `RendererSpecTest` derived test will create a
+full spec file with all section filled in with actual results. These should be validated then
+copied to the spec file.
 
 ```java
-public class ComboCustomSpecTest extends ComboSpecTestCase {
+import com.vladsch.flexmark.ext.typographic.TypographicExtension;
+import com.vladsch.flexmark.parser.Parser;
+import com.vladsch.flexmark.util.data.DataHolder;
+import com.vladsch.flexmark.util.data.MutableDataSet;
+
+import java.util.Arrays;
+import java.util.Collections;
+
+public class ComboCustomSpecTest extends RendererSpecTest {
+    private static final String SPEC_RESOURCE = "/ext_typographic_ast_spec.md";
+
+    private static final DataHolder OPTIONS = new MutableDataSet()
+            .set(Parser.EXTENSIONS, Arrays.asList(TypographicExtension.create()))
+            .toImmutable();
+
     private static final Map<String, DataHolder> optionsMap = new HashMap<String, DataHolder>();
     static {
         optionsMap.put("option", new MutableDataSet()
                 .set(CustomExtension.USE_CUSTOM_OPTION, true)
         );
     }
+    public ComboCustomSpecTest() {
+        super(example, optionsMap, OPTIONS);
+    }
+
+    @Parameterized.Parameters(name = "{0}")
+    public static List<Object[]> data() {
+        return getTestData(SPEC_RESOURCE);
+    }
 
     @Override
-    protected DataHolder options(String optionSet) {
-        return optionsMap.get(optionSet);
+    public @NotNull
+    ResourceLocation getSpecResourceLocation() {
+        return ResourceLocation.of(SPEC_RESOURCE);
     }
 }
 ```
