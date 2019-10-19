@@ -12,8 +12,8 @@ extension flags. `PegdownOptionsAdapter.getFlexmarkOptions()` will return a fres
 ```java
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.profiles.pegdown.Extensions;
-import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.profile.pegdown.Extensions;
+import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.data.DataHolder;
 
 public class PegdownOptions {
@@ -40,8 +40,8 @@ To get closer to original pegdown HTML block parsing behavior use the method whi
 ```java
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.profiles.pegdown.Extensions;
-import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.profile.pegdown.Extensions;
+import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.data.DataHolder;
 
 public class PegdownOptions {
@@ -182,16 +182,16 @@ available:
     </div>
 </div>
 
-[Extensions.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/Extensions.java
+[Extensions.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profile/pegdown/Extensions.java
 [flexmark-java]: https://github.com/vsch/flexmark-java
 [Github-flavoured-Markdown]: https://github.github.com/github-flavored-markdown
 [MultiMarkdown]: https://fletcherpenney.net/multimarkdown
 [Pandoc]: http://pandoc.org/MANUAL.html#pandocs-markdown
 [pegdown]: http://pegdown.org
-[PegdownOptionsAdapter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profiles/pegdown/PegdownOptionsAdapter.java
+[PegdownOptionsAdapter.java]: https://github.com/vsch/flexmark-java/blob/master/flexmark-profile-pegdown/src/main/java/com/vladsch/flexmark/profile/pegdown/PegdownOptionsAdapter.java
 [PHP Markdown Extra]: https://michelf.ca/projects/php-markdown/extra/#abbr
 [PHP Markdown Extra: definition list]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [PHP Markdown Extra: fenced code]: https://michelf.ca/projects/php-markdown/extra/#fenced-code-blocks
 [PHP Markdown Extra: tables]: https://michelf.ca/projects/php-markdown/extra/#table
-[Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples
+[Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples
 

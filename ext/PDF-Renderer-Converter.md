@@ -9,7 +9,7 @@ rendering Markdown to HTML then passing it to the PDF converter extension.
 ### Usage
 
 Sample application is provided
-[PdfConverter.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PdfConverter.java).
+[PdfConverter.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PdfConverter.java).
 
 ### Rendering non-latin character sets
 
@@ -125,7 +125,7 @@ pre {
 
 ```
 
-### Details 
+### Details
 
 Use class `PdfConverterExtension` from artifact `flexmark-pdf-converter`.
 

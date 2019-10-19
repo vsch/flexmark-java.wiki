@@ -100,7 +100,7 @@ refer to the same data points in the data set.
 AttributablePart distinguishes individual tags used for rendering the element since the `Node`
 cannot be used to distinguish between tags in compound HTML rendering. For example of custom
 attribute provider refer to
-[AttributeProviderSample2.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/AttributeProviderSample2.java)
+[AttributeProviderSample2.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/AttributeProviderSample2.java)
 
 These are defined in `TocExtension` and for convenience duplicated in `SimTocExtension`
 

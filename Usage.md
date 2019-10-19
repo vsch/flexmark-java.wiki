@@ -45,7 +45,7 @@ Use the links to get the most current version.
 ### Parse and render to HTML
 
 Source:
-[ProfileEmulationFamilySamples.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/ProfileEmulationFamilySamples.java)
+[ProfileEmulationFamilySamples.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/ProfileEmulationFamilySamples.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -130,7 +130,7 @@ features available in the parser that you want to emulate.
 ### Use a visitor to process parsed nodes
 
 Source:
-[VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/VisitorSample.java)
+[VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/VisitorSample.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -174,7 +174,7 @@ public class VisitorSample {
 ### Customize HTML attributes via Attribute Provider
 
 Source:
-[AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/AttributeProviderSample.java)
+[AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/AttributeProviderSample.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -259,7 +259,7 @@ public class AttributeProviderSample {
 ### Include Markdown and HTML File Content
 
 Source:
-[JekyllIncludeFileSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/JekyllIncludeFileSample.java)
+[JekyllIncludeFileSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/JekyllIncludeFileSample.java)
 
 Jekyll tag extension can be used to include content using the `{% include file %}` syntax.
 Although the extension does not actually include the file since this operation is application
@@ -430,7 +430,7 @@ public class JekyllIncludeFileSample {
 ### Render AST as Markdown with Formatting Options
 
 Source:
-[PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java).
+[PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PegdownToCommonMark.java).
 
 The `flexmark-formatter` module renders the AST as markdown with various formatting options to
 clean up and make the source consistent. This also comes with an API to allow extensions to
@@ -446,8 +446,8 @@ package com.vladsch.flexmark.samples;
 import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.formatter.Formatter;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.profiles.pegdown.Extensions;
-import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.profile.pegdown.Extensions;
+import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.data.DataHolder;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 
@@ -610,7 +610,7 @@ indented code indents minimized:
 ### Render HTML to PDF
 
 Source:
-[PdfConverter.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PdfConverter.java).
+[PdfConverter.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PdfConverter.java).
 
 The `flexmark-pdf-converter` module renders HTML to PDF using
 [Open HTML To PDF](https://github.com/danfickle/openhtmltopdf)
@@ -622,8 +622,8 @@ import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.parent.PdfConverterExtension;
-import com.vladsch.flexmark.profiles.pegdown.Extensions;
-import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.profile.pegdown.Extensions;
+import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.data.MutableDataHolder;
 import org.apache.commons.io.IOUtils;
 
@@ -643,7 +643,7 @@ public class PdfConverter {
     }
 
     private static void getResourceFileContent(final StringWriter writer, final String resourcePath) {
-        InputStream inputStream = PdfConverter.class.getResourceAsStream(resourcePath);
+        InputStream inputStream = com.vladsch.flexmark.java.samples.PdfConverter.class.getResourceAsStream(resourcePath);
         try {
             IOUtils.copy(inputStream, writer, "UTF-8");
             inputStream.close();

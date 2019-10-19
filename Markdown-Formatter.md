@@ -17,8 +17,8 @@ package com.vladsch.flexmark.samples;
 
 import com.vladsch.flexmark.formatter.Formatter;
 import com.vladsch.flexmark.parser.Parser;
-import com.vladsch.flexmark.profiles.pegdown.Extensions;
-import com.vladsch.flexmark.profiles.pegdown.PegdownOptionsAdapter;
+import com.vladsch.flexmark.profile.pegdown.Extensions;
+import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
 import com.vladsch.flexmark.util.data.DataHolder;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 
@@ -256,5 +256,5 @@ formatter module itself:
 * `flexmark-ext-tables`
 * `flexmark-formatter`
 
-[PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java
+[PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PegdownToCommonMark.java
 
