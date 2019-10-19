@@ -452,7 +452,7 @@ import com.vladsch.flexmark.util.data.DataHolder;
 import com.vladsch.flexmark.util.data.MutableDataSet;
 
 public class PegdownToCommonMark {
-    static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
+     private static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
             Extensions.ALL
     );
 
@@ -624,7 +624,7 @@ import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.parent.PdfConverterExtension;
 import com.vladsch.flexmark.profile.pegdown.Extensions;
 import com.vladsch.flexmark.profile.pegdown.PegdownOptionsAdapter;
-import com.vladsch.flexmark.util.data.MutableDataHolder;
+import com.vladsch.flexmark.util.data.DataHolder;
 import org.apache.commons.io.IOUtils;
 
 import java.io.IOException;
@@ -632,9 +632,9 @@ import java.io.InputStream;
 import java.io.StringWriter;
 
 public class PdfConverter {
-    static final MutableDataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
+    static final DataHolder OPTIONS = PegdownOptionsAdapter.flexmarkOptions(
             Extensions.ALL & ~(Extensions.ANCHORLINKS | Extensions.EXTANCHORLINKS_WRAP)
-    ).toMutable();
+    ).toImmutable();
 
     static String getResourceFileContent(String resourcePath) {
         StringWriter writer = new StringWriter();

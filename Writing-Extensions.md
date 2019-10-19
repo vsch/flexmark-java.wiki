@@ -226,12 +226,12 @@ To configure the parser or renderer, pass a data holder to the `builder()` metho
 
 ```java
 public class SomeClass {
-    static final MutableDataHolder OPTIONS = new MutableDataSet()
+    static final DataHolder OPTIONS = new MutableDataSet()
             .set(Parser.REFERENCES_KEEP, KeepType.LAST)
             .set(HtmlRenderer.INDENT_SIZE, 2)
             .set(HtmlRenderer.PERCENT_ENCODE_URLS, true)
             .set(Parser.EXTENSIONS, Arrays.asList(TablesExtension.create()))
-            ;
+            .toImmutable();
 
     static final Parser PARSER = Parser.builder(OPTIONS).build();
     static final HtmlRenderer RENDERER = HtmlRenderer.builder(OPTIONS).build();
