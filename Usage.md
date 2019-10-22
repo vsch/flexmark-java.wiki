@@ -360,7 +360,7 @@ public class JekyllIncludeFileSample {
         // see if document has includes
         Document doc = document;
         if (doc.contains(JekyllTagExtension.TAG_LIST)) {
-            List<JekyllTag> tagList = JekyllTagExtension.TAG_LIST.getFrom(doc);
+            List<JekyllTag> tagList = JekyllTagExtension.TAG_LIST.get(doc);
             Map<String, String> includeHtmlMap = new HashMap<String, String>();
 
             for (JekyllTag tag : tagList) {
