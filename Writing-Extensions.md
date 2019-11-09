@@ -254,7 +254,7 @@ last.
 By convention, data keys are defined in the extension class and in the case of the core in the
 `Parser` or `HtmlRenderer`.
 
-:warning: The `DataHolder` argument passed to the `DataValueFactory::create()` method will be
+:warning: Prior to version `0.60`, the `DataHolder` argument passed to the `DataValueFactory::create()` method will be
 `null` when creating a read-only default value instance for use by the key. The class
 constructor should be able to handle this case seamlessly. To make it convenient to implement
 such classes, use the `DataKey.getFrom(DataHolder)` method instead of the
