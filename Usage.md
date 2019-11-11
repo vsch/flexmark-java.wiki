@@ -17,14 +17,14 @@ following sample:
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.42</version>
+    <version>0.50.44</version>
 </dependency>
 ```
 
 #### Building via Gradle
 
 ```shell
-compile 'com.vladsch.flexmark:flexmark-all:0.50.42'
+compile 'com.vladsch.flexmark:flexmark-all:0.50.44'
 ```
 
 #### Building with Android Studio
@@ -45,7 +45,7 @@ Use the links to get the most current version.
 ### Parse and render to HTML
 
 Source:
-[ProfileEmulationFamilySamples.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/ProfileEmulationFamilySamples.java)
+[ProfileEmulationFamilySamples.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/ProfileEmulationFamilySamples.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -130,7 +130,7 @@ features available in the parser that you want to emulate.
 ### Use a visitor to process parsed nodes
 
 Source:
-[VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/VisitorSample.java)
+[VisitorSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/VisitorSample.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -176,7 +176,7 @@ public class VisitorSample {
 ### Customize HTML attributes via Attribute Provider
 
 Source:
-[AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/AttributeProviderSample.java)
+[AttributeProviderSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/AttributeProviderSample.java)
 
 ```java
 package com.vladsch.flexmark.samples;
@@ -261,7 +261,7 @@ public class AttributeProviderSample {
 ### Include Markdown and HTML File Content
 
 Source:
-[JekyllIncludeFileSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/JekyllIncludeFileSample.java)
+[JekyllIncludeFileSample.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/JekyllIncludeFileSample.java)
 
 Jekyll tag extension can be used to include content using the `{% include file %}` syntax.
 Although the extension does not actually include the file since this operation is application
@@ -437,7 +437,7 @@ public class JekyllIncludeFileSample {
 ### Render AST as Markdown with Formatting Options
 
 Source:
-[PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java).
+[PegdownToCommonMark.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PegdownToCommonMark.java).
 
 The `flexmark-formatter` module renders the AST as markdown with various formatting options to
 clean up and make the source consistent. This also comes with an API to allow extensions to
@@ -617,7 +617,7 @@ indented code indents minimized:
 ### Render HTML to PDF
 
 Source:
-[PdfConverter.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PdfConverter.java).
+[PdfConverter.java](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PdfConverter.java).
 
 The `flexmark-pdf-converter` module renders HTML to PDF using
 [Open HTML To PDF](https://github.com/danfickle/openhtmltopdf)

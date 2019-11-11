@@ -193,5 +193,5 @@ available:
 [PHP Markdown Extra: definition list]: https://michelf.ca/projects/php-markdown/extra/#def-list
 [PHP Markdown Extra: fenced code]: https://michelf.ca/projects/php-markdown/extra/#fenced-code-blocks
 [PHP Markdown Extra: tables]: https://michelf.ca/projects/php-markdown/extra/#table
-[Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples
+[Java Samples]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples
 

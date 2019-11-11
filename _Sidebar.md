@@ -1,6 +1,6 @@
 **Places to Start**
 
-[Java Sample Files](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples)
+[Java Sample Files](../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples)
 
 [[Pegdown Migration]]
 

@@ -253,5 +253,5 @@ formatter module itself:
 * `flexmark-ext-tables`
 * `flexmark-formatter`
 
-[PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownToCommonMark.java
+[PegdownToCommonMark.java]: ../blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PegdownToCommonMark.java
 

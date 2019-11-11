@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.42</version>
+    <version>0.50.44</version>
 </dependency>
 ```
 
@@ -1034,7 +1034,7 @@ Use class `JekyllTagExtension` in artifact `flexmark-ext-jekyll-tag`.
 Markdown and may contain references that are used by the document which includes the file, then
 you can transfer the references from the included document to the including document using the
 `Parser.transferReferences(Document, Document)`. See:
-[JekyllIncludeFileSample.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/JekyllIncludeFileSample.java)
+[JekyllIncludeFileSample.java](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/JekyllIncludeFileSample.java)
 
 The following options are available:
 
@@ -1141,7 +1141,7 @@ Enables wiki links `[[page reference]]` and optionally wiki images `![[image ref
 
 To properly resolve wiki link to URL you will most likely need to implement a custom link
 resolver to handle the logic of your project. Please see:
-[PegdownCustomLinkResolverOptions](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/PegdownCustomLinkResolverOptions.java)
+[PegdownCustomLinkResolverOptions](https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/PegdownCustomLinkResolverOptions.java)
 
 Use class `WikiLinkExtension` in artifact `flexmark-ext-wikilink`.
 
@@ -1229,8 +1229,8 @@ Converts simple links to youtube videos to embedded video HTML code.
 [Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/extensions/admonition/
 [autolink-java]: https://github.com/robinst/autolink-java
 [docx4j]: https://www.docx4java.org/trac/docx4j
-[DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterCommonMark.java
-[DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/samples/DocxConverterPegdown.java
+[DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterCommonMark.java
+[DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Markdown Navigator]: http://vladsch.com/product/markdown-navigator
