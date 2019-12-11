@@ -189,31 +189,52 @@ in a working extension.
 Similarly, when using regex matching you cannot simply take the string returned by `group()` but
 must extract a `subSequence` from the input using the start/end offsets for the group. The best
 way to do this is to take a `subSequence()` from the original sequence that was used to create
-the `matcher()`, this eliminates . Examples of this are abundant in the core parser
-implementation.
+the `matcher()`, this eliminates errors in offset computation. Examples of this are abundant in
+the core parser implementation.
 
-A small price to pay for having complete source reference in the AST and ease of parsing without
-having to carry dedicated separate state to represent source position or use dedicated grammar
-tools.
+The overhead is a small price to pay for having complete source reference in the AST and ease of
+parsing without having to carry a separate state to represent source position or use dedicated
+grammar tools for the task.
 
 Source tracking in the core was complicated by leading tab expansion and prefix removal from
 parsed lines with later concatenation of these partial results for inline parsing, which too
-must track the original source position. This is addressed with additional `BasedSequence`
+must track the original source position. This was addressed with additional `BasedSequence`
 implementation classes: `PrefixedSubSequence` for partially used tabs and `SegmentedSequence`
 for concatenated sequences. The result is almost a transparent propagation of source position
 throughout the parsing process.
 
-If there are any missed or erroneous settings in the AST then these should be caught by tests
-that also validate the generated AST.
+:information_source: Implementation of `SegmentedSequence` was changed in version `0.60.0` to
+use binary search tree for segment containing character index and per thread caching and
+optimizations to eliminate the need to search for a segment in almost all sequential `charAt`
+access, including forward and backward sequence scans from beginning or end of the sequence. The
+small penalty for `charAt` is outweighed by reduction of overhead for segmented sequences from
+200% in the old implementation to an average of 5.7% in the new implementation. Additionally,
+when the segments represent full lines, like they do in the parser, there is no perceived or
+measurable penalty for `charAt` access. On a test with 1000+ files and a total parse time for
+all files being 2.8 seconds, the penalty for using binary tree segmented sequences is less than
+50ms and is within the error margin of doing such simple timing measurements.
+
+Construction of `SegmentedSequence` was also changed to use `BaseSequenceBuilder` instance which
+eliminates the concern for having the segments in the right order and having to use
+`PrefixedSubSequence` for all non based text. Just get a builder instance from any
+`BasedSequence.getBuilder()` and invoke its methods to append `char` or `CharSequence`. It will
+generate an optimized segment list, converting any overlapping or out of order base sequence
+ranges to inserted text. When done, invoke `BasedSequenceBuilder.toSequence()` to get an
+optimized based sequence that is equivalent to all appended text.
+
+The builder is efficient enough to be used as an `Appendable` for accumulating text for
+`Formatter` and `HtmlRenderer` with a performance penalty factor less than 8. It may sound like
+a high price but the benefit is being able to take formatted or rendered HTML result and extract
+source position information for any text which came from the original file. If you need this
+information a factor of 7.4 is acceptable especially when having it generated requires no extra
+effort beyond using `BasedSequenceBuilder` as the appendable.
 
 ### Configuring Options
 
 A generic options API was added to allow easy configuration of the parser, renderer and
 extensions. It consists of `DataKey<T>` instances defined by various components. Each data key
-defines the type of its value and a default value. A `DynamicDefaultKey<T>` will not return a
-default value generated in the constructor but will invoke the default value factory function
-every time the default value is requested. Useful if you want the default value to be the
-current value of another key in the DataHolder.
+defines the type of its value, a default value and optionally .
+
 
 The values are accessed via the `DataHolder` and `MutableDataHolder` interfaces, with the former
 being a read only container. Since the data key provides a unique identifier for the data there
@@ -254,13 +275,14 @@ last.
 By convention, data keys are defined in the extension class and in the case of the core in the
 `Parser` or `HtmlRenderer`.
 
-:warning: Prior to version `0.60`, the `DataHolder` argument passed to the `DataValueFactory::create()` method will be
-`null` when creating a read-only default value instance for use by the key. The class
-constructor should be able to handle this case seamlessly. To make it convenient to implement
-such classes, use the `DataKey.getFrom(DataHolder)` method instead of the
-`DataHolder.get(DataKey)` method to access the values of interest. The former will provide the
-key's default value if the data holder argument is `null`, the latter will generate a run time
-`java.lang.ExceptionInInitializerError` error.
+:warning: Prior to version `0.60`, the `DataHolder` argument passed to the
+`DataValueFactory::create()` method will be `null` when creating a read-only default value
+instance for use by the key. The class constructor should be able to handle this case
+seamlessly. To make it convenient to implement such classes, use the
+`DataKey.getFrom(DataHolder)` method instead of the `DataHolder.get(DataKey)` method to access
+the values of interest. The former will provide the key's default value if the data holder
+argument is `null`, the latter will generate a run time `java.lang.ExceptionInInitializerError`
+error.
 
 For Option data keys for the `Parser` see [[Extensions: Parser|Extensions#parser]]
 
