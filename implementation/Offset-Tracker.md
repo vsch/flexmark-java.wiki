@@ -2,15 +2,16 @@ Offset tracking performs the function of tracking caret position in text across 
 transformation operations and during text editing.
 
 As such there are some preparatory steps needed to aid the tracker in recovering the caret
-position accurately, especially after text transformation is applied immediately after an edit
-operation which results in the caret being surrounded by whitespace or format control characters
-such as LineSeparator (`LS`).
+position accurately, especially after text transformation is applied immediately following an
+edit operation which results in the caret being surrounded by whitespace or format control
+characters such as LineSeparator (`LS`).
 
 Caret surrounded by whitespace is problematic because most transformations do not preserve
 whitespace and may result in the text at the caret position to be removed. Additionally, typing
 spaces will result in them being collapsed after text wrapping, making it impossible to insert a
 space followed by non-space text after a word. It is more natural to allow one space behind the
-caret to remain even when there is one space after the caret already present.
+caret to remain even when there is one space after the caret already present to allow natural
+typing results.
 
 Achieving this requires pre-processing the text and changing the first space after a word to
 `&nbsp;` before applying text wrapping to prevent it from being collapsed with the next space
