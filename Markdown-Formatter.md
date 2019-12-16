@@ -1,6 +1,6 @@
-Formatter renders the AST as markdown with various formatting options to clean up and
-make the source consistent. This also comes with an API to allow extensions to provide
-formatting options and handle rendering of markdown for custom nodes.
+Formatter renders the AST as markdown with various formatting options to clean up and make the
+source consistent. This also comes with an API to allow extensions to provide formatting options
+and handle rendering of markdown for custom nodes.
 
 :information_source: in versions prior to 0.60.0 formatter functionality was implemented in
 `flexmark-formatter` module and required an additional dependency.
@@ -243,6 +243,13 @@ These are defined in the `Formatter` class:
   generated markdown.
 
 * `SKIP_CHAR_ESCAPE`, default `false`. When `true` will not escape special characters.
+
+* `RIGHT_MARGIN`, default `0`, since 0.60.0, if >0 then text will be wrapped to given margin.
+
+* `APPLY_SPECIAL_LEAD_IN_HANDLERS`, default `true`, since 0.60.0, when true will escape special
+  lead-in characters which wrap to beginning of line and un-escape any which wrap from beginning
+  of line. Used to prevent special characters inside paragraph body from starting a new element
+  when wrapped to beginning of line.
 
 ### Source Code Samples
 
