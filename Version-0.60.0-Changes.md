@@ -5,7 +5,7 @@ The extent of the changes and optimizations made it impossible to use the slow `
 annotation with eventual removal.
 
 + [ ] Doc: `BasedSequence`, `SegmentedSequence` and `BasedSequenceBuilder` changes.
-+ [ ] Doc: `LineFormattingAppendable` and using `BasedSequenceBuilder` as an appendable target
++ [ ] Doc: `LineAppendable` and using `SequenceBuilder` as an appendable target
       for it to accumulate rendered text with source information.
 * [ ] Break: split out generic AST utilities from `flexmark-util` module into separate smaller
       modules. IntelliJ IDEA migration to help with migration from 0.50.40 will be provided
