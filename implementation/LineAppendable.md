@@ -2,6 +2,8 @@
 creating line based, formatted output including keeping track of source offset information by
 using `SegmentedBuilder` for accumulating the output to `SegmentedSequence` final result.
 
+:warning: Work in Progress
+
 ## Format
 
 Formatting features include removing/adding prefix to each line as it is generated, collapsing
