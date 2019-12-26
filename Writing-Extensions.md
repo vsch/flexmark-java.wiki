@@ -297,23 +297,14 @@ For Option data keys for the `HtmlRenderer` see [[Extensions: Renderer|Extension
    document. These phases are listed in the order of their occurrence during document rendering:
 
    * `HEAD_TOP`
-
    * `HEAD`
-
    * `HEAD_CSS`
-
    * `HEAD_SCRIPTS`
-
    * `HEAD_BOTTOM`
-
    * `BODY_TOP`
-
    * `BODY`
-
    * `BODY_BOTTOM`
-
    * `BODY_LOAD_SCRIPTS`
-
    * `BODY_SCRIPTS`
 
    `BODY` phase is the standard HTML generation phase using the `NodeRenderer::render(Node ast)`
