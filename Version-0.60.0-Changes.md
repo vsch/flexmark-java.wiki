@@ -30,34 +30,31 @@ annotation with eventual removal in all cases.
       implementation and **160 times** (yes times) more efficient in memory use. For the test
       below, old implementation allocated 6GB worth of segmented sequences, new implementation
       37MB. The % overhead is four times greater but that is after a 43 fold reduction in total
-      overhead bytes. Old implementation allocated 342MB of overhead, new implementation only
-      8MB.
+      overhead bytes, old implementation needed 342MB of overhead, new implementation 8MB.
 
       As a result of increased efficiency, two additional files of about 600kB each can be
-      included in the test run and only add 0.6 sec to the total formatter execution time and
-      only 7.5MB of additional memory.
+      included in the test run and only add 0.6 sec to the formatter run time.
 
     Tests run on 1141 markdown files from GitHub projects and some other user samples. Largest
-    was 256k bytes. The two new files of 600KB were not included in the results to allow
-    comparing them to previous implementation.
+    was 256k bytes.
 
     | Description                | Old SegmentedSequence | New Segmented Sequence | New LineAppendable |
     |:---------------------------|----------------------:|-----------------------:|-------------------:|
-    | Total wall clock time      |            13.896 sec |              9.672 sec |          8.805 sec |
-    | Parse time                 |             2.402 sec |              2.335 sec |          2.352 sec |
-    | Formatter appendable       |             0.603 sec |              0.602 sec |          0.798 sec |
-    | Formatter sequence builder |             7.264 sec |              3.109 sec |          1.948 sec |
+    | Total wall clock time      |            13.896 sec |              9.672 sec |          8.344 sec |
+    | Parse time                 |             2.402 sec |              2.335 sec |          2.297 sec |
+    | Formatter appendable       |             0.603 sec |              0.602 sec |          0.831 sec |
+    | Formatter sequence builder |             7.264 sec |              3.109 sec |          1.772 sec |
 
     The overhead difference is significant. The totals are for all segmented sequences created
     during the test run of 1141 files. Parser statistics show requirements during parsing and
     formatter ones are only for formatting of them while accumulating the text as a segmented
     sequence.
 
-    | Description                                     |  Old Formatter | New Formatter | New LineAppendable | Old Parser | New Parser |
-    |:------------------------------------------------|---------------:|--------------:|-------------------:|-----------:|-----------:|
-    | Bytes for characters of all segmented sequences |  6,029,774,526 | 6,029,774,526 |         37,253,492 |    917,016 |    917,016 |
-    | Bytes for overhead of all segmented sequences   | 12,060,276,408 |   342,351,155 |          8,021,677 |  1,845,048 |     93,628 |
-    | Overhead %                                      |         200.0% |          5.7% |              21.5% |     201.2% |      10.2% |
+    | Description                                     | Old Parser |  Old Formatter | New Parser | New Formatter | New LineAppendable |
+    |:------------------------------------------------|-----------:|---------------:|-----------:|--------------:|-------------------:|
+    | Bytes for characters of all segmented sequences |    917,016 |  6,029,774,526 |    917,016 | 6,029,774,526 |         37,663,196 |
+    | Bytes for overhead of all segmented sequences   |  1,845,048 | 12,060,276,408 |     93,628 |   342,351,155 |          8,204,796 |
+    | Overhead %                                      |     201.2% |         200.0% |      10.2% |          5.7% |              21.8% |
 
 ## To Do
 
@@ -70,34 +67,22 @@ annotation with eventual removal in all cases.
       longer contain any files but will contain the separate utilities modules with
       `flexmark-utils` module being an aggregation of all utilities modules, similar to
       `flexmark-all`
-  * [ ] `ast/` classes to `flexmark-util-ast`, any other classes which depend on `Node` will
-        most likely be moved here.
+  * [ ] `ast/` classes to `flexmark-util-ast`
   * [ ] `builder/` classes to `flexmark-util-builder`
   * [ ] `collection/` classes to `flexmark-util-collection`
   * [ ] `data/` classes to `flexmark-util-data`
   * [ ] `dependency/` classes to `flexmark-util-dependency`
-  * [ ] `format/` classes to `flexmark-util-format`, with dependency on `Node` changed to type
-        parameter.
+  * [ ] `format/` classes to `flexmark-util-format`
   * [ ] `html/` classes to `flexmark-util-html`
-  * [ ] `mappers/` classes to `flexmark-util-mappers`, classes with dependency on `Node` will
-        move to `flexmark-util-node`
-  * [ ] `mappers/` classes to `flexmark-util-mappers`
+  * [ ] `mappers/` classes to `flexmark-util-sequence`
   * [ ] `options/` classes to `flexmark-util-options`
   * [ ] `sequence/` classes to `flexmark-util-sequence`
   * [ ] `visitor/` classes to `flexmark-util-visitor`
-  * Generic helper classes from module root:
-    * [ ] `DelimitedBuilder.java` to `flexmark-util-misc`
-    * [ ] `FileUtil.java` to `flexmark-util-misc`
-    * [ ] `ImageUtils.java` to `flexmark-util-misc`
-    * [ ] `Immutable.java` to `flexmark-util-misc`
-    * [ ] `Mutable.java` to `flexmark-util-misc`
-    * [ ] `Pair.java` to `flexmark-util-misc`
-    * [ ] `Paired.java` to `flexmark-util-misc`
-    * [ ] `Ref.java` to `flexmark-util-misc`
-    * [ ] `TemplateUtil.java` to `flexmark-util-misc`
-    * [ ] `Utils.java` to `flexmark-util-misc`
-* [ ] Break: delete deprecated properties, methods and classes
-* [x] Add: `org.jetbrains:annotations:15.0` dependency to have `@Nullable`/`@NotNull`
+* [ ] Convert anonymous classes to lambda where possible.
+* [x] refactor `flexmark-util` to eliminate dependency cycles between classes in different
+      subdirectories.
+* [x] Break: delete deprecated properties, methods and classes
+* [x] Add: `org.jetbrains:annotations:18.0` dependency to have `@Nullable`/`@NotNull`
       annotations added for all parameters. I use IntelliJ IDEA for development and it helps to
       have these annotations for analysis of potential problems and use with Kotlin.
 * [x] Break: refactor and cleanup tests to eliminate duplicated code and allow easier reuse of
