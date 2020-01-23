@@ -3,7 +3,7 @@
 ### Contents
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
-    - [List Parsing Options](#list-parsing-options)
+  - [List Parsing Options](#list-parsing-options)
 - [Renderer](#renderer)
 - [Formatting Module](#formatting-module)
 - [PDF Output Module](#pdf-output-module)
