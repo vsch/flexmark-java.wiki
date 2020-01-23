@@ -3,7 +3,7 @@
 ### Contents
 - [Configuring Options](#configuring-options)
 - [Parser](#parser)
-    - [List Parsing Options](#list-parsing-options)
+  - [List Parsing Options](#list-parsing-options)
 - [Renderer](#renderer)
 - [Formatting Module](#formatting-module)
 - [PDF Output Module](#pdf-output-module)
@@ -54,7 +54,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.48</version>
+    <version>0.50.50</version>
 </dependency>
 ```
 
