@@ -122,14 +122,14 @@ import java.util.Arrays;
 import java.util.Collections;
 
 public class ComboCustomSpecTest extends RendererSpecTest {
-    private static final String SPEC_RESOURCE = "/ext_typographic_ast_spec.md";
-    public static final @NotNull ResourceLocation RESOURCE_LOCATION = ResourceLocation.of(COMBO_CUSTOM_SPEC_TEST.class, SPEC_RESOURCE);
+    final private static String SPEC_RESOURCE = "/ext_typographic_ast_spec.md";
+    final public static @NotNull ResourceLocation RESOURCE_LOCATION = ResourceLocation.of(COMBO_CUSTOM_SPEC_TEST.class, SPEC_RESOURCE);
 
-    private static final DataHolder OPTIONS = new MutableDataSet()
+    final private static DataHolder OPTIONS = new MutableDataSet()
             .set(Parser.EXTENSIONS, Arrays.asList(TypographicExtension.create()))
             .toImmutable();
 
-    private static final Map<String, DataHolder> optionsMap = new HashMap<String, DataHolder>();
+    final private static Map<String, DataHolder> optionsMap = new HashMap<String, DataHolder>();
     static {
         optionsMap.put("option", new MutableDataSet()
                 .set(CustomExtension.USE_CUSTOM_OPTION, true)
