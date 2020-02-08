@@ -14,6 +14,10 @@ In many cases, the extent of the changes and optimizations made it impossible to
 `@Deprecated` annotation with eventual removal. Manual changes to code will be required to
 migrate code.
 
+:information_source: If you encounter difficulty in migrating some code constructs please open
+an [issue](https://github.com/vsch/flexmark-java/issues)<!-- @IGNORE PREVIOUS: link --> with
+details of the construct to be migrated.
+
 Major improvements include:
 
 * New implementation of `SegmentedSequence` using binary offset tree with efficient access,
