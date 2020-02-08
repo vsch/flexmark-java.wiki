@@ -3,9 +3,9 @@
 ### Contents
 - [Configuring Options](#configuring-options)
 - [Core](#core)
-    - [Parser](#parser)
-    - [Renderer](#renderer)
-    - [Formatter](#formatter)
+  - [Parser](#parser)
+  - [Renderer](#renderer)
+  - [Formatter](#formatter)
 - [PDF Output Module](#pdf-output-module)
 - [Available Extensions](#available-extensions)
 - [Abbreviation](#abbreviation)
@@ -55,7 +55,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.50.44</version>
+    <version>0.60.0</version>
 </dependency>
 ```
 
