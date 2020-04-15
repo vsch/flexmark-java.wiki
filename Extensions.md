@@ -351,7 +351,8 @@ Defined in `HtmlRenderer` class:
 - `ESCAPE_HTML` default `false`, escape all html found in the document
 - `ESCAPE_INLINE_HTML_COMMENTS` default value of `ESCAPE_HTML_BLOCKS`, escape inline html found in the document
 - `ESCAPE_INLINE_HTML` default value of `ESCAPE_HTML`, escape inline html found in the document
-- `FENCED_CODE_LANGUAGE_CLASS_PREFIX` default `"language-"`, prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty
+- `FENCED_CODE_LANGUAGE_CLASS_MAP`, default `new HashMap()`, provides individual language to class mapping string. If language string is not in the map then `FENCED_CODE_LANGUAGE_CLASS_PREFIX` + language will be used.
+- `FENCED_CODE_LANGUAGE_CLASS_PREFIX` default `"language-"`, prefix used for generating the `<code>` class for a fenced code block, only used if info is not empty and language is not defined in `FENCED_CODE_LANGUAGE_CLASS_MAP`
 - `FENCED_CODE_NO_LANGUAGE_CLASS` default `""`                            `,<code>` class for `<code>` tag of indented code or fenced code block without info (language) specification
 - `FORMAT_FLAGS` default `0`, Flags used for `FormattingAppendable` used for rendering HTML
 - `GENERATE_HEADER_ID` default `false`, Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link.
