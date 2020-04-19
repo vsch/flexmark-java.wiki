@@ -50,26 +50,35 @@ Defined in `DocxRenderer` class:
 
 <!-- @formatter:off -->
 
-- `STYLES_XML` default `getResourceString("/styles.xml")` , default styles section if missing in wordprocessing package
-- `NUMBERING_XML`               default `getResourceString("/numbering.xml")` , default numbering section if missing in wordprocessing package
-- `RENDER_BODY_ONLY`            default `false`                               , when rendering to string will only output the body of the document part. Used for tests.
-- `MAX_IMAGE_WIDTH`             default `0`                                   , max image width, 0 no max
-- `DEFAULT_LINK_RESOLVER`       default `true`                                , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options
-- `DOC_RELATIVE_URL`            default `""`                                  , the prefix to use for all relative URLs: not starting with protocol or `/`
-- `DOC_ROOT_URL`                default `""`                                  , the prefix to use for all absolute URLs: ones starting with `/`
-- `LINEBREAK_ON_INLINE_HTML_BR` default `true`                                , convert inline HTML `<br>` to line break in the docx
-- `TABLE_CAPTION_TO_PARAGRAPH`  default `true`                                , convert table captions to paragraphs, styled with `TableCaption` style id
-- `TABLE_CAPTION_BEFORE_TABLE`  default `false`                               , insert caption before table
-- `TOC_GENERATE`                default `false`                               , whether to generate TOC, even if no TOC Markdown element is present in the file
-- `TOC_INSTRUCTION`             default `"TOC \\o \"1-3\" \\h \\z \\u "`      , defines the instruction string used for the TOC element
-- `NO_CHARACTER_STYLES`         default `false`                               , when true will not set character style but explicitly set the run values from the style
-- `CODE_HIGHLIGHT_SHADING`      default `""`                                  , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [NOTE on Highlight Colors] colors.
-- `DOC_EMOJI_IMAGE_VERT_OFFSET` default `-0.10` , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
-- `DOC_EMOJI_IMAGE_VERT_SIZE` default ` 1.05` , size of emoji image as a factor of line height at point of insertion.
-- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`      default `"red"`                   , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [NOTE on Highlight Colors] colors.
-- `LOCAL_HYPERLINK_MISSING_FORMAT`      default `"Missing target id: #%s"`   , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
-- `LOCAL_HYPERLINK_SUFFIX` default `""` , appends this suffix to in document hyperlink anchor
-  reference. Needed in some cases for post processing.
+- `CODE_HIGHLIGHT_SHADING`                  default `""`                                        , when non-empty will use this color as a highlight, also overrides `NO_CHARACTER_STYLES` to true, see [NOTE on Highlight Colors] colors.
+- `CUSTOM_PROPERTIES`                       default `Collections.emptyMap()`                    , set to `Map<String, String>` containing map of property name to property value for custom properties to be set in document. reference. Needed in some cases for post processing.
+- `DEFAULT_LINK_RESOLVER`                   default `true`                                      , use default link resolver, which uses the `DOC_RELATIVE_URL` and `DOC_ROOT_URL` options
+- `DEFAULT_TEMPLATE_RESOURCE`               default `"/empty.xml"`                              , default template resource path
+- `DOC_EMOJI_IMAGE_VERT_OFFSET`             default `-0.10`                                     , vertical offset of emoji image as a factor of line height at point of insertion. The final value is rounded to nearest pt so jumps of 1 pt for small changes of this value can occur.
+- `DOC_EMOJI_IMAGE_VERT_SIZE`               default ` 1.05`                                     , size of emoji image as a factor of line height at point of insertion.
+- `DOC_RELATIVE_URL`                        default `""`                                        , the prefix to use for all relative URLs: not starting with protocol or `/`
+- `DOC_ROOT_URL`                            default `""`                                        , the prefix to use for all absolute URLs: ones starting with `/`
+- `ERROR_SOURCE_FILE`                       default `""`                                        , name of source file to use in error logs
+- `ERRORS_TO_STDERR`                        default `false`                                     , log errors to stdout
+- `FORM_CONTROLS`                           default `""`                                        , set to name of form control reference to generate form controls with name given by this key `[name]{.type attributes}`
+- `LINEBREAK_ON_INLINE_HTML_BR`             default `true`                                      , convert inline HTML `<br>` to line break in the docx
+- `LOCAL_HYPERLINK_MISSING_FORMAT`          default `"Missing target id: #%s"`                  , when non-empty uses String.format() on the given string with the missing ref anchor as the argument to generate a tooltip for unresolved hyperlinks
+- `LOCAL_HYPERLINK_MISSING_HIGHLIGHT`       default `"red"`                                     , when non-empty will highlight unresolved hyperlinks local to the document with this color. see [NOTE on Highlight Colors] colors.
+- `LOCAL_HYPERLINK_SUFFIX`                  default `""`                                        , appends this suffix to in document hyperlink anchor reference. Needed in some cases for post processing.
+- `LOG_IMAGE_PROCESSING`                    default `false`                                     , log image processing errors
+- `MAX_IMAGE_WIDTH`                         default `0`                                         , max image width, 0 no max
+- `NO_CHARACTER_STYLES`                     default `false`                                     , when true will not set character style but explicitly set the run values from the style
+- `NUMBERING_XML`                           default `getResourceString("/numbering.xml")`       , default numbering section if missing in wordprocessing package
+- `PREFIX_WWW_LINKS`                        default `true`                                      , controls whether links starting with `www.` will be prefixed with `https://`
+- `RENDER_BODY_ONLY`                        default `false`                                     , when rendering to string will only output the body of the document part. Used for tests.
+- `STYLES_XML`                              default `getResourceString("/styles.xml")`          , default styles section if missing in wordprocessing package
+- `TABLE_CAPTION_BEFORE_TABLE`              default `false`                                     , insert caption before table
+- `TABLE_CAPTION_TO_PARAGRAPH`              default `true`                                      , convert table captions to paragraphs, styled with `TableCaption` style id
+- `TABLE_LEFT_INDENT`                       default `120`                                       , table left indent in twips
+- `TABLE_PREFERRED_WIDTH_PCT`               default `0`                                         , preferred table width
+- `TABLE_STYLE`                             default `""`                                        , table font style
+- `TOC_GENERATE`                            default `false`                                     , whether to generate TOC, even if no TOC Markdown element is present in the file
+- `TOC_INSTRUCTION`                         default `"TOC \\o \"1-3\" \\h \\z \\u "`            , defines the instruction string used for the TOC element
 
 <!-- @formatter:on -->
 ##### NOTE on Highlight Colors
@@ -82,39 +91,45 @@ from the `SourceText` shade fill color if available.
 
 ##### Style Names used for rendering various markdown elements
 
-Block element styles:
+Element styles:
 
 <!-- @formatter:off -->
 
-- `DEFAULT_STYLE` default `"Normal"`, style to use for the markdown element
-- `LOOSE_PARAGRAPH_STYLE` default `"ParagraphTextBody"`, style to use for loose list type items
-- `TIGHT_PARAGRAPH_STYLE` default `"BodyText"`, style to use for tight list type items
-- `PREFORMATTED_TEXT_STYLE` default `"PreformattedText"`, style to use for fenced code and indented code
-- `BLOCK_QUOTE_STYLE` default `"Quotations"`, style to use for block quotes
 - `ASIDE_BLOCK_STYLE` default `"AsideBlock"`, style to use for aside blocks
+- `BLOCK_QUOTE_STYLE` default `"Quotations"`, style to use for block quotes
+- `BOLD_STYLE`      default `"StrongEmphasis"`, style to use for the markdown element
+- `BULLET_LIST_STYLE` default `"BulletList"`, numbering list style to use for bullet list item paragraph
+- `DEFAULT_STYLE` default `"Normal"`, style to use for the markdown element
+- `ENDNOTE_ANCHOR_STYLE` default `"EndnoteReference"`, style to use for the markdown element
+- `FOOTER` default `"Footer"`, style to use for the markdown element
+- `FOOTNOTE_ANCHOR_STYLE`      default `"FootnoteReference"`, style to use for the markdown element
+- `FOOTNOTE_STYLE` default `"Footnote"`, style to use for footnote text
+- `FOOTNOTE_TEXT` default `"FootnoteText"`, style to use for the markdown element
+- `HEADER` default `"Header"`, style to use for the markdown element
+- `HEADING_1` default `"Heading1"`, style to use for the markdown element
+- `HEADING_2` default `"Heading2"`, style to use for the markdown element
+- `HEADING_3` default `"Heading3"`, style to use for the markdown element
+- `HEADING_4` default `"Heading4"`, style to use for the markdown element
+- `HEADING_5` default `"Heading5"`, style to use for the markdown element
+- `HEADING_6` default `"Heading6"`, style to use for the markdown element
 - `HORIZONTAL_LINE_STYLE` default `"HorizontalLine"`, style to use for thematic breaks
+- `HYPERLINK_STYLE`      default `"Hyperlink"`, style to use for the markdown element
+- `INLINE_CODE_STYLE`      default `"SourceText"`, style to use for the markdown element
+- `INS_STYLE`      default `"Underlined"`, style to use for the markdown element
+- `ITALIC_STYLE`      default `"Emphasis"`, style to use for the markdown element
+- `LOOSE_PARAGRAPH_STYLE` default `"ParagraphTextBody"`, style to use for loose list type items
+- `NUMBERED_LIST_STYLE` default `"NumberedList"`, numbering list style to use for numbered list item paragraph
+- `PARAGRAPH_BULLET_LIST_STYLE` default `"ListBullet"`, style to use for tight list type items
+- `PARAGRAPH_NUMBERED_LIST_STYLE` default `"ListNumber"`, style to use for tight list type items
+- `PREFORMATTED_TEXT_STYLE` default `"PreformattedText"`, style to use for fenced code and indented code
+- `STRIKE_THROUGH_STYLE`      default `"Strikethrough"`, style to use for the markdown element
+- `SUBSCRIPT_STYLE`      default `"Subscript"`, style to use for the markdown element
+- `SUPERSCRIPT_STYLE`      default `"Superscript"`, style to use for the markdown element
 - `TABLE_CAPTION` default `"TableCaption"`, style to use for table captions
 - `TABLE_CONTENTS` default `"TableContents"`, style to use for table bodies
+- `TABLE_GRID` default `"TableGrid"`, style to use for the markdown element
 - `TABLE_HEADING` default `"TableHeading"`, style to use for table headings
-- `FOOTNOTE_STYLE` default `"Footnote"`, style to use for footnote text
-- `BULLET_LIST_STYLE` default `"BulletList"`, numbering list style to use for bullet list item paragraph
-- `NUMBERED_LIST_STYLE` default `"NumberedList"`, numbering list style to use for numbered list item paragraph
-
-<!-- @formatter:on -->
-Inline element styles:
-
-<!-- @formatter:off -->
-
-- `BOLD_STYLE`      default `"StrongEmphasis"`, style to use for hte markdown element
-- `ITALIC_STYLE`      default `"Emphasis"`, style to use for hte markdown element
-- `STRIKE_THROUGH_STYLE`      default `"Strikethrough"`, style to use for hte markdown element
-- `SUBSCRIPT_STYLE`      default `"Subscript"`, style to use for hte markdown element
-- `SUPERSCRIPT_STYLE`      default `"Superscript"`, style to use for hte markdown element
-- `INS_STYLE`      default `"Underlined"`, style to use for hte markdown element
-- `INLINE_CODE_STYLE`      default `"SourceText"`, style to use for hte markdown element
-- `HYPERLINK_STYLE`      default `"Hyperlink"`, style to use for hte markdown element
-- `FOOTNOTE_ANCHOR_STYLE`      default `"FootnoteReference"`, style to use for hte markdown element
-<!-- - `ENDNOTE_ANCHOR_STYLE`      default `"EndnoteReference"`, style to use for hte markdown element -->
+- `TIGHT_PARAGRAPH_STYLE` default `"BodyText"`, style to use for tight list type items
 
 <!-- @formatter:on -->
 List Element Styles
@@ -134,6 +149,8 @@ NOTE: Word does not handle inserted HTML very well. Any HTML not suppressed will
 it will render into the document as text. The exception is for the `<br>` tag which if enabled
 will be rendered as a line break.
 
+
+Html rendering options available in `DocxRenderer` for convenience:
 <!-- @formatter:off -->
 
 - `ESCAPE_HTML_BLOCKS` default value of `ESCAPE_HTML`, escape html blocks found in the document
@@ -148,6 +165,13 @@ will be rendered as a line break.
 - `SUPPRESS_HTML` default `false`, suppress html output for all html
 - `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
 - `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
+- `HEADER_ID_GENERATOR_NO_DUPED_DASHES` default `false`, When `true` duplicate `-` in id will be replaced by a single `-`
+- `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
+- `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
+- `HEADER_ID_GENERATOR_NON_ASCII_TO_LOWERCASE`, default `true`. When set to `false` changes the default header id generator to not convert non-ascii alphabetic characters to lowercase. Needed for `GitHub` id compatibility.
+- `HEADER_ID_REF_TEXT_TRIM_LEADING_SPACES`, default `true`. When set to `false` then leading spaces in link reference text in heading is not trimmed for text used to generate id. 
+- `HEADER_ID_REF_TEXT_TRIM_TRAILING_SPACES`, default `true`. When set to `false` then trailing spaces in link reference text in heading is not trimmed for text used to generate id. 
+- `HEADER_ID_ADD_EMOJI_SHORTCUT`, default `false`. When set to `true`, emoji shortcut nodes add the shortcut to collected text used to generate heading id.
 
 <!-- @formatter:on -->
 [docx4j]: https://www.docx4java.org/trac/docx4j
