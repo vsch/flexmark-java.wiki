@@ -357,13 +357,13 @@ Defined in `HtmlRenderer` class:
 - `FORMAT_FLAGS` default `0`, Flags used for `FormattingAppendable` used for rendering HTML
 - `GENERATE_HEADER_ID` default `false`, Generate a header id attribute using the configured `HtmlIdGenerator` but not render it. The id may be used by another element such as an anchor link.
 - `HARD_BREAK` default `"<br />\n"`, string to use for rendering hard breaks
+- `HEADER_ID_ADD_EMOJI_SHORTCUT`, default `false`. When set to `true`, emoji shortcut nodes add the shortcut to collected text used to generate heading id.
 - `HEADER_ID_GENERATOR_NO_DUPED_DASHES` default `false`, When `true` duplicate `-` in id will be replaced by a single `-`
+- `HEADER_ID_GENERATOR_NON_ASCII_TO_LOWERCASE`, default `true`. When set to `false` changes the default header id generator to not convert non-ascii alphabetic characters to lowercase. Needed for `GitHub` id compatibility.
 - `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
 - `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
-- `HEADER_ID_GENERATOR_NON_ASCII_TO_LOWERCASE`, default `true`. When set to `false` changes the default header id generator to not convert non-ascii alphabetic characters to lowercase. Needed for `GitHub` id compatibility.
 - `HEADER_ID_REF_TEXT_TRIM_LEADING_SPACES`, default `true`. When set to `false` then leading spaces in link reference text in heading is not trimmed for text used to generate id. 
 - `HEADER_ID_REF_TEXT_TRIM_TRAILING_SPACES`, default `true`. When set to `false` then trailing spaces in link reference text in heading is not trimmed for text used to generate id. 
-- `HEADER_ID_ADD_EMOJI_SHORTCUT`, default `false`. When set to `true`, emoji shortcut nodes add the shortcut to collected text used to generate heading id.
 - `HTML_BLOCK_CLOSE_TAG_EOL` default `true`, When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.
 - `HTML_BLOCK_OPEN_TAG_EOL` default `true`, When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.
 - `INDENT_SIZE` default `0`, how many spaces to use for each indent level of nested tags
@@ -386,11 +386,7 @@ Defined in `HtmlRenderer` class:
 - `SUPPRESS_HTML` default `false`, suppress html output for all html
 - `SUPPRESS_INLINE_HTML_COMMENTS` default value of `SUPPRESS_INLINE_HTML`, suppress html output for inline html comments
 - `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
-- `SUPPRESS_LINKS` default value of `"javascript:.*"`, a regular expression to suppress any
-  links that match. The test occurs before the link is resolved using a link resolver. Therefore
-  any link matching will be suppressed before it is resolved. Likewise, a link resolver
-  returning a suppressed link will not be suppressed since this is up to the custom link
-  resolver to handle.
+- `SUPPRESS_LINKS` default value of `"javascript:.*"`, a regular expression to suppress any links that match. The test occurs before the link is resolved using a link resolver. Therefore any link matching will be suppressed before it is resolved. Likewise, a link resolver returning a suppressed link will not be suppressed since this is up to the custom link resolver to handle.
 
   Suppressed links will render only the child nodes, effectively `[Something
   New](javascript:alert(1))` will render as if it was `Something New`.

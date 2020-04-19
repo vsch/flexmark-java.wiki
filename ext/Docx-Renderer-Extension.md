@@ -172,6 +172,8 @@ Html rendering options available in `DocxRenderer` for convenience:
 - `HEADER_ID_REF_TEXT_TRIM_LEADING_SPACES`, default `true`. When set to `false` then leading spaces in link reference text in heading is not trimmed for text used to generate id. 
 - `HEADER_ID_REF_TEXT_TRIM_TRAILING_SPACES`, default `true`. When set to `false` then trailing spaces in link reference text in heading is not trimmed for text used to generate id. 
 - `HEADER_ID_ADD_EMOJI_SHORTCUT`, default `false`. When set to `true`, emoji shortcut nodes add the shortcut to collected text used to generate heading id.
+- `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
+- `RENDER_HEADER_ID` default `false`, Render a header id attribute for headers using the configured `HtmlIdGenerator`
 
 <!-- @formatter:on -->
 [docx4j]: https://www.docx4java.org/trac/docx4j
