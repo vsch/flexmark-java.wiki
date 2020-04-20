@@ -17,14 +17,14 @@ following sample:
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.61.16</version>
+    <version>0.61.18</version>
 </dependency>
 ```
 
 #### Building via Gradle
 
 ```shell
-compile 'com.vladsch.flexmark:flexmark-all:0.61.16'
+compile 'com.vladsch.flexmark:flexmark-all:0.61.18'
 ```
 
 #### Building with Android Studio
