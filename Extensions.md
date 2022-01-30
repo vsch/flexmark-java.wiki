@@ -174,6 +174,7 @@ Defined in `Parser` class:
 - `Parser.HEADING_NO_LEAD_SPACE` : default `false` do not allow non-indent spaces before `#` for atx headers and text or `-`/`=` marker for setext, if true (pegdown and GFM), if false commonmark rules.
 - `Parser.HEADING_PARSER` : default `true` enable parsing of headings
 - `Parser.HEADING_SETEXT_MARKER_LENGTH` : default `1` sets the minimum number of `-` or `=` needed under a setext heading text before it being recognized as a heading.
+- `Parser.HTML_ALLOW_NAME_SPACE` : default `false`, when `true` will allow a name space prefix for HTML elements. :exclamation: HTML Deep Parser always enables name spaces and ignores this option.
 - `Parser.HTML_BLOCK_COMMENT_ONLY_FULL_LINE` : default `false`, when `true` will allow embedded HTML comments to interrupt paragraphs.
 - `Parser.HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS_PARTIAL_TAG` default `true`, when true blank line interrupts partially open tag ie. `<TAG` without a corresponding `>` and having a blank line blank line before `>`
 - `Parser.HTML_BLOCK_DEEP_PARSE_BLANK_LINE_INTERRUPTS` default `true`, when `true` Blank line interrupts HTML block when not in raw tag, otherwise only when closed
@@ -1253,4 +1254,6 @@ Converts simple links to youtube videos to embedded video HTML code.
 [commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: https://semver.org
+[Abbreviation]: #abbreviation
+
 
