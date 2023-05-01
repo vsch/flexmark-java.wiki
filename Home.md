@@ -141,7 +141,7 @@ want to emulate.
 [Kramdown]: https://kramdown.gettalong.org/
 [League/CommonMark]: https://github.com/thephpleague/commonmark
 [Markdown]: https://daringfireball.net/projects/markdown/
-[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
+[Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
 [MultiMarkdown]: https://fletcherpenney.net/multimarkdown/
 [pegdown]: http://pegdown.org
 [PHP Markdown Extra]: https://michelf.ca/projects/php-markdown/extra/#abbr

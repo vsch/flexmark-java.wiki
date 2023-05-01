@@ -7,7 +7,7 @@ Converts spec example syntax into flexmark-java AST node.
 This extension is used by [Markdown Navigator] plugin for JetBrains IDEs to facilitate work with
 flexmark-java test spec files.
 
-[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
+[Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
 
     ```````````````````````````````` example SpecExample: 1
     markdown content

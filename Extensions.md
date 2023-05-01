@@ -1238,14 +1238,14 @@ No options are defined.
 
 Converts simple links to youtube videos to embedded video HTML code.
 
-[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/extensions/admonition/
+[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/reference/admonitions/
 [autolink-java]: https://github.com/robinst/autolink-java
 [docx4j]: https://www.docx4java.org/trac/docx4j
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterCommonMark.java
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
-[Markdown Navigator]: http://vladsch.com/product/markdown-navigator
+[Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 <!-- @IGNORE PREVIOUS: anchor -->
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf

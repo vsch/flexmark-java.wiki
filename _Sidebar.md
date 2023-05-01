@@ -8,6 +8,5 @@
 
 [[Writing Extensions]]
 
-**Used by:
-[Markdown Navigator](http://vladsch.com/product/markdown-navigator)**
+**Used by: [Markdown Navigator](https://github.com/vsch/idea-multimarkdown)**
 
