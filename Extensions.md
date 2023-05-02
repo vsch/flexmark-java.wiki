@@ -8,39 +8,39 @@
   - [Formatter](#formatter)
 - [PDF Output Module](#pdf-output-module)
 - [Available Extensions](#available-extensions)
-- [Abbreviation](#abbreviation)
-- [Admonition](#admonition)
-- [AnchorLink](#anchorlink)
-- [Aside](#aside)
-- [Attributes](#attributes)
-- [Autolink](#autolink)
-- [Definition Lists](#definition-lists)
-- [Docx Converter](#docx-converter)
-- [Emoji](#emoji)
-- [Enumerated Reference](#enumerated-reference)
-- [Footnotes](#footnotes)
-- [Gfm-Issues](#gfm-issues)
-- [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
-- [Gfm-TaskList](#gfm-tasklist)
-- [Gfm-Users](#gfm-users)
-- [GitLab Flavoured Markdown](#gitlab-flavoured-markdown)
-- [Html To Markdown](#html-to-markdown)
-- [Ins](#ins)
-- [Jekyll Tags](#jekyll-tags)
-- [Jira-Converter](#jira-converter)
-- [Macros](#macros)
-- [Media Tags](#media-tags)
-- [Spec Example](#spec-example)
-- [Superscript](#superscript)
-- [Tables](#tables)
-- [Table of Contents](#table-of-contents)
-- [Typographic](#typographic)
-- [WikiLinks](#wikilinks)
-- [XWiki Macro Extension](#xwiki-macro-extension)
-- [YAML front matter](#yaml-front-matter)
-- [YouTrack-Converter](#youtrack-converter)
-- [YouTube Embedded Link Transformer](#youtube-embedded-link-transformer)
-
+  - [Abbreviation](#abbreviation)
+  - [Admonition](#admonition)
+  - [AnchorLink](#anchorlink)
+  - [Aside](#aside)
+  - [Attributes](#attributes)
+  - [Autolink](#autolink)
+  - [Definition Lists](#definition-lists)
+  - [Docx Converter](#docx-converter)
+  - [Emoji](#emoji)
+  - [Enumerated Reference](#enumerated-reference)
+  - [Footnotes](#footnotes)
+  - [Gfm-Issues](#gfm-issues)
+  - [Gfm-Strikethrough/Subscript](#gfm-strikethroughsubscript)
+  - [Gfm-TaskList](#gfm-tasklist)
+  - [Gfm-Users](#gfm-users)
+  - [GitLab Flavoured Markdown](#gitlab-flavoured-markdown)
+  - [Html To Markdown](#html-to-markdown)
+  - [Ins](#ins)
+  - [Jekyll Tags](#jekyll-tags)
+  - [Jira-Converter](#jira-converter)
+  - [Macros](#macros)
+  - [Media Tags](#media-tags)
+  - [Resizable Image Extension](#resizable-image-extension)
+  - [Spec Example](#spec-example)
+  - [Superscript](#superscript)
+  - [Tables](#tables)
+  - [Table of Contents](#table-of-contents)
+  - [Typographic](#typographic)
+  - [WikiLinks](#wikilinks)
+  - [XWiki Macro Extension](#xwiki-macro-extension)
+  - [YAML front matter](#yaml-front-matter)
+  - [YouTrack-Converter](#youtrack-converter)
+  - [YouTube Embedded Link Transformer](#youtube-embedded-link-transformer)
 
 Extensions need to extend the parser, HTML renderer, formatter, or any combination of these. To
 use an extension, the builder objects can be configured with a list of extensions. Because
@@ -55,7 +55,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.60.0</version>
+    <version>0.64.4</version>
 </dependency>
 ```
 
@@ -158,7 +158,7 @@ Defined in `Parser` class:
 - `Parser.BLOCK_QUOTE_WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH` : default `true`, when `true` block quotes with leading spaces can interrupt list item text, else need blank line before or no leading spaces
 - `Parser.CODE_BLOCK_INDENT`, default `Parser.LISTS_ITEM_INDENT`, setting which determines how many leading spaces will treat the following text as an indented block.
 
-  :information_source: In parsers, use `state.getParsing().CODE_BLOCK_INDENT` to ensure that all parsers have the same setting. `Parsing` copies the setting from options on creation so having this option changed after parsing phase has started will have no effect.
+:information_source: In parsers, use `state.getParsing().CODE_BLOCK_INDENT` to ensure that all parsers have the same setting. `Parsing` copies the setting from options on creation so having this option changed after parsing phase has started will have no effect.
 - `Parser.CODE_SOFT_LINE_BREAKS` : default `false`, set to `true` to include soft line break nodes in code blocks
 - `Parser.CODE_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 - `Parser.CODE_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
@@ -304,6 +304,7 @@ There are a few ways to configure the list parsing options:
 - `Parser.LISTS_ITEM_PREFIX_CHARS`, default `"*-+"`, set to allowed list item prefixes
 
 <!-- @formatter:on -->
+
 :warning: If both `LISTS_ITEM_TYPE_MISMATCH_TO_NEW_LIST` and
 `LISTS_ITEM_TYPE_MISMATCH_TO_SUB_LIST` are set to true then a new list will be created if the
 item had a blank line, otherwise a sub-list is created.
@@ -329,6 +330,7 @@ item had a blank line, otherwise a sub-list is created.
 - empty ordered sub-item can interrupt a paragraph of a list item: `Parser.LISTS_EMPTY_ORDERED_NON_ONE_SUB_ITEM_INTERRUPTS_ITEM_PARAGRAPH`, `ListOptions.itemInterrupt.emptyOrderedNonOneSubItemInterruptsItemParagraph`
 
 <!-- @formatter:on -->
+
 ### Renderer
 
 Unified options handling added, existing configuration options were kept but now they modify the
@@ -389,15 +391,16 @@ Defined in `HtmlRenderer` class:
 - `SUPPRESS_INLINE_HTML` default value of `SUPPRESS_HTML`, suppress html output for inline html
 - `SUPPRESS_LINKS` default value of `"javascript:.*"`, a regular expression to suppress any links that match. The test occurs before the link is resolved using a link resolver. Therefore any link matching will be suppressed before it is resolved. Likewise, a link resolver returning a suppressed link will not be suppressed since this is up to the custom link resolver to handle.
 
-  Suppressed links will render only the child nodes, effectively `[Something
-  New](javascript:alert(1))` will render as if it was `Something New`.
+Suppressed links will render only the child nodes, effectively `[Something
+New](javascript:alert(1))` will render as if it was `Something New`.
 
-  Link suppression based on URL prefixes does not apply to HTML inline or block elements. Use
-  HTML suppression options for this.
+Link suppression based on URL prefixes does not apply to HTML inline or block elements. Use
+HTML suppression options for this.
 - `TYPE` default `"HTML"`, renderer type. Renderer type extensions can add their own. `JiraConverterExtension` defines `JIRA`
 - `UNESCAPE_HTML_ENTITIES` default `true`, When `false` will leave HTML entities as is in the rendered HTML.
 
 <!-- @formatter:on -->
+
 :exclamation: All the escape and suppress options have dynamic default value. This allows you to
 set the `ESCAPE_HTML` and have all html escaped. If you set a value of a specific key then the
 set value will be used for that key. Similarly, comment affecting keys take their values from
@@ -443,7 +446,7 @@ The following extensions are developed with this library, each in their own arti
 
 Extension options are defined in their extension class.
 
-## Abbreviation
+### Abbreviation
 
 Allows to create abbreviations which will be replaced in plain text into `<abbr></abbr>` tags or
 optionally into `<a></a>` with titles for the abbreviation expansion.
@@ -462,7 +465,7 @@ Defined in `AbbreviationExtension` class:
 | `ABBREVIATIONS_PLACEMENT` | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 | `ABBREVIATIONS_SORT`      | `ElementPlacement.AS_IS` | formatting option see: [[Markdown Formatter]]        |
 
-## Admonition
+### Admonition
 
 To create block-styled side content. Based on [Admonition Extension, Material for MkDocs]
 (*Personal opinion: Material for MkDocs is eye-candy. If you have not taken a look at it, you
@@ -483,7 +486,7 @@ Their content is also available by calling `AdmonitionExtension.getDefaultCSS()`
 The script should be included at the bottom of the body of the document and is used to toggle
 open/closed state of collapsible admonition elements.
 
-## AnchorLink
+### AnchorLink
 
 Automatically adds anchor links to heading, using GitHub id generation algorithm
 
@@ -506,7 +509,7 @@ Defined in `AnchorLinkExtension` class:
 | `ANCHORLINKS_TEXT_SUFFIX`  | `""`          | raw html suffix. Added before heading text, wrapped or unwrapped |
 | `ANCHORLINKS_ANCHOR_CLASS` | `""`          | class for the `a` tag                                            |
 
-## Aside
+### Aside
 
 Same as block quotes but uses `|` for prefix and generates `<aside>` tags. To make it compatible
 with the table extension, aside block lines cannot have `|` as the last character of the line,
@@ -546,7 +549,7 @@ options:
     .set(INTERRUPTS_ITEM_PARAGRAPH, true)
     .set(WITH_LEAD_SPACES_INTERRUPTS_ITEM_PARAGRAPH, true)
 
-## Attributes
+### Attributes
 
 Converts attributes `{...}` syntax into attributes AST nodes and adds an attribute provider to
 set attributes for immediately preceding sibling element during HTML rendering. See
@@ -569,7 +572,7 @@ Use class `AttributesExtension` from artifact `flexmark-ext-attributes`.
 Full spec:
 [ext_attributes_ast_spec](../blob/master/flexmark-ext-attributes/src/test/resources/ext_attributes_ast_spec.md)
 
-## Autolink
+### Autolink
 
 Turns plain links such as URLs and email addresses into links (based on [autolink-java]).
 
@@ -584,7 +587,7 @@ Defined in `AsideExtension` class:
   match patterns. Any recognized auto-link which matches the expression will be rendered as
   text.
 
-## Definition Lists
+### Definition Lists
 
 Converts definition syntax of [Php Markdown Extra Definition List] to `<dl></dl>` HTML and
 corresponding AST nodes.
@@ -613,7 +616,7 @@ uses the `Parser.LISTS_ITEM_INDENT` value for sub-items.
 
 Wiki: [[Definition List Extension]]
 
-## Docx Converter
+### Docx Converter
 
 Renders the parsed Markdown AST to docx format using the [docx4j] library.
 
@@ -626,7 +629,7 @@ Pegdown version can be found in [DocxConverterPegdown Sample]
 
 For details see [[Docx Renderer Extension]]
 
-## Emoji
+### Emoji
 
 Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
 and optionally to replace with its unicode equivalent character with mapping by Mark Wunsch
@@ -663,7 +666,7 @@ Defined in `EmojiExtension` class:
   * `EmojiImageType.UNICODE_FALLBACK_TO_IMAGE` convert to unicode and if no unicode use image.
     emoji shortcuts using Emoji-Cheat-Sheet.com https://www.webfx.com/tools/emoji-cheat-sheet
 
-## Enumerated Reference
+### Enumerated Reference
 
 Used to create numbered references and numbered text labels for elements in the document.
 [[Enumerated References Extension]]
@@ -673,7 +676,7 @@ Use class `EnumeratedReferenceExtension` from artifact `flexmark-ext-enumerated-
 :exclamation: Note [Attributes](#attributes) extension is needed in order for references to be
 properly resolved for rendering.
 
-## Footnotes
+### Footnotes
 
 Creates footnote references in the document. Footnotes are placed at the bottom of the rendered
 document with links from footnote references to footnote and vice-versa. [[Footnotes Extension]]
@@ -681,7 +684,7 @@ document with links from footnote references to footnote and vice-versa. [[Footn
 Converts: `[^footnote]` to footnote references and `[^footnote]: footnote definition` to
 footnotes in the document.
 
-## Gfm-Issues
+### Gfm-Issues
 
 Enables Gfm issue reference parsing in the form of `#123`
 
@@ -700,7 +703,8 @@ Defined in `GfmIssuesExtension` class:
 * `GIT_HUB_ISSUE_HTML_SUFFIX` : default `""` override HTML to use as suffix for the issue text
 
 <!-- @formatter:on -->
-## Gfm-Strikethrough/Subscript
+
+### Gfm-Strikethrough/Subscript
 
 Enables strikethrough of text by enclosing it in `~~`. For example, in `hey ~~you~~`, `you` will
 be rendered as strikethrough text.
@@ -731,7 +735,8 @@ Defined in `StrikethroughSubscriptExtension` class:
 * `SUBSCRIPT_STYLE_HTML_CLOSE` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-## Gfm-TaskList
+
+### Gfm-TaskList
 
 Enables list items based task lists whose text begins with: `[ ]`, `[x]` or `[X]`
 
@@ -768,7 +773,7 @@ Defined in `TaskListExtension` class:
   * `COMPLETE_NESTED_TO_NON_TASK`: sort all lists to put incomplete task items or items with
     incomplete task sub-items first and change complete task items to non-task items
 
-## Gfm-Users
+### Gfm-Users
 
 Enables Gfm user reference parsing in the form of `#123`
 
@@ -787,7 +792,8 @@ Defined in `GfmUsersExtension` class:
 * `GIT_HUB_USER_HTML_SUFFIX` : default `"</strong>"` override HTML to use as suffix for the user name text
 
 <!-- @formatter:on -->
-## GitLab Flavoured Markdown
+
+### GitLab Flavoured Markdown
 
 Parses and renders
 [GitLab Flavoured Markdown](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/user/markdown.md).
@@ -840,6 +846,7 @@ Defined in `GitLabExtension` class:
 * `VIDEO_IMAGE_EXTENSIONS` : default `"mp4,m4v,mov,webm,ogv"`, extensions of video files which to render as video
 
 <!-- @formatter:on -->
+
 :information_source: to have Math and Mermaid properly rendered requires inclusion of
 [Katex](https://github.com/Khan/KaTeX) and [Mermaid](https://github.com/knsv/mermaid) scripts in
 the HTML page.
@@ -873,7 +880,7 @@ convert math elements when the DOM is loaded:
 })();
 ```
 
-## Html To Markdown
+### Html To Markdown
 
 Not really an extension but useful if you need to convert HTML to Markdown.
 
@@ -908,37 +915,57 @@ Defined in `FlexmarkHtmlConverter` class:
 * `BR_AS_EXTRA_BLANK_LINES` default `true`, when true `<br>` encountered after a blank line is
   already in output or current output ends in `<br>` then will insert an inline HTML `<br>` into
   output to create extra blank lines in rendered result.
+
 * `BR_AS_PARA_BREAKS` default `true`, when true `<br>` encountered at the beginning of a new
   line will be treated as a paragraph break
+
 * `CODE_INDENT`, default 4 spaces, indent to use for indented code
+
 * `DEFINITION_MARKER_SPACES`, default `3`, min spaces after `:` for definitions
+
 * `DIV_AS_PARAGRAPH` default `false`, when true will treat `<div>` wrapped text as if it was
   `<p>` wrapped by adding a blank line after the text.
+
 * `DOT_ONLY_NUMERIC_LISTS`, default `true`. When set to false closing parenthesis as a list
   delimiter will be used in Markdown if present in MS-Word style list. Otherwise parenthesis
   delimited list will be converted to dot `.`.
+
 * `EOL_IN_TITLE_ATTRIBUTE`, default `" "`, string to use in place of EOL in image and link title
   attribute.
+
 * `LISTS_END_ON_DOUBLE_BLANK` default `false`, when set to `true` consecutive lists are
   separated by double blank line, otherwise by an empty HTML comment line.
+
 * `LIST_CONTENT_INDENT`, default `true`, continuation lines of list items and definitions indent
   to content column otherwise 4 spaces
+
 * `MIN_SETEXT_HEADING_MARKER_LENGTH`, default `3`, min 3, minimum setext heading marker length
+
 * `MIN_TABLE_SEPARATOR_COLUMN_WIDTH`, default `1`, min 1, minimum number of `-` in separator
   column, excluding alignment colons `:`
+
 * `MIN_TABLE_SEPARATOR_DASHES`, default `3`, min 3, minimum separator column width, including
   alignment colons `:`
+
 * `NBSP_TEXT`, default `" "`, string to use in place of non-break-space
+
 * `ORDERED_LIST_DELIMITER`, default `'.'`, delimiter for ordered items
+
 * `OUTPUT_UNKNOWN_TAGS`, default `false`, when true unprocessed tags will be output, otherwise
   they are ignored
+
 * `RENDER_COMMENTS`, default `false`. When set to true HTML comments will be rendered in the
   Markdown.
+
 * `SETEXT_HEADINGS`, default `true`, if true then use Setext headings for h1 and h2
+
 * `THEMATIC_BREAK`, default `"*** ** * ** ***"`, `<hr>` replacement
+
 * `UNORDERED_LIST_DELIMITER`, default `'*'`, delimiter for unordered list items
+
 * `OUTPUT_ATTRIBUTES_ID`, default `true`, if `true` id attribute will be rendered in
   [Attributes](#attributes) syntax
+
 * `OUTPUT_ID_ATTRIBUTE_REGEX`, default `"^user-content-(.*)"`, regex to use for processing id
   attributes, if matched then will concatenate all groups which are not empty, if result string
   is empty after trimming then no id will be generated. If value empty then no processing is
@@ -946,9 +973,12 @@ Defined in `FlexmarkHtmlConverter` class:
 
   :information_source: Default value will strip out GitHub rendered HTML heading id prefix of
   `user-content-`.
+
 * `OUTPUT_ATTRIBUTES_NAMES_REGEX` default `""`, if not empty then will output attributes
   extension syntax for attribute names that are matched by the regex.
+
 * `ADD_TRAILING_EOL`, default `false`. Will add trailing EOL to generated markdown text.
+
 * to convert some markdown formatting elements to their inner text, default for all is false:
   * `SKIP_HEADING_1` - heading 1
   * `SKIP_HEADING_2` - heading 2
@@ -971,14 +1001,16 @@ Defined in `FlexmarkHtmlConverter` class:
   * `EXT_INLINE_SUP` - sup
 
   Available settings:
-
   * `ExtensionConversion.MARKDOWN` - convert to markdown
   * `ExtensionConversion.TEXT` - convert to inner text
   * `ExtensionConversion.HTML` - leave HTML as is
+
 * `UNWRAPPED_TAGS`, default `new String[] { "article", "address", "frameset", "section",
   "small", "iframe", }`, defines tags whose inner html content should be rendered
+
 * `WRAPPED_TAGS`, default `new String[] { "kbd", "var" }`, defines tags which should render as
   outer HTML. Inner text will be converted to markdown.
+
 * `TYPOGRAPHIC_REPLACEMENT_MAP` option key taking a `Map<String,String>`, if not empty will be
   used instead of the bundled map. Any typographic characters or HTML entities missing from the
   map will be output without conversion. If you want to suppress a typographic so it is not
@@ -1012,13 +1044,14 @@ Defined in `FlexmarkHtmlConverter` class:
       }
   }
   ```
+
 * For controlling how the converted HTML tables are rendered in markdown you can use any of the
   `Formatter` table options since formatter is used by the HTML parser to render tables.
 
 Uses the excellent [jsoup](https://jsoup.org/) HTML parsing library and emoji shortcuts using
 [Emoji-Cheat-Sheet.com](https://www.webfx.com/tools/emoji-cheat-sheet)
 
-## Ins
+### Ins
 
 Enables ins tagging of text by enclosing it in `++`. For example, in `hey ++you++`, `you` will
 be rendered as inserted text.
@@ -1035,7 +1068,8 @@ Defined in `InsExtension` class:
 * `INS_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-## Jekyll Tags
+
+### Jekyll Tags
 
 Allows rendering of Jekyll `{% tag %}` with and without parameters.
 
@@ -1061,7 +1095,7 @@ Defined in `JekyllTagExtension` class:
 | `LIST_INCLUDES_ONLY` | `true`                       | only add includes tags to TAG_LIST if true, else add all tags                                          |
 | `TAG_LIST`           | `new ArrayList<JekyllTag>()` | list of all jekyll tags in the document                                                                |
 
-## Jira-Converter
+### Jira-Converter
 
 Allows rendering of the markdown AST as JIRA formatted text
 
@@ -1070,7 +1104,7 @@ Use class `JiraConverterExtension` in artifact `flexmark-jira-converter`.
 No options are defined. Extensions that do no support JIRA formatting will not generate any
 output for their corresponding nodes.
 
-## Macros
+### Macros
 
 Macro Definitions are block elements which can contain any markdown element(s) but can be
 expanded in a block or inline context, allowing block elements to be used where only inline
@@ -1078,7 +1112,7 @@ elements are permitted by the syntax. [[Macros Extension]]
 
 Use class `MacroExtension` in artifact `flexmark-ext-macros`.
 
-## Media Tags
+### Media Tags
 
 Media link transformer extension courtesy Cornelia Schultz (GitHub @CorneliaXaos) transforms
 links using custom prefixes to Audio, Embed, Picture, and Video HTML5 tags.
@@ -1092,7 +1126,24 @@ Use class `MediaTagsExtension` in artifact `flexmark-ext-media-tags`.
 
 No options are defined.
 
-## Spec Example
+### Resizable Image Extension
+
+Adds image size syntax to image URL. `![Image_512x512](./test-image.jpg =512x512)` where ` =WxH`
+is the `width` and `height` attribute values for the image, `px` suffix will be added to the
+numerical values.
+
+Use class `ResizableImageExtension` in artifact `flexmark-ext-resizable-image`.
+
+No options are defined.
+
+:warning: This extension is a user contribution and will not be supported in the future. Its
+implementation does not follow the flexmark-java parser extension model, it does not implement
+any renderers other than HTML and does not provide any text details of the source elements in
+its AST.
+
+Use at your own discretion.
+
+### Spec Example
 
 Parses the flexmark extended spec examples into example nodes with particulars broken and many
 rendering options. Otherwise these parse as fenced code. [[Flexmark Spec Example Extension]]
@@ -1100,7 +1151,7 @@ rendering options. Otherwise these parse as fenced code. [[Flexmark Spec Example
 This extension is used by [Markdown Navigator] plugin for JetBrains IDEs to facilitate work with
 flexmark-java test spec files.
 
-## Superscript
+### Superscript
 
 Enables ins tagging of text by enclosing it in `^`. For example, in `hey ^you^`, `you` will be
 rendered as superscript text.
@@ -1117,13 +1168,14 @@ Defined in `SuperscriptExtension` class:
 * `SUPERSCRIPT_STYLE_HTML_OPEN` : default `(String)null` override HTML to use for wrapping style, if null then no override
 
 <!-- @formatter:on -->
-## Tables
+
+### Tables
 
 Enables tables using pipes as in [GitHub Flavored Markdown][gfm-tables]. With added options to
 handle column span syntax, ability to have more than one header row, disparate column numbers
 between rows, etc. [[Tables Extension]]
 
-## Table of Contents
+### Table of Contents
 
 Table of contents extension is really two extensions in one: `[TOC]` element which renders a
 table of contents and a simulated `[TOC]:#` element which also renders a table of contents but
@@ -1135,7 +1187,7 @@ Use class `TocExtension` or `SimTocExtension` in artifact `flexmark-ext-toc`.
 
 For details see [[Table of Contents Extension]]
 
-## Typographic
+### Typographic
 
 Converts plain text to typographic characters. [[Typographic Extension]]
 
@@ -1147,7 +1199,7 @@ Converts plain text to typographic characters. [[Typographic Extension]]
 * double quoted `"some text"` to `&ldquo;some text&rdquo;` &ldquo;some text&rdquo;
 * double angle quoted `<<some text>>` to `&laquo;some text&raquo;` &laquo;some text&raquo;
 
-## WikiLinks
+### WikiLinks
 
 Enables wiki links `[[page reference]]` and optionally wiki images `![[image reference]]`
 
@@ -1176,7 +1228,7 @@ Defined in `WikiLinkExtension` class:
 | `LINK_ESCAPE_CHARS`     | `" +/<>"`               | characters to replace in page ref by replacing them with corresponding characters in `LINK_REPLACE_CHARS`                                               |
 | `LINK_REPLACE_CHARS`    | `"-----"`               | characters to replace in page ref by replacing corresponding characters in `LINK_ESCAPE_CHARS`                                                          |
 
-## XWiki Macro Extension
+### XWiki Macro Extension
 
 Application provided macros of the form `{{macroName}}content{{/macroName}}` or the block macro
 form:
@@ -1199,7 +1251,7 @@ Defined in `MacroExtension` class:
 | `ENABLE_BLOCK_MACROS`  | `true`        | enable block macro processing           |
 | `ENABLE_RENDERING`     | `false`       | enable rendering of macro nodes as text |
 
-## YAML front matter
+### YAML front matter
 
 Adds support for metadata through a YAML front matter block. This extension only supports a
 subset of YAML syntax. Here's an example of what's supported:
@@ -1218,7 +1270,7 @@ document starts here
 Use class `YamlFrontMatterExtension` in artifact `flexmark-ext-yaml-front-matter`. To fetch
 metadata, use `YamlFrontMatterVisitor`.
 
-## YouTrack-Converter
+### YouTrack-Converter
 
 Allows rendering of the markdown AST as YouTrack formatted text
 
@@ -1227,7 +1279,7 @@ Use class `YouTrackConverterExtension` in artifact `flexmark-youtrack-converter`
 No options are defined. Extensions that do no support YouTrack formatting will not generate any
 output for their corresponding nodes.
 
-## YouTube Embedded Link Transformer
+### YouTube Embedded Link Transformer
 
 YouTube link transformer extension courtesy Vyacheslav N. Boyko (GitHub @bvn13) transforms
 simple links to youtube videos to embedded video iframe.
@@ -1244,16 +1296,15 @@ Converts simple links to youtube videos to embedded video HTML code.
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterCommonMark.java
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
-[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
 [Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
 <!-- @IGNORE PREVIOUS: anchor -->
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
+[gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
+[Abbreviation]: #abbreviation
 [CommonMark]: https://commonmark.org
-[commonmark.js]: https://github.com/jgm/commonmark.js
 [Markdown]: https://daringfireball.net/projects/markdown/
 [Semantic Versioning]: https://semver.org
-[Abbreviation]: #abbreviation
-
+[commonmark.js]: https://github.com/jgm/commonmark.js
 

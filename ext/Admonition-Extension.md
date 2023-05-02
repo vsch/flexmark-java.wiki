@@ -201,5 +201,5 @@ Defined in `AdmonitionExtension` class:
   svg, otherwise it will not follow the CSS color for the type.
 
 
-[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/extensions/admonition/
+[Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/reference/admonitions/
 
