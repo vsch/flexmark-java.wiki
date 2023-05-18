@@ -55,7 +55,7 @@ modules):
 <dependency>
     <groupId>com.vladsch.flexmark</groupId>
     <artifactId>flexmark-all</artifactId>
-    <version>0.64.6</version>
+    <version>0.64.8</version>
 </dependency>
 ```
 
@@ -365,8 +365,8 @@ Defined in `HtmlRenderer` class:
 - `HEADER_ID_GENERATOR_NON_ASCII_TO_LOWERCASE`, default `true`. When set to `false` changes the default header id generator to not convert non-ascii alphabetic characters to lowercase. Needed for `GitHub` id compatibility.
 - `HEADER_ID_GENERATOR_RESOLVE_DUPES` default `true`, When `true` will add an incrementing integer to duplicate ids to make them unique
 - `HEADER_ID_GENERATOR_TO_DASH_CHARS` default `"_"`, set of characters to convert to `-` in text used to generate id, non-alpha numeric chars not in set will be removed
-- `HEADER_ID_REF_TEXT_TRIM_LEADING_SPACES`, default `true`. When set to `false` then leading spaces in link reference text in heading is not trimmed for text used to generate id. 
-- `HEADER_ID_REF_TEXT_TRIM_TRAILING_SPACES`, default `true`. When set to `false` then trailing spaces in link reference text in heading is not trimmed for text used to generate id. 
+- `HEADER_ID_REF_TEXT_TRIM_LEADING_SPACES`, default `true`. When set to `false` then leading spaces in link reference text in heading is not trimmed for text used to generate id.
+- `HEADER_ID_REF_TEXT_TRIM_TRAILING_SPACES`, default `true`. When set to `false` then trailing spaces in link reference text in heading is not trimmed for text used to generate id.
 - `HTML_BLOCK_CLOSE_TAG_EOL` default `true`, When `false` will suppress EOL after HTML block tags which are automatically generated during html rendering.
 - `HTML_BLOCK_OPEN_TAG_EOL` default `true`, When `false` will suppress EOL before HTML block tags which are automatically generated during html rendering.
 - `INDENT_SIZE` default `0`, how many spaces to use for each indent level of nested tags
