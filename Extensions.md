@@ -631,9 +631,9 @@ For details see [[Docx Renderer Extension]]
 
 ### Emoji
 
-Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com]
-and optionally to replace with its unicode equivalent character with mapping by Mark Wunsch
-found at [mwunsch/rumoji](https://github.com/mwunsch/rumoji)
+Allows to create image link to emoji images from emoji shortcuts using [Emoji-Cheat-Sheet.com],
+[GitHub Emoji API] and optionally to replace with its unicode equivalent character with mapping
+to GitHub shortcut or [Emoji-Cheat-Sheet.com] shortcut based on the file name.
 
 Use class `EmojiExtension` from artifact `flexmark-ext-emoji`.
 
@@ -648,7 +648,12 @@ Defined in `EmojiExtension` class:
 * `ATTR_IMAGE_CLASS`, default `""`, if not empty will set the image tag class attribute to this
   value.
 * `ROOT_IMAGE_PATH`, default `"/img/"` , root path for emoji image files. See
-  <https://github.com/arvida/emoji-cheat-sheet.com>
+  [Emoji-Cheat-Sheet.com GitHub Repository] repository for image files located in
+  `public/graphics/emojis` directory.
+* `USE_UNICODE_FILE_NAMES`, default `false`. When true will use `unicodeSampleFile` field for
+  `Emoji Cheat Sheet` image file name, if available. This is to support implementations which
+  rely on the file renaming done by [emoji-cross-reference] when copying emoji cheat sheet
+  images to common `emoji_images/emojis` directory.
 * `USE_SHORTCUT_TYPE`, default `EmojiShortcutType.EMOJI_CHEAT_SHEET`, select type of shortcuts:
   * `EmojiShortcutType.EMOJI_CHEAT_SHEET`
   * `EmojiShortcutType.GITHUB`
@@ -1291,16 +1296,19 @@ No options are defined.
 Converts simple links to youtube videos to embedded video HTML code.
 
 [Admonition Extension, Material for MkDocs]: https://squidfunk.github.io/mkdocs-material/reference/admonitions/
-[autolink-java]: https://github.com/robinst/autolink-java
-[docx4j]: https://www.docx4java.org/trac/docx4j
 [DocxConverterCommonMark Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterCommonMark.java
 [DocxConverterPegdown Sample]: https://github.com/vsch/flexmark-java/blob/master/flexmark-java-samples/src/com/vladsch/flexmark/java/samples/DocxConverterPegdown.java
 [Emoji-Cheat-Sheet.com]: https://www.webfx.com/tools/emoji-cheat-sheet
+[Emoji-Cheat-Sheet.com GitHub Repository]: https://github.com/WebpageFX/emoji-cheat-sheet.com
+[GitHub Emoji API]: https://api.github.com/emojis
 [Markdown Navigator]: https://github.com/vsch/idea-multimarkdown
-[Maven Central]: https://search.maven.org/#search|ga|1|g%3A%22com.vladsch.flexmark%22
+[Maven Central]: https://central.sonatype.com/search?q=com.vladsch.flexmark&smo=true
 <!-- @IGNORE PREVIOUS: anchor -->
 [Open HTML To PDF]: https://github.com/danfickle/openhtmltopdf
 [Php Markdown Extra Definition List]: https://michelf.ca/projects/php-markdown/extra/#def-list
+[autolink-java]: https://github.com/robinst/autolink-java
+[docx4j]: https://www.docx4java.org/trac/docx4j
+[emoji-cross-reference]: https://github.com/vsch/emoji-cross-reference
 [gfm-tables]: https://help.github.com/articles/organizing-information-with-tables/
 [Abbreviation]: #abbreviation
 [CommonMark]: https://commonmark.org
